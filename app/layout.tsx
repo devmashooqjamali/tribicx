@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import { Rethink_Sans } from "next/font/google";
+import "./globals.css";
+
+const rethinkSans = Rethink_Sans({
+  variable: "--font-rethink-sans",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Tribicx",
+  description:
+    "Tribicx is a full-service digital agency helping brands grow through high performance web applications, intuitive design, and custom software solutions.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${rethinkSans.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">{children}</body>
+    </html>
+  );
+}
