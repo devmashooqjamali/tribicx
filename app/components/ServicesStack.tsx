@@ -29,6 +29,7 @@ const SCROLL_PER_CARD = 0.6;
  * on desktop the stack sticks to the screen while you scroll, and the scroll
  * position decides which card is open (black, with text and graphic).
  * The others stay closed and light grey, showing only their number and title.
+ * Short laptop screens get a more compact stack, so it always fits the window.
  * On mobile every card is simply open, with no pinning.
  */
 export default function ServicesStack() {
@@ -39,7 +40,7 @@ export default function ServicesStack() {
   // 1) Pin only on desktop, and not for people who turned on "reduce motion"
   useGSAP(() => {
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add("(min-width: 768px) and (min-height: 520px) and (prefers-reduced-motion: no-preference)", () => {
       setPinned(true);
       return () => {
         setPinned(false);
@@ -70,6 +71,7 @@ export default function ServicesStack() {
   return (
     <div
       ref={wrapRef}
+      data-no-reveal
       className="mt-12"
       style={
         pinned
@@ -78,7 +80,7 @@ export default function ServicesStack() {
       }
     >
       <div className={pinned ? "sticky top-0 flex h-screen flex-col justify-center" : ""}>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 short:gap-2.5">
           {cards.map((card, i) => {
             const open = !pinned || i === active;
             return (
@@ -91,13 +93,13 @@ export default function ServicesStack() {
                 {/* Graphic: only visible on the open card */}
                 <div
                   className={`pointer-events-none absolute inset-y-0 right-0 hidden aspect-[420/350] transition-opacity duration-500 md:block ${
-                    open ? "opacity-100" : "opacity-0"
+                    open ? "opacity-40 lg:opacity-100" : "opacity-0"
                   }`}
                 >
                   <card.Graphic />
                 </div>
 
-                <div className="relative z-10 py-7">
+                <div className="relative z-10 py-7 short:py-4">
                   <div className="flex items-baseline gap-4">
                     <span
                       className={`text-sm font-medium transition-opacity duration-500 ${
@@ -106,7 +108,7 @@ export default function ServicesStack() {
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="text-2xl font-medium md:text-4xl lg:text-[44px]">{card.title}</h3>
+                    <h3 className="text-2xl font-medium md:text-4xl lg:text-[44px] short:text-[28px]">{card.title}</h3>
                   </div>
 
                   {/* Accordion: grid row animates between 0fr (closed) and 1fr (open) */}
@@ -117,7 +119,7 @@ export default function ServicesStack() {
                   >
                     <div className="overflow-hidden">
                       <p
-                        className={`max-w-[730px] pb-4 pt-6 text-lg leading-snug text-white/80 transition-opacity duration-500 md:pl-9 md:text-2xl ${
+                        className={`max-w-[730px] pb-4 pt-6 text-lg leading-snug text-white/80 transition-opacity duration-500 md:pl-9 md:text-2xl short:pb-2 short:pt-3 short:text-lg ${
                           open ? "opacity-100 delay-150" : "opacity-0"
                         }`}
                       >

@@ -1,0 +1,144 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import CallToAction from "../../components/CallToAction";
+import Faq from "../../components/Faq";
+import Footer from "../../components/Footer";
+import Navbar from "../../components/Navbar";
+import ScrollReveal from "../../components/ScrollReveal";
+import CheckList from "../../components/project/CheckList";
+import { FramedShot, getShots, ShotMarquee, ShotSlider } from "../../components/project/Shots";
+import { getDetails, projects } from "../../lib/projects";
+
+// Nearly everything here depends on the project in the address, so there is no shared shell to show first.
+export const instant = false;
+
+type Props = { params: Promise<{ slug: string }> };
+
+const findProject = async (params: Props["params"]) => {
+  const { slug } = await params;
+  return projects.find((project) => project.slug === slug);
+};
+
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const project = await findProject(params);
+  return project ? { title: `${project.title} | Tribicx`, description: project.summary } : {};
+}
+
+const heading = "text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl";
+const paragraph = "mt-5 text-base leading-relaxed text-black/80";
+
+export default async function ProjectPage({ params }: Props) {
+  const project = await findProject(params);
+  if (!project) notFound();
+
+  const { title, category, image, headline, summary } = project;
+  const details = getDetails(project);
+  const shots = getShots(project);
+
+  return (
+    <>
+      <Navbar theme="light" />
+      <main className="bg-white text-black">
+        {/* Intro */}
+        <section className="container-x pb-12 pt-10 lg:pt-20">
+          <Link
+            href="/portfolio"
+            aria-label={`${title}, back to all projects`}
+            className="rise rise-down inline-flex items-center gap-2 text-base font-medium text-[#0d7a76] hover:underline"
+          >
+            <ArrowLeft size={18} aria-hidden="true" /> {title}
+          </Link>
+          <h1 className="rise rise-1 mt-4 max-w-[760px] text-4xl font-medium leading-[1.15] sm:text-5xl lg:text-[64px]">
+            {headline}
+          </h1>
+          <p className="rise rise-2 mt-5 max-w-[700px] text-base leading-relaxed text-black/80">{summary}</p>
+        </section>
+        <div className="rise rise-3 relative aspect-[4/3] bg-[#e9ecef] md:aspect-[1440/670]">
+          {image && <Image src={image} alt={`${title} mockup`} fill preload sizes="100vw" className="object-cover" />}
+        </div>
+
+        <ScrollReveal auto>
+          {/* Overview */}
+          <section className="container-x grid items-center gap-10 py-16 lg:grid-cols-[1fr_600px] lg:gap-20 lg:py-20">
+            <div>
+              <h2 className={heading}>Project Overview</h2>
+              <p className={paragraph}>{details.overview}</p>
+            </div>
+            <div className="relative aspect-[600/420] overflow-hidden rounded-2xl bg-[#e9ecef]">
+              {image && <Image src={image} alt="" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />}
+            </div>
+          </section>
+
+          {/* Experience */}
+          <section className="pb-16 lg:pb-20">
+            <div className="container-x grid items-end gap-8 lg:grid-cols-2 lg:gap-20">
+              <div>
+                <h2 className={heading}>
+                  Enhancing {category === "Mobile App" ? "Mobile App" : "Website"} Experience
+                </h2>
+                <p className={paragraph}>{details.experience}</p>
+              </div>
+              <div>
+                <p className="text-base text-black/70">Project type</p>
+                <p className="mt-3 inline-block rounded-lg border border-[#0d7a76]/40 px-6 py-4 text-xl font-medium">
+                  {category}
+                </p>
+              </div>
+            </div>
+            <div className="mt-12">
+              <ShotSlider shots={shots} title={title} />
+            </div>
+          </section>
+
+          {/* Challenge */}
+          <section className="container-x py-16 lg:py-20">
+            <h2 className={heading}>Our Challenge</h2>
+            <p className={`${paragraph} max-w-[620px]`}>{details.challenge}</p>
+            <FramedShot shot={shots[1 % shots.length]} alt="" sizes="100vw" className="mt-10 aspect-[1280/790]" />
+          </section>
+
+          {/* Engagement */}
+          <section className="py-16 lg:py-20">
+            <div className="container-x mx-auto max-w-[1020px] text-center">
+              <p className="text-lg font-medium text-[#0d7a76] md:text-2xl">The Impact</p>
+              <h2 className={`mt-4 ${heading}`}>Improved Customer Engagement</h2>
+              <p className={paragraph}>{details.engagement}</p>
+            </div>
+            <div className="mt-12">
+              <ShotMarquee shots={shots} />
+            </div>
+          </section>
+
+          {/* Design, solution and results */}
+          <section className="container-x py-16 lg:py-20">
+            <h2 className={`${heading} max-w-[820px]`}>Delivering Brand Trust Through Design</h2>
+            <p className={`${paragraph} max-w-[800px]`}>{details.design}</p>
+            <CheckList items={details.designPoints} className="mt-8" />
+            <FramedShot shot={shots[2 % shots.length]} alt="" sizes="100vw" className="mt-12 aspect-[1280/790]" />
+
+            <h2 className={`mt-16 lg:mt-20 ${heading}`}>Solution</h2>
+            <p className={`${paragraph} max-w-[700px]`}>{details.solution}</p>
+            <CheckList items={details.solutionPoints} className="mt-8" />
+
+            <h2 className={`mt-16 lg:mt-20 ${heading}`}>Project Results</h2>
+            <CheckList items={details.results} className="mt-9 max-w-[1100px] sm:grid-cols-2" />
+          </section>
+
+          {/* CallToAction has no top padding of its own */}
+          <div className="pt-16 lg:pt-20">
+            <CallToAction />
+          </div>
+          <Faq />
+        </ScrollReveal>
+      </main>
+      <Footer />
+    </>
+  );
+}

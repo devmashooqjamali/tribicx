@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Rethink_Sans } from "next/font/google";
+import { Suspense } from "react";
+import CursorGlow from "./components/CursorGlow";
+import PageLoader from "./components/PageLoader";
+import RouteProgress from "./components/RouteProgress";
 import "./globals.css";
 
 const rethinkSans = Rethink_Sans({
@@ -16,7 +20,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${rethinkSans.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <PageLoader />
+        <Suspense>
+          <RouteProgress />
+        </Suspense>
+        <CursorGlow />
+        {children}
+      </body>
     </html>
   );
 }

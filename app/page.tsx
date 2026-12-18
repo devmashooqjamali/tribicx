@@ -10,6 +10,7 @@ import Blogs from "./components/Blogs";
 import CallToAction from "./components/CallToAction";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
+import ScrollReveal from "./components/ScrollReveal";
 
 export default function Home() {
   return (
@@ -17,15 +18,17 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Services />
-        <TechStack />
-        <Portfolio />
-        <Testimonials />
-        <Agency />
-        <WorkInMotion />
-        <Blogs />
-        <CallToAction />
-        <Faq />
+        <ScrollReveal auto>
+          <Services />
+          <TechStack />
+          <Portfolio />
+          <Testimonials />
+          <Agency />
+          <WorkInMotion />
+          <Blogs />
+          <CallToAction />
+          <Faq />
+        </ScrollReveal>
       </main>
       <Footer />
     </>

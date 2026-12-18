@@ -8,7 +8,7 @@ export default function CallToAction() {
       <div className="container-x pb-16 lg:pb-20">
         <div className="relative overflow-hidden rounded-2xl text-white">
           <Image
-            src="/assets/img/blog/cta-bg.png"
+            src="/assets/img/blog/cta-bg.webp"
             alt=""
             fill
             sizes="100vw"
@@ -32,14 +32,14 @@ export default function CallToAction() {
 
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
-                href="#contact"
+                href="/contact#contact-form"
                 className="btn-gradient inline-flex items-center gap-3 rounded-md px-6 py-3 font-medium text-white"
               >
                 Start Your Project <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
               <Link
-                href="#contact"
-                className="inline-flex items-center gap-3 rounded-md border border-white/80 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10"
+                href="/schedule-meeting"
+                className="inline-flex items-center gap-3 rounded-md border border-white/80 px-6 py-3 font-medium text-white btn-outline"
               >
                 Book a strategy Call <ArrowUpRight size={18} aria-hidden="true" />
               </Link>

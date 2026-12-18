@@ -1,9 +1,9 @@
 import Image from "next/image";
 
 const images = [
-  { src: "/assets/img/agency/agency-1.png", alt: "Designer working on a brand identity at her desk" },
-  { src: "/assets/img/agency/agency-2.png", alt: "Developer coding on a laptop in a bean bag" },
-  { src: "/assets/img/agency/agency-3.png", alt: "Team reviewing a project together around a laptop" },
+  { src: "/assets/img/agency/agency-1.webp", alt: "Designer working on a brand identity at her desk" },
+  { src: "/assets/img/agency/agency-2.webp", alt: "Developer coding on a laptop in a bean bag" },
+  { src: "/assets/img/agency/agency-3.webp", alt: "Team reviewing a project together around a laptop" },
 ];
 
 export default function Agency() {

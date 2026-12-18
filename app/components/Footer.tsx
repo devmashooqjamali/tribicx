@@ -10,8 +10,8 @@ const linkedinPath =
 const socials = [
   { label: "X", path: siX.path, href: "#" },
   { label: "Facebook", path: siFacebook.path, href: "#" },
-  { label: "LinkedIn", path: linkedinPath, href: "#" },
-  { label: "Instagram", path: siInstagram.path, href: "#" },
+  { label: "LinkedIn", path: linkedinPath, href: "https://www.linkedin.com/company/109303923/" },
+  { label: "Instagram", path: siInstagram.path, href: "https://www.instagram.com/tribicx" },
 ];
 
 const columns = [
@@ -19,27 +19,27 @@ const columns = [
     title: "Quick Links",
     links: [
       { label: "Home", href: "/" },
-      { label: "Services", href: "#services" },
-      { label: "Portfolio", href: "#portfolio" },
-      { label: "About Us", href: "#about" },
-      { label: "Contact", href: "#contact" },
+      { label: "Services", href: "/services" },
+      { label: "Portfolio", href: "/portfolio" },
+      { label: "About Us", href: "/about" },
+      { label: "Contact", href: "/contact" },
     ],
   },
   {
     title: "Services",
     links: [
-      { label: "Website Development", href: "#services" },
-      { label: "App Development", href: "#services" },
-      { label: "UI/UX Design", href: "#services" },
-      { label: "Custom Software", href: "#services" },
+      { label: "Website Development", href: "/services" },
+      { label: "App Development", href: "/services" },
+      { label: "UI/UX Design", href: "/services" },
+      { label: "Custom Software", href: "/services" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About", href: "#about" },
+      { label: "About", href: "/about" },
       { label: "Careers", href: "#" },
-      { label: "Contact", href: "#contact" },
+      { label: "Contact", href: "/contact" },
       { label: "Partners", href: "#" },
     ],
   },
@@ -49,7 +49,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-black text-white">
       <Image
-        src="/assets/img/footer/footer-bg.png"
+        src="/assets/img/footer/footer-bg.webp"
         alt=""
         fill
         sizes="100vw"
@@ -72,7 +72,7 @@ export default function Footer() {
             <ul className="mt-8 flex gap-5">
               {socials.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} aria-label={s.label} className="text-white transition-colors hover:text-accent">
+                  <a href={s.href} target={s.href === "#" ? undefined : "_blank"} rel="noopener" aria-label={s.label} className="text-white transition-colors hover:text-accent">
                     <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
                       <path d={s.path} />
                     </svg>

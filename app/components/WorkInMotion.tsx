@@ -22,7 +22,7 @@ export default function WorkInMotion() {
           style={{ aspectRatio: "1280 / 650" }}
         >
           <Image
-            src="/assets/img/work/work-in-motion.png"
+            src="/assets/img/work/work-in-motion.webp"
             alt="Creator recording a podcast at her desk with a laptop"
             fill
             sizes="100vw"

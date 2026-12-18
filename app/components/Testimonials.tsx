@@ -21,9 +21,9 @@ type Review = {
 // These thumbnails were exported from Figma with the play button already drawn on them,
 // so the card shows no extra play icon on top of a poster.
 const videos: VideoTestimonial[] = [
-  { name: "Client 1", poster: "/assets/img/testimonials/client-1.png" },
-  { name: "Client 2", poster: "/assets/img/testimonials/client-2.png" },
-  { name: "Client 3", poster: "/assets/img/testimonials/client-3.png" },
+  { name: "Client 1", poster: "/assets/img/testimonials/client-1.webp" },
+  { name: "Client 2", poster: "/assets/img/testimonials/client-2.webp" },
+  { name: "Client 3", poster: "/assets/img/testimonials/client-3.webp" },
 ];
 
 const reviewText =
