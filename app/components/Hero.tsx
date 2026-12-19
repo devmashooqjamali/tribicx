@@ -1,45 +1,46 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import Link from "next/link";
 import ButtonArrow from "./ButtonArrow";
 import HeroFade from "./HeroFade";
+import HeroShowcase from "./HeroShowcase";
 import Navbar from "./Navbar";
 
-const showcaseItems = [
+const heroCopy = [
   {
-    src: "/assets/img/hero/ai-chat-app.jpg",
-    alt: "AI assistant mobile chat application interface on titanium smartphone",
-    href: "/portfolio/pet-ai-coach",
-    label: "AI Mobile App",
-    span: "row-span-2",
-    objectPos: "object-center",
+    heading: "Pet AI Coach",
+    accent: "A More Personal Pet Experience",
+    description:
+      "Smart, intuitive mobile experiences that make everyday interactions simpler, faster, and more human.",
   },
   {
-    src: "/assets/img/hero/saas-dashboard.jpg",
-    alt: "Dark-mode SaaS analytics dashboard web platform on laptop",
-    href: "/saas-product",
-    label: "SaaS Web Platform",
-    span: "",
-    objectPos: "object-center",
+    heading: "FinTech Interfaces",
+    accent: "Designed for Clear Decisions",
+    description:
+      "A focused mobile trading experience that turns complex market data into confident, easy-to-follow actions.",
   },
   {
-    src: "/assets/img/portfolio/tradedge.webp",
-    alt: "TradEdge mobile trading performance app designed by Tribicx",
-    href: "/portfolio/tradedge",
-    label: "TradEdge FinTech",
-    span: "",
-    objectPos: "object-center",
+    heading: "E-Commerce Experiences",
+    accent: "Created to Convert",
+    description:
+      "A polished digital store that presents products clearly, builds trust, and makes every purchase feel effortless.",
   },
 ] as const;
 
 export default function Hero() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const copy = heroCopy[activeSlide];
+
   return (
     <section
       className="relative overflow-hidden text-white"
       style={{
         background:
-          "radial-gradient(ellipse 62% 62% at 78% 48%, rgba(13, 140, 148, 0.34) 0%, rgba(13, 122, 118, 0.14) 46%, rgba(0, 0, 0, 0) 78%)," +
-          "radial-gradient(ellipse 52% 56% at 14% 12%, rgba(13, 122, 118, 0.24) 0%, rgba(5, 70, 76, 0.08) 48%, rgba(0, 0, 0, 0) 76%)," +
-          "linear-gradient(135deg, #020809 0%, #041e22 42%, #073338 72%, #020b0d 100%)",
+          "radial-gradient(ellipse 58% 62% at 76% 48%, rgba(18, 92, 88, 0.42) 0%, rgba(7, 58, 56, 0.22) 48%, rgba(3, 22, 22, 0) 78%)," +
+          "radial-gradient(ellipse 44% 48% at 12% 12%, rgba(24, 112, 107, 0.14) 0%, rgba(6, 42, 41, 0.08) 48%, rgba(3, 16, 17, 0) 76%)," +
+          "linear-gradient(135deg, #040f10 0%, #061919 42%, #082824 72%, #041110 100%)",
       }}
     >
       <Navbar theme="transparent" />
@@ -48,14 +49,13 @@ export default function Hero() {
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12 xl:gap-16">
           {/* Left column: human-proportioned typography, crisp copy, clear CTAs */}
           <div className="max-w-[520px]">
-            <h1 className="rise rise-1 text-balance text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-white sm:text-[38px] lg:text-[44px] xl:text-[48px]">
-              Transforming Ideas Into Digital Products That Matter
+            <h1 key={activeSlide} className="hero-heading text-balance text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:text-[40px] lg:text-[46px] xl:text-[52px]">
+              {copy.heading}{" "}
+              <span className="text-[#62d7d1]">{copy.accent}</span>
             </h1>
 
             <p className="rise rise-2 mt-4 text-[15px] leading-relaxed text-[#cce2e3] sm:text-base">
-              Tribicx is a full-service digital agency helping brands grow
-              through high-performance web applications, intuitive UI/UX design,
-              and custom software built to scale.
+              {copy.description}
             </p>
 
             <div className="rise rise-3 mt-7 flex flex-wrap items-center gap-3.5">
@@ -75,31 +75,33 @@ export default function Hero() {
               </Link>
             </div>
 
-            <p className="rise rise-4 mt-7 text-[13px] font-medium text-accent">
-              Trusted by 50+ SaaS startups &amp; enterprises
-            </p>
+            <div className="rise rise-4 mt-7 flex items-center" aria-label="Tribicx clients">
+              {[
+                "/assets/img/testimonials/client-1.webp",
+                "/assets/img/testimonials/client-2.webp",
+                "/assets/img/testimonials/client-3.webp",
+                "/assets/img/saas/client-1.webp",
+                "/assets/img/saas/client-2.webp",
+              ].map((src, index) => (
+                <div
+                  key={src}
+                  className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-[#09201f] bg-[#0d3433] shadow-[0_4px_14px_rgba(0,0,0,0.24)]"
+                  style={{ marginLeft: index === 0 ? 0 : "-10px" }}
+                >
+                  <Image
+                    src={src}
+                    alt=""
+                    fill
+                    sizes="40px"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Right column: clean 3-frame showcase of AI mobile, SaaS web, and client app work */}
-          <div className="rise rise-2 grid h-[320px] grid-cols-2 grid-rows-2 gap-3 sm:h-[410px] sm:gap-4 lg:h-[460px]">
-            {showcaseItems.map((item) => (
-              <Link
-                key={item.src}
-                href={item.href}
-                aria-label={`Explore ${item.label}`}
-                className={`group relative overflow-hidden rounded-2xl border border-white/12 bg-[#041417] ${item.span}`}
-              >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  fill
-                  preload
-                  sizes="(min-width: 1024px) 27vw, 50vw"
-                  className={`object-cover ${item.objectPos} transition-transform duration-500 group-hover:scale-[1.04]`}
-                />
-              </Link>
-            ))}
-          </div>
+          {/* Right column: interactive product showcase carousel */}
+          <HeroShowcase onSlideChange={setActiveSlide} />
         </div>
       </HeroFade>
     </section>
