@@ -1,4 +1,3 @@
-import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Services from "./components/Services";
 import TechStack from "./components/TechStack";
@@ -15,7 +14,6 @@ import ScrollReveal from "./components/ScrollReveal";
 export default function Home() {
   return (
     <>
-      <Navbar />
       <main>
         <Hero />
         <ScrollReveal auto>

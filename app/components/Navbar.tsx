@@ -23,7 +23,7 @@ const isActive = (href: string, pathname: string) =>
 const themes = {
   dark: "bg-black text-white",
   light: "bg-white text-black",
-  // For placing over a hero photo
+  // For placing over a hero gradient or photo
   transparent: "text-white",
 };
 
@@ -34,7 +34,7 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
 
   return (
     <header className={themes[theme]}>
-      <nav className="container-x flex items-center justify-between py-7 xl:grid xl:grid-cols-[1fr_auto_1fr]">
+      <nav className="container-x flex items-center justify-between py-4 lg:py-5 xl:grid xl:grid-cols-[1fr_auto_1fr]">
         <Link href="/" aria-label="Tribicx home" className="justify-self-start">
           <Image
             src="/assets/img/logo.png"
@@ -43,30 +43,45 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
             height={42}
             preload
             // The logo file is made for dark backgrounds; this turns its white letters black.
-            className={`h-auto w-36 lg:w-44 ${light ? "[filter:invert(1)_hue-rotate(180deg)_brightness(0.65)]" : ""}`}
+            className={`h-auto w-32 lg:w-[148px] ${light ? "[filter:invert(1)_hue-rotate(180deg)_brightness(0.65)]" : ""}`}
           />
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-7 rounded-full border border-current/80 h-[72px] px-7 xl:flex">
-          {navLinks.map((link) => (
-            <li key={link.label}>
-              <Link
-                href={link.href}
-                aria-current={isActive(link.href, pathname) ? "page" : undefined}
-                className={`nav-link text-base hover:opacity-100 ${
-                  isActive(link.href, pathname) ? "font-semibold" : "opacity-85"
-                }`}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+        <ul
+          className={`hidden items-center gap-1 rounded-full border p-1.5 xl:flex ${
+            light
+              ? "border-black/12 bg-black/[0.03]"
+              : "border-white/15 bg-white/[0.05] backdrop-blur-md"
+          }`}
+        >
+          {navLinks.map((link) => {
+            const active = isActive(link.href, pathname);
+            return (
+              <li key={link.label}>
+                <Link
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`inline-flex items-center rounded-full px-4 py-2 text-sm transition-colors ${
+                    active
+                      ? light
+                        ? "bg-black font-medium text-white"
+                        : "bg-white/15 font-medium text-white"
+                      : light
+                        ? "text-black/75 hover:bg-black/[0.05] hover:text-black"
+                        : "text-white/80 hover:bg-white/[0.07] hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <Link
           href="/schedule-meeting"
-          className="btn-gradient hidden h-[52px] items-center gap-2.5 justify-self-end rounded-lg px-8 font-medium text-white xl:inline-flex"
+          className="btn-gradient hidden h-[44px] items-center gap-2 justify-self-end rounded-lg px-5 text-sm font-medium text-white xl:inline-flex"
         >
           Schedule a Meeting <ButtonArrow />
         </Link>
@@ -79,30 +94,46 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
           aria-expanded={open}
           className="-m-2 p-2 xl:hidden"
         >
-          {open ? <X size={28} aria-hidden="true" /> : <Menu size={28} aria-hidden="true" />}
+          {open ? <X size={26} aria-hidden="true" /> : <Menu size={26} aria-hidden="true" />}
         </button>
       </nav>
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-current/10 container-x pb-6 xl:hidden">
-          <ul className="flex flex-col gap-4 py-4">
-            {navLinks.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="opacity-85 hover:opacity-100"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+        <div
+          className={`border-t container-x pb-6 xl:hidden ${
+            light ? "border-black/10" : "border-white/10 bg-black/70 backdrop-blur-md"
+          }`}
+        >
+          <ul className="flex flex-col gap-1 py-4">
+            {navLinks.map((link) => {
+              const active = isActive(link.href, pathname);
+              return (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`block rounded-lg px-3 py-2.5 text-sm transition-colors ${
+                      active
+                        ? light
+                          ? "bg-black/8 font-medium text-black"
+                          : "bg-white/12 font-medium text-white"
+                        : light
+                          ? "text-black/75 hover:text-black"
+                          : "text-white/80 hover:text-white"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <Link
             href="/schedule-meeting"
             onClick={() => setOpen(false)}
-            className="btn-gradient inline-flex h-[52px] items-center gap-2.5 rounded-lg px-8 font-medium text-white"
+            className="btn-gradient inline-flex h-[46px] items-center gap-2 rounded-lg px-6 text-sm font-medium text-white"
           >
             Schedule a Meeting <ButtonArrow />
           </Link>
