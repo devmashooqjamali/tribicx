@@ -45,7 +45,7 @@ export default function Hero() {
     >
       <Navbar theme="transparent" />
 
-      <HeroFade className="container-x relative pb-12 pt-6 sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10 short:pb-10 short:pt-4">
+      <HeroFade className="container-x relative pb-12 pt-6 sm:pb-16 sm:pt-8 lg:px-10 lg:pb-[110px] lg:pt-[110px] xl:px-12 short:pb-[110px] short:pt-[110px]">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12 xl:gap-16">
           {/* Left column: human-proportioned typography, crisp copy, clear CTAs */}
           <div className="max-w-[520px]">
@@ -75,7 +75,7 @@ export default function Hero() {
               </Link>
             </div>
 
-            <div className="rise rise-4 mt-7 flex items-center" aria-label="Tribicx clients">
+            <div className="rise rise-4 mt-7 flex items-center gap-3" aria-label="Tribicx clients">
               {[
                 "/assets/img/testimonials/client-1.webp",
                 "/assets/img/testimonials/client-2.webp",
@@ -97,11 +97,16 @@ export default function Hero() {
                   />
                 </div>
               ))}
+              <p className="ml-1 text-[12px] font-medium text-[#b6dcda] sm:text-[13px]">
+                Trusted by 50+ growing brands
+              </p>
             </div>
           </div>
 
           {/* Right column: interactive product showcase carousel */}
-          <HeroShowcase onSlideChange={setActiveSlide} />
+          <div className="lg:w-full lg:justify-self-stretch">
+            <HeroShowcase onSlideChange={setActiveSlide} />
+          </div>
         </div>
       </HeroFade>
     </section>
