@@ -10,22 +10,22 @@ import Navbar from "./Navbar";
 
 const heroCopy = [
   {
-    heading: "Pet AI Coach",
-    accent: "A More Personal Pet Experience",
+    heading: "AI Agents & Chatbots",
+    accent: "That Work Around the Clock",
     description:
-      "Smart, intuitive mobile experiences that make everyday interactions simpler, faster, and more human.",
+      "Custom AI agents and chatbots that answer customers, automate busy work and plug into the tools you already use.",
   },
   {
-    heading: "FinTech Interfaces",
-    accent: "Designed for Clear Decisions",
+    heading: "Custom Software",
+    accent: "Built Around How You Work",
     description:
-      "A focused mobile trading experience that turns complex market data into confident, easy-to-follow actions.",
+      "Inventory, billing, CRM and other business software, built around your workflow for your team and your clients.",
   },
   {
-    heading: "E-Commerce Experiences",
-    accent: "Created to Convert",
+    heading: "Digital Marketing",
+    accent: "That Brings the Right Customers",
     description:
-      "A polished digital store that presents products clearly, builds trust, and makes every purchase feel effortless.",
+      "SEO, paid ads, social media and email campaigns planned around data and measured on real results.",
   },
 ] as const;
 
@@ -75,30 +75,26 @@ export default function Hero() {
               </Link>
             </div>
 
-            <div className="rise rise-4 mt-7 flex items-center gap-3" aria-label="Tribicx clients">
-              {[
-                "/assets/img/testimonials/client-1.webp",
-                "/assets/img/testimonials/client-2.webp",
-                "/assets/img/testimonials/client-3.webp",
-                "/assets/img/saas/client-1.webp",
-                "/assets/img/saas/client-2.webp",
-              ].map((src, index) => (
-                <div
-                  key={src}
-                  className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-[#09201f] bg-[#0d3433] shadow-[0_4px_14px_rgba(0,0,0,0.24)]"
-                  style={{ marginLeft: index === 0 ? 0 : "-10px" }}
-                >
-                  <Image
-                    src={src}
-                    alt=""
-                    fill
-                    sizes="40px"
-                    className="object-cover"
-                  />
-                </div>
-              ))}
-              <p className="ml-1 text-[12px] font-medium text-[#b6dcda] sm:text-[13px]">
-                Trusted by 50+ growing brands
+            <div className="rise rise-4 mt-8 flex items-center gap-4">
+              <div className="flex shrink-0 -space-x-3.5" aria-hidden="true">
+                {[
+                  "/assets/img/testimonials/client-1.webp",
+                  "/assets/img/testimonials/client-2.webp",
+                  "/assets/img/testimonials/client-3.webp",
+                  "/assets/img/saas/client-1.webp",
+                  "/assets/img/saas/client-2.webp",
+                ].map((src) => (
+                  <div
+                    key={src}
+                    className="relative h-10 w-10 overflow-hidden rounded-full bg-[#0d3433] ring-2 ring-[#061a1a] shadow-[0_4px_10px_rgba(0,0,0,0.3)]"
+                  >
+                    <Image src={src} alt="" fill sizes="40px" className="object-cover" />
+                  </div>
+                ))}
+              </div>
+              <p className="text-[13px] leading-snug text-[#b6dcda] sm:text-sm">
+                <span className="block font-semibold text-white">Trusted by 50+ growing brands</span>
+                to design, build and launch their digital products
               </p>
             </div>
           </div>
