@@ -26,7 +26,7 @@ const slides: ShowcaseSlide[] = [
   },
   {
     id: "marketing",
-    title: "Digital Marketing",
+    title: "Mobile Apps",
     description:
       "A social media ad on phone, surrounded by paid campaign, Google ranking, email and website traffic results.",
   },

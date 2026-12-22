@@ -22,10 +22,10 @@ const heroCopy = [
       "Inventory, billing, CRM and other business software, built around your workflow for your team and your clients.",
   },
   {
-    heading: "Digital Marketing",
-    accent: "That Brings the Right Customers",
+    heading: "Mobile Apps",
+    accent: "People Love to Open Every Day",
     description:
-      "SEO, paid ads, social media and email campaigns planned around data and measured on real results.",
+      "iOS and Android apps with clear flows, fast screens and the small details that keep users coming back.",
   },
 ] as const;
 
@@ -45,7 +45,7 @@ export default function Hero() {
     >
       <Navbar theme="transparent" />
 
-      <HeroFade className="container-x relative pb-12 pt-6 sm:pb-16 sm:pt-8 lg:px-10 lg:pb-[110px] lg:pt-[110px] xl:px-12 short:pb-[110px] short:pt-[110px]">
+      <HeroFade className="container-x relative pb-12 pt-6 sm:pb-16 sm:pt-8 lg:px-10 lg:pb-[84px] lg:pt-[84px] xl:px-12 short:pb-[72px] short:pt-[72px]">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-12 xl:gap-16">
           {/* Left column: human-proportioned typography, crisp copy, clear CTAs */}
           <div className="max-w-[520px]">
