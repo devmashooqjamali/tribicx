@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = await findProject(params);
   if (!project) notFound();
 
-  const { title, category, image, headline, summary } = project;
+  const { title, kind, platform, image, headline, summary } = project;
   const details = getDetails(project);
   const shots = getShots(project);
 
@@ -81,14 +81,14 @@ export default async function ProjectPage({ params }: Props) {
             <div className="container-x grid items-end gap-8 lg:grid-cols-2 lg:gap-20">
               <div>
                 <h2 className={heading}>
-                  Enhancing {category === "Mobile App" ? "Mobile App" : "Website"} Experience
+                  Enhancing {{ app: "Mobile App", website: "Website", software: "Software" }[platform]} Experience
                 </h2>
                 <p className={paragraph}>{details.experience}</p>
               </div>
               <div>
                 <p className="text-base text-black/70">Project type</p>
                 <p className="mt-3 inline-block rounded-lg border border-[#0d7a76]/40 px-6 py-4 text-xl font-medium">
-                  {category}
+                  {kind}
                 </p>
               </div>
             </div>

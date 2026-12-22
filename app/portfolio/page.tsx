@@ -6,7 +6,7 @@ import SelectedProjects from "../components/SelectedProjects";
 
 export const metadata: Metadata = {
   title: "Portfolio | Tribicx",
-  description: "Selected mobile app, website design and web development projects by Tribicx.",
+  description: "Websites, mobile apps, CRM and custom software, and AI products designed and built by Tribicx.",
 };
 
 export default function PortfolioPage() {
