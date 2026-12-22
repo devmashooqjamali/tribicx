@@ -13,7 +13,7 @@ export default function Portfolio() {
 
   return (
     <section id="portfolio" className="bg-white text-black">
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-12 lg:py-16">
         {/* Heading */}
         <div className="mx-auto max-w-[830px] text-center">
           <p className="text-lg text-[#0d7a76] md:text-2xl">

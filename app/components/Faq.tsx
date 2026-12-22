@@ -27,7 +27,7 @@ export default function Faq() {
 
   return (
     <section id="faq" className="bg-white text-black">
-      <div className="container-x grid gap-10 py-16 lg:grid-cols-[1fr_1.55fr] lg:gap-12 lg:py-20">
+      <div className="container-x grid gap-10 py-12 lg:grid-cols-[1fr_1.55fr] lg:gap-12 lg:py-16">
         {/* Left: heading */}
         <div>
           <p className="text-lg font-bold text-[#0d7a76] md:text-2xl">FAQ</p>

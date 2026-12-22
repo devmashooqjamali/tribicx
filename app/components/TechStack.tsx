@@ -68,7 +68,7 @@ function MarqueeRow({ icons, reverse = false }: { icons: SimpleIcon[]; reverse?:
 export default function TechStack() {
   return (
     <section id="tech-stack" className="bg-white text-black">
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-12 lg:py-16">
         <div className="mx-auto max-w-[940px] text-center">
           <p className="text-lg text-[#0d7a76] md:text-2xl">
             <span className="font-bold">OUR TECHNOLOGY</span> STACK
@@ -83,7 +83,7 @@ export default function TechStack() {
           </p>
         </div>
 
-        <div className="mt-16 flex flex-col gap-14">
+        <div className="mt-12 flex flex-col gap-12">
           <MarqueeRow icons={rowOne} />
           <MarqueeRow icons={rowTwo} reverse />
         </div>

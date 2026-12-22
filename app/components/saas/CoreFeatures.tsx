@@ -3,7 +3,7 @@ import type { SaasProduct } from "../../lib/saasProducts";
 export default function CoreFeatures({ features }: Pick<SaasProduct, "features">) {
   return (
     <section className="bg-white text-black">
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-12 lg:py-16">
         <div className="text-center">
           <h2 className="text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">Core Features</h2>
           <p className="mt-4 text-base text-black/80">Powerful tools to run and grow your business</p>

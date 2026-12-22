@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function WorkInMotion() {
   return (
     <section className="bg-white text-black">
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-12 lg:py-16">
         <div className="mx-auto max-w-[1000px] text-center">
           <p className="text-lg text-[#0d7a76] md:text-2xl">
             See Our Work <span className="font-bold">in motion</span>

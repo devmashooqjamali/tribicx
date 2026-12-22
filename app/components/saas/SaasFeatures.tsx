@@ -37,7 +37,7 @@ const features: { icon: LucideIcon; title: string; text: string }[] = [
 export default function SaasFeatures() {
   return (
     <section className="bg-white text-black">
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-12 lg:py-16">
         <div className="mx-auto max-w-[640px] text-center">
           <p className="text-lg text-[#0d7a76] md:text-2xl">
             <span className="font-bold">What</span> You Get

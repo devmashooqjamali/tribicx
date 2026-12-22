@@ -32,7 +32,7 @@ export default function SelectedProjects() {
 
   return (
     <section className="bg-white text-black">
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-12 lg:py-16">
         {/* Heading */}
         <div className="mx-auto max-w-[780px] text-center">
           <p className="rise rise-down text-lg text-[#0d7a76] md:text-2xl">

@@ -18,7 +18,7 @@ export default function Agency() {
           "linear-gradient(90deg, #000 0%, #03292d 30%, #05464c 50%, #03292d 70%, #000 100%)",
       }}
     >
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-12 lg:py-16">
         <div className="mx-auto max-w-[820px] text-center">
           <p className="text-lg md:text-2xl">
             Full-Service <span className="font-bold">Digital Agency</span>

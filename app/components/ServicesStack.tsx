@@ -1,41 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP } from "@/app/lib/gsap";
-import { DesignGraphic, MobileGraphic, SaasGraphic, WebAppGraphic, WordPressGraphic } from "./ServiceGraphics";
+import { AiGraphic, ErpGraphic, MarketingGraphic, SaasGraphic } from "./ServiceGraphics";
 
 const cards = [
   {
+    title: "AI Agents & Automation",
+    text: "We plug AI into the systems your business already runs on: chatbots, chat assistants and AI agents that answer customers, qualify leads and handle repetitive work around the clock, plus smart automation for your internal workflows.",
+    tags: ["AI chatbots", "AI agents", "Smart automation", "Internal systems"],
+    Graphic: AiGraphic,
+  },
+  {
     title: "SaaS Product Development",
-    text: "We take SaaS ideas from a first MVP to a product that scales: user accounts and roles, subscriptions and billing, admin dashboards and analytics, on a cloud setup that grows with your customers.",
-    tags: ["MVP to scale", "Subscriptions & billing", "Admin dashboards", "Multi-tenant"],
+    text: "Subscription-based SaaS products with multi-tenant architecture and billing, taken from a first MVP to a platform that scales, with user roles, admin dashboards and analytics on cloud infrastructure and CI/CD built in.",
+    tags: ["MVP to scale", "Multi-tenant", "Subscriptions & billing", "Cloud & DevOps"],
     Graphic: SaasGraphic,
   },
   {
-    title: "Web Application Development",
-    text: "Fast, secure web apps built with React, Next.js, Node.js and Laravel. Customer portals, booking systems, internal tools and APIs, engineered to load quickly and stay easy to maintain.",
-    tags: ["React & Next.js", "Node.js & Laravel", "APIs & integrations", "Speed & SEO"],
-    Graphic: WebAppGraphic,
+    title: "Custom Software: CRM & ERP",
+    text: "Internal software that runs your operations, from CRMs for leads, sales pipelines and follow-ups to ERP for inventory, purchasing, HR and finance, plus external portals and apps for your clients, like the store, purchase, dispatch and accounts system we built for Impress Engineering.",
+    tags: ["Internal software", "External software", "CRM", "ERP", "Inventory & billing"],
+    Graphic: ErpGraphic,
   },
   {
-    title: "Mobile App Development",
-    text: "iOS and Android apps built with Flutter and React Native. We handle design, development, testing and the launch on the App Store and Google Play, then keep improving the app after release.",
-    tags: ["iOS & Android", "Flutter", "React Native", "Store launch"],
-    Graphic: MobileGraphic,
-  },
-  {
-    title: "WordPress Development",
-    text: "Custom WordPress websites and WooCommerce stores your team can update without a developer. Bespoke themes, custom plugins and speed tuning that keep your site fast and visible on Google.",
-    tags: ["Custom themes", "WooCommerce", "Custom plugins", "Speed & SEO"],
-    Graphic: WordPressGraphic,
-  },
-  {
-    title: "UI/UX Design in Figma",
-    text: "Research, user flows, wireframes and pixel-perfect interfaces designed in Figma. You get clickable prototypes to test with real users and a design system your developers can build from.",
-    tags: ["User research", "Wireframes", "Clickable prototypes", "Design systems"],
-    Graphic: DesignGraphic,
+    title: "Digital Marketing & Growth",
+    text: "Brand identities and creatives, plus social media strategy, content, SEO and Google and Meta ad campaigns that grow your audience and turn it into customers, all tracked in clear reports.",
+    tags: ["Social media marketing", "Branding & creatives", "SEO", "Google & Meta Ads", "Analytics"],
+    Graphic: MarketingGraphic,
   },
 ];
 
@@ -54,6 +48,9 @@ const EASE = "ease-[cubic-bezier(0.65,0,0.35,1)]";
  */
 export default function ServicesStack() {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const stickRef = useRef<HTMLDivElement>(null);
+  /* Height of the pinned cards, so the section ends right after them (no empty screen below) */
+  const [stickH, setStickH] = useState(0);
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
 
@@ -70,6 +67,15 @@ export default function ServicesStack() {
     return () => mm.revert();
   });
 
+  // Track the pinned block height (fonts, resize and short screens change it)
+  useEffect(() => {
+    const el = stickRef.current;
+    if (!pinned || !el) return;
+    const ro = new ResizeObserver(() => setStickH(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [pinned]);
+
   // 2) Once the taller wrapper has rendered, map scroll progress to the open card
   useGSAP(
     () => {
@@ -78,7 +84,7 @@ export default function ServicesStack() {
       ScrollTrigger.create({
         trigger: wrapRef.current,
         start: "top top",
-        end: "bottom bottom",
+        end: () => `+=${(cards.length - 1) * SCROLL_PER_CARD * window.innerHeight}`,
         onUpdate: (self) => {
           const next = Math.min(cards.length - 1, Math.floor(self.progress * cards.length));
           setActive((prev) => (prev === next ? prev : next));
@@ -87,7 +93,7 @@ export default function ServicesStack() {
       // The page just got taller, so every ScrollTrigger must measure again
       ScrollTrigger.refresh();
     },
-    { dependencies: [pinned], scope: wrapRef, revertOnUpdate: true },
+    { dependencies: [pinned, stickH], scope: wrapRef, revertOnUpdate: true },
   );
 
   /* Scroll to the middle of a card's stretch, which opens it */
@@ -95,7 +101,7 @@ export default function ServicesStack() {
     const el = wrapRef.current;
     if (!el || !pinned) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
-    const travel = el.offsetHeight - window.innerHeight;
+    const travel = (cards.length - 1) * SCROLL_PER_CARD * window.innerHeight;
     window.scrollTo({ top: top + ((i + 0.5) / cards.length) * travel, behavior: "smooth" });
   };
 
@@ -103,10 +109,10 @@ export default function ServicesStack() {
     <div
       ref={wrapRef}
       data-no-reveal
-      className="mt-10 lg:mt-12"
-      style={pinned ? { height: `${100 + (cards.length - 1) * SCROLL_PER_CARD * 100}vh` } : undefined}
+      className="mt-8 lg:mt-10"
+      style={pinned ? { height: `calc(${stickH}px + ${(cards.length - 1) * SCROLL_PER_CARD * 100}vh)` } : undefined}
     >
-      <div className={pinned ? "sticky top-0 flex h-screen flex-col justify-center py-6" : ""}>
+      <div ref={stickRef} className={pinned ? "sticky top-0 pb-2 pt-[max(24px,6vh)]" : ""}>
         <div className="flex flex-col gap-3.5 short:gap-2">
           {cards.map((card, i) => {
             const open = !pinned || i === active;

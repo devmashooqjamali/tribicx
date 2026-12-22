@@ -105,7 +105,7 @@ function ReviewCard({ review }: { review: Review }) {
 export default function Testimonials() {
   return (
     <section id="about" className="overflow-hidden bg-white text-black">
-      <div className="container-x pt-16 lg:pt-20">
+      <div className="container-x pt-12 lg:pt-16">
         {/* Heading */}
         <div className="mx-auto max-w-[780px] text-center">
           <p className="text-lg font-bold text-[#0d7a76] md:text-2xl">About Us</p>
@@ -130,7 +130,7 @@ export default function Testimonials() {
       </div>
 
       {/* Written reviews: full-width row that scrolls on its own */}
-      <div className="marquee-pause mt-10 pb-16 lg:pb-20">
+      <div className="marquee-pause mt-10 pb-12 lg:pb-16">
         <ul className="marquee-track marquee-left flex w-max gap-7 py-2">
           {[...reviews, ...reviews].map((review, i) => (
             <ReviewCard key={i} review={review} />

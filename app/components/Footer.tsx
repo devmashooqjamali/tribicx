@@ -57,7 +57,7 @@ export default function Footer() {
       />
       <div className="absolute inset-0 bg-black/30" />
 
-      <div className="container-x relative py-16 lg:py-20">
+      <div className="container-x relative py-12 lg:py-16">
         <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
           {/* Brand */}
           <div className="max-w-[400px]">

@@ -4,7 +4,7 @@ import type { SaasProduct } from "../../lib/saasProducts";
 export default function ProductReviews({ reviews }: Pick<SaasProduct, "reviews">) {
   return (
     <section className="bg-white text-black">
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-12 lg:py-16">
         <h2 className="text-center text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
           Trusted by Businesses Worldwide
         </h2>

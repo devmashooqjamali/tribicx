@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: Props) {
 
           {/* More posts */}
           {more.length > 0 && (
-            <section className="container-x pb-16 lg:pb-20">
+            <section className="container-x pb-12 lg:pb-16">
               <h2 className={heading}>More Blogs</h2>
               <div className="mt-8 grid grid-cols-1 gap-5 gap-y-10 md:grid-cols-2">
                 {more.map((p) => (
@@ -124,7 +124,7 @@ export default async function BlogPostPage({ params }: Props) {
           )}
 
           {/* CallToAction has no top padding of its own */}
-          <div className="pt-16 lg:pt-20">
+          <div className="pt-12 lg:pt-16">
             <CallToAction />
           </div>
         </ScrollReveal>

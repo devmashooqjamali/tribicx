@@ -19,7 +19,7 @@ export default function MeetingForm() {
 
   return (
     <section id="meeting-form" className="bg-white text-black">
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-12 lg:py-16">
         <form
           onSubmit={onSubmit}
           className="mx-auto max-w-[784px] rounded-lg border border-[#0d7a76]/50 p-5 md:p-10"

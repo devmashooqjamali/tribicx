@@ -12,7 +12,7 @@ const stories = [
 export default function ClientStories() {
   return (
     <section className="overflow-hidden bg-white text-black">
-      <div className="container-x pt-16 lg:pt-20">
+      <div className="container-x pt-12 lg:pt-16">
         <h2 className="max-w-[560px] text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
           Hear from our clients about their experience!
         </h2>

@@ -29,7 +29,7 @@ export default function SaasProductPage() {
           <ClientStories />
           <SaasProducts />
           {/* CallToAction has no top padding of its own */}
-          <div className="bg-white pt-16 lg:pt-20">
+          <div className="bg-white pt-12 lg:pt-16">
             <CallToAction />
           </div>
           <Faq />

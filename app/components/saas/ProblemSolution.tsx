@@ -11,7 +11,7 @@ export default function ProblemSolution({ problems, solutions }: Props) {
 
   return (
     <section className="bg-white text-black">
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-12 lg:py-16">
         <div className="mx-auto grid max-w-[1070px] gap-12 md:grid-cols-2 md:gap-16 lg:gap-28">
           {columns.map(({ title, items, Icon, heading, badge }) => (
             <div key={title}>

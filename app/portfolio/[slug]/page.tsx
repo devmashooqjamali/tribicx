@@ -77,7 +77,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           {/* Experience */}
-          <section className="pb-16 lg:pb-20">
+          <section className="pb-12 lg:pb-16">
             <div className="container-x grid items-end gap-8 lg:grid-cols-2 lg:gap-20">
               <div>
                 <h2 className={heading}>
@@ -98,14 +98,14 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           {/* Challenge */}
-          <section className="container-x py-16 lg:py-20">
+          <section className="container-x py-12 lg:py-16">
             <h2 className={heading}>Our Challenge</h2>
             <p className={`${paragraph} max-w-[620px]`}>{details.challenge}</p>
             <FramedShot shot={shots[1 % shots.length]} alt="" sizes="100vw" className="mt-10 aspect-[1280/790]" />
           </section>
 
           {/* Engagement */}
-          <section className="py-16 lg:py-20">
+          <section className="py-12 lg:py-16">
             <div className="container-x mx-auto max-w-[1020px] text-center">
               <p className="text-lg font-medium text-[#0d7a76] md:text-2xl">The Impact</p>
               <h2 className={`mt-4 ${heading}`}>Improved Customer Engagement</h2>
@@ -117,7 +117,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           {/* Design, solution and results */}
-          <section className="container-x py-16 lg:py-20">
+          <section className="container-x py-12 lg:py-16">
             <h2 className={`${heading} max-w-[820px]`}>Delivering Brand Trust Through Design</h2>
             <p className={`${paragraph} max-w-[800px]`}>{details.design}</p>
             <CheckList items={details.designPoints} className="mt-8" />
@@ -132,7 +132,7 @@ export default async function ProjectPage({ params }: Props) {
           </section>
 
           {/* CallToAction has no top padding of its own */}
-          <div className="pt-16 lg:pt-20">
+          <div className="pt-12 lg:pt-16">
             <CallToAction />
           </div>
           <Faq />

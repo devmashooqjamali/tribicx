@@ -8,7 +8,7 @@ const video = "";
 export default function SaasVideo() {
   return (
     <section className="bg-white text-black">
-      <div className="container-x pb-16 lg:pb-20">
+      <div className="container-x pb-12 lg:pb-16">
         <h2 className="max-w-[620px] text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
           With Tribicx business success is a by-product
         </h2>

@@ -8,7 +8,7 @@ type Props = { showcase: NonNullable<SaasProduct["showcase"]> };
 export default function ProductShowcase({ showcase }: Props) {
   return (
     <section className="overflow-hidden bg-white text-black">
-      <div className="container-x pt-16 lg:pt-20">
+      <div className="container-x pt-12 lg:pt-16">
         <p className="text-lg font-medium text-[#0d7a76] md:text-2xl">{showcase.tagline}</p>
         <h2 className="mt-3 text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">{showcase.heading}</h2>
         <p className="mt-6 max-w-[810px] text-base leading-relaxed text-black/80">{showcase.text}</p>

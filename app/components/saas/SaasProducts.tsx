@@ -5,7 +5,7 @@ import { saasProducts } from "../../lib/saasProducts";
 export default function SaasProducts() {
   return (
     <section className="bg-white text-black">
-      <div className="container-x py-16 lg:py-20">
+      <div className="container-x py-12 lg:py-16">
         <h2 className="text-3xl leading-tight sm:text-4xl lg:text-5xl">
           Explore our <span className="font-semibold">SaaS product</span>
         </h2>

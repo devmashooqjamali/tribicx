@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 export default function CallToAction() {
   return (
     <section id="contact" className="bg-white">
-      <div className="container-x pb-16 lg:pb-20">
+      <div className="container-x pb-12 lg:pb-16">
         <div className="relative overflow-hidden rounded-2xl text-white">
           <Image
             src="/assets/img/blog/cta-bg.webp"
