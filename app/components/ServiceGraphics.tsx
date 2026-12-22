@@ -386,3 +386,76 @@ export function ErpGraphic() {
     </Frame>
   );
 }
+
+/* Internal & external software: the team's admin panel behind, the client portal in front */
+export function SoftwareGraphic() {
+  const id = "g-soft";
+  const rows = [
+    { name: "Order #2048", status: "In production", w: 0.62 },
+    { name: "Order #2047", status: "Dispatched", w: 0.86 },
+    { name: "Order #2046", status: "Invoiced", w: 1 },
+  ];
+  const steps = [
+    { label: "Order placed", done: true },
+    { label: "In production", done: true },
+    { label: "Dispatched", done: false },
+  ];
+  return (
+    <Frame id={id}>
+      {/* Internal: team workspace */}
+      <rect x={120} y={34} width={320} height={232} rx={18} {...panel(id)} opacity={0.85} filter={`url(#${id}-shadow)`} />
+      <Dots x={140} y={56} />
+      <text x={186} y={60} fontSize={10} fontWeight={600} fill="#ffffff" fillOpacity={0.55} fontFamily="inherit">
+        Internal · Team workspace
+      </text>
+      {rows.map((r, i) => (
+        <g key={r.name}>
+          <rect x={232} y={82 + i * 44} width={180} height={34} rx={10} fill="#ffffff" fillOpacity={0.05} stroke={line} strokeOpacity={0.14} />
+          <text x={246} y={97 + i * 44} fontSize={10} fontWeight={700} fill="#ffffff" fontFamily="inherit">
+            {r.name}
+          </text>
+          <text x={246} y={110 + i * 44} fontSize={8.5} fill="#ffffff" fillOpacity={0.5} fontFamily="inherit">
+            {r.status}
+          </text>
+          <rect x={330} y={101 + i * 44} width={66} height={4} rx={2} fill="#ffffff" fillOpacity={0.1} />
+          <rect x={330} y={101 + i * 44} width={66 * r.w} height={4} rx={2} fill={line} opacity={0.8} />
+        </g>
+      ))}
+
+      {/* Sync between the two */}
+      <path d="M212 150 C 232 150, 232 112, 232 99" fill="none" stroke={line} strokeWidth={1.6} strokeDasharray="4 4" opacity={0.6} />
+      <circle cx={212} cy={150} r={4} fill={line} />
+
+      {/* External: client portal */}
+      <g filter={`url(#${id}-shadow)`}>
+        <rect x={28} y={128} width={184} height={206} rx={20} fill="#0b2a2e" stroke={`url(#${id}-edge)`} strokeWidth={1.2} />
+      </g>
+      <text x={46} y={156} fontSize={12} fontWeight={700} fill="#ffffff" fontFamily="inherit">
+        Client portal
+      </text>
+      <rect x={136} y={144} width={60} height={18} rx={9} fill={`url(#${id}-accent)`} />
+      <text x={166} y={156.5} fontSize={8.5} fontWeight={700} fill="#052226" textAnchor="middle" fontFamily="inherit">
+        External
+      </text>
+      <text x={46} y={184} fontSize={9} fill="#ffffff" fillOpacity={0.5} fontFamily="inherit">
+        Order #2048
+      </text>
+      {steps.map((s, i) => (
+        <g key={s.label}>
+          {i < steps.length - 1 && (
+            <line x1={54} y1={206 + i * 30} x2={54} y2={230 + i * 30} stroke={line} strokeOpacity={s.done && steps[i + 1].done ? 0.8 : 0.2} strokeWidth={2} />
+          )}
+          <circle cx={54} cy={202 + i * 30} r={7} fill={s.done ? line : "none"} stroke={line} strokeOpacity={s.done ? 1 : 0.4} strokeWidth={1.5} />
+          {s.done && <path d={`M50.5 ${202 + i * 30} l2.5 2.5 l4.5 -5`} fill="none" stroke="#052226" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />}
+          <text x={70} y={206 + i * 30} fontSize={10} fontWeight={s.done ? 600 : 400} fill="#ffffff" fillOpacity={s.done ? 0.9 : 0.45} fontFamily="inherit">
+            {s.label}
+          </text>
+        </g>
+      ))}
+      <rect x={44} y={290} width={152} height={30} rx={15} fill={`url(#${id}-accent)`} />
+      <text x={120} y={309} fontSize={10} fontWeight={700} fill="#052226" textAnchor="middle" fontFamily="inherit">
+        Track order
+      </text>
+    </Frame>
+  );
+}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP } from "@/app/lib/gsap";
-import { AiGraphic, ErpGraphic, MarketingGraphic, SaasGraphic } from "./ServiceGraphics";
+import { AiGraphic, ErpGraphic, MarketingGraphic, SaasGraphic, SoftwareGraphic } from "./ServiceGraphics";
 
 const cards = [
   {
@@ -20,9 +20,15 @@ const cards = [
     Graphic: SaasGraphic,
   },
   {
-    title: "Custom Software: CRM & ERP",
-    text: "Internal software that runs your operations, from CRMs for leads, sales pipelines and follow-ups to ERP for inventory, purchasing, HR and finance, plus external portals and apps for your clients, like the store, purchase, dispatch and accounts system we built for Impress Engineering.",
-    tags: ["Internal software", "External software", "CRM", "ERP", "Inventory & billing"],
+    title: "Internal & External Software",
+    text: "Custom software for both sides of your business: internal tools that run your team, like admin panels, workflows and approvals, and external portals and apps your clients use to order, track and pay, all connected to the same data.",
+    tags: ["Internal tools", "Client portals", "Admin dashboards", "Integrations & APIs"],
+    Graphic: SoftwareGraphic,
+  },
+  {
+    title: "CRM & ERP Systems",
+    text: "CRMs that capture leads, move deals through your sales pipeline and never miss a follow-up, and ERP that runs inventory, purchasing, HR and finance from one place, like the store, purchase, dispatch and accounts system we built for Impress Engineering.",
+    tags: ["Lead management", "Sales pipelines", "Inventory & stock", "Purchasing", "Finance & reporting"],
     Graphic: ErpGraphic,
   },
   {
