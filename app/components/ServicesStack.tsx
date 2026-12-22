@@ -48,9 +48,9 @@ const EASE = "ease-[cubic-bezier(0.65,0,0.35,1)]";
 /**
  * Stacked service cards: on desktop the stack sticks to the screen while you
  * scroll, and the scroll position decides which card is open (black, with text,
- * tags and its illustration). The others stay closed and light grey; clicking one
- * scrolls to it. Short laptop screens get a more compact stack so it always fits, and
- * very short windows open cards by click instead of pinning. On phones every card is open.
+ * tags and its illustration). The others stay closed and light grey until you
+ * scroll to them. Short laptop screens get a more compact stack, and in very short windows
+ * the stack sticks higher so the open card stays in view. On phones every card is open.
  */
 export default function ServicesStack() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -59,31 +59,26 @@ export default function ServicesStack() {
   const [stickH, setStickH] = useState(0);
   const [active, setActive] = useState(0);
   /*
-    pin:   laptops and desktops. The stack sticks and scrolling opens one card after another.
-    click: wide but short windows (zoomed in, small laptops), where the pinned stack would not
-           fit. One card is open at a time and clicking a title opens it.
-    list:  phones. Every card is open, one under the other.
-    This no longer depends on "reduce motion": many Windows laptops have animations turned
-    off, and they used to fall back to every card open at once.
+    pin:  laptops and desktops, whatever their height. The stack sticks and scrolling opens
+          one card after another. (It used to fall back to "every card open" when animations
+          were turned off in Windows, and to click-to-open in short windows.)
+    list: phones. Every card is open, one under the other.
   */
-  const [mode, setMode] = useState<"pin" | "click" | "list">("list");
+  const [mode, setMode] = useState<"pin" | "list">("list");
   const pinned = mode === "pin";
+  /* In a window shorter than the stack, it sticks higher up so the bottom (the open card) stays in view */
+  const [stickTop, setStickTop] = useState(0);
 
-  // 1) Pick the mode from the window size, and update it when the window changes
+  // 1) Pick the mode from the window width, and update it when the window changes
   useGSAP(() => {
     const mm = gsap.matchMedia();
-    mm.add(
-      {
-        pin: "(min-width: 768px) and (min-height: 600px)",
-        click: "(min-width: 768px) and (max-height: 599.98px)",
-        list: "(max-width: 767.98px)",
-      },
-      (ctx) => {
-        const { pin, click } = ctx.conditions as Record<string, boolean>;
-        setMode(pin ? "pin" : click ? "click" : "list");
-        return () => setActive(0);
-      },
-    );
+    mm.add("(min-width: 768px)", () => {
+      setMode("pin");
+      return () => {
+        setMode("list");
+        setActive(0);
+      };
+    });
     return () => mm.revert();
   });
 
@@ -91,9 +86,17 @@ export default function ServicesStack() {
   useEffect(() => {
     const el = stickRef.current;
     if (!pinned || !el) return;
-    const ro = new ResizeObserver(() => setStickH(el.offsetHeight));
+    const measure = () => {
+      setStickH(el.offsetHeight);
+      setStickTop(Math.min(0, window.innerHeight - el.offsetHeight));
+    };
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
-    return () => ro.disconnect();
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [pinned]);
 
   // 2) Once the taller wrapper has rendered, map scroll progress to the open card
@@ -103,7 +106,8 @@ export default function ServicesStack() {
 
       ScrollTrigger.create({
         trigger: wrapRef.current,
-        start: "top top",
+        // The stack starts sticking when the wrapper reaches its sticky top (0, or higher in short windows)
+        start: `top ${stickTop}px`,
         end: () => `+=${(cards.length - 1) * SCROLL_PER_CARD * window.innerHeight}`,
         onUpdate: (self) => {
           const next = Math.min(cards.length - 1, Math.floor(self.progress * cards.length));
@@ -113,21 +117,8 @@ export default function ServicesStack() {
       // The page just got taller, so every ScrollTrigger must measure again
       ScrollTrigger.refresh();
     },
-    { dependencies: [pinned, stickH], scope: wrapRef, revertOnUpdate: true },
+    { dependencies: [pinned, stickH, stickTop], scope: wrapRef, revertOnUpdate: true },
   );
-
-  /* Pinned: scroll to the middle of a card's stretch, which opens it. Otherwise just open it. */
-  const openCard = (i: number) => {
-    if (mode === "click") {
-      setActive(i);
-      return;
-    }
-    const el = wrapRef.current;
-    if (!el || !pinned) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const travel = (cards.length - 1) * SCROLL_PER_CARD * window.innerHeight;
-    window.scrollTo({ top: top + ((i + 0.5) / cards.length) * travel, behavior: "smooth" });
-  };
 
   return (
     <div
@@ -136,16 +127,15 @@ export default function ServicesStack() {
       className="mt-8 lg:mt-10"
       style={pinned ? { height: `calc(${stickH}px + ${(cards.length - 1) * SCROLL_PER_CARD * 100}vh)` } : undefined}
     >
-      <div ref={stickRef} className={pinned ? "sticky top-0 pb-2 pt-[max(24px,6vh)]" : ""}>
+      <div ref={stickRef} className={pinned ? "sticky pb-2 pt-[max(24px,6vh)]" : ""} style={pinned ? { top: stickTop } : undefined}>
         <div className="flex flex-col gap-3.5 short:gap-2">
           {cards.map((card, i) => {
             const open = mode === "list" || i === active;
             return (
               <article
                 key={card.title}
-                onClick={open ? undefined : () => openCard(i)}
                 className={`relative isolate overflow-hidden rounded-[28px] px-7 transition-colors duration-700 sm:px-9 md:px-12 lg:px-14 ${EASE} ${
-                  open ? "bg-black text-white" : "cursor-pointer bg-[#efefef] text-black hover:bg-[#e6e6e6]"
+                  open ? "bg-black text-white" : "bg-[#efefef] text-black"
                 }`}
               >
                 {/* Soft teal light behind the open card's illustration */}
@@ -173,22 +163,9 @@ export default function ServicesStack() {
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    {mode !== "list" && !open ? (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openCard(i);
-                        }}
-                        className="cursor-pointer text-left text-2xl font-medium tracking-[-0.02em] md:text-4xl lg:text-[44px] short:text-[28px]"
-                      >
-                        {card.title}
-                      </button>
-                    ) : (
-                      <span className="text-2xl font-medium tracking-[-0.02em] md:text-4xl lg:text-[44px] short:text-[28px]">
-                        {card.title}
-                      </span>
-                    )}
+                    <span className="text-2xl font-medium tracking-[-0.02em] md:text-4xl lg:text-[44px] short:text-[28px]">
+                      {card.title}
+                    </span>
                   </h3>
 
                   {/* Accordion: the grid row animates between 0fr (closed) and 1fr (open) */}
