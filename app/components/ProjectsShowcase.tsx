@@ -5,11 +5,11 @@ import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP } from "@/app/lib/gsap";
-import { categories, projectsIn, projects, type Category, type Project } from "../lib/projects";
+import { categories, projectsIn, type Category, type Project } from "../lib/projects";
 
 /*
   Project grid with filters, used on the home page (first few projects and a
-  "View all" button) and on /portfolio (every project).
+  "View all projects" link) and on /portfolio (every project).
   Rows alternate between two wide-and-narrow cards and three equal cards, so the
   grid reads as a curated selection rather than a wall of thumbnails.
   The one motion moment: each card's picture wipes up from the bottom while the
@@ -148,9 +148,9 @@ export default function ProjectsShowcase({ limit, as: Heading = "h2", eyebrow, t
           {limit && (
             <Link
               href="/portfolio"
-              className="group/all hidden shrink-0 items-center gap-2 text-base font-medium text-[#0d7a76] underline-offset-[6px] hover:underline md:inline-flex"
+              className="group/all inline-flex shrink-0 items-center gap-2 self-start text-base font-medium text-[#0d7a76] underline-offset-[6px] hover:underline md:self-auto"
             >
-              All {projects.length} projects
+              View all projects
               <ArrowRight size={18} aria-hidden="true" className={`transition-transform duration-300 ${EASE} group-hover/all:translate-x-1`} />
             </Link>
           )}
@@ -167,17 +167,6 @@ export default function ProjectsShowcase({ limit, as: Heading = "h2", eyebrow, t
           ))}
         </div>
 
-        {limit && (
-          <div className="mt-14 flex justify-center">
-            <Link
-              href="/portfolio"
-              className="btn-gradient inline-flex items-center gap-2.5 rounded-lg px-8 py-3.5 text-base font-semibold text-white"
-            >
-              View all projects
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
-        )}
       </div>
     </section>
   );
@@ -261,14 +250,18 @@ function ProjectTile({ project, span, inRow, priority }: { project: Project; spa
         >
           <div data-pic className="absolute inset-0">
             {fit === "cover" && (
-              <Image
-                src={image}
-                alt={`${title} project`}
-                fill
-                sizes={sizes}
-                priority={priority}
-                className={`object-cover transition-transform duration-[900ms] ${EASE} group-hover:scale-[1.04]`}
-              />
+              <>
+                {/* The same picture, blurred, fills the space around the full one */}
+                <Image src={image} alt="" aria-hidden="true" fill sizes="10vw" className="scale-125 object-cover blur-2xl" />
+                <Image
+                  src={image}
+                  alt={`${title} project`}
+                  fill
+                  sizes={sizes}
+                  priority={priority}
+                  className={`object-contain transition-transform duration-[900ms] ${EASE} group-hover:scale-[1.03]`}
+                />
+              </>
             )}
             {fit === "contain" && (
               <div className={`absolute inset-[7%] transition-transform duration-[900ms] ${EASE} group-hover:-translate-y-1.5 group-hover:scale-[1.03]`}>

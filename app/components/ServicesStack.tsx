@@ -21,8 +21,8 @@ const cards = [
   },
   {
     title: "Internal & External Software",
-    text: "Custom software for both sides of your business: internal tools that run your team, like admin panels, workflows and approvals, and external portals and apps your clients use to order, track and pay, all connected to the same data.",
-    tags: ["Internal tools", "Client portals", "Admin dashboards", "Integrations & APIs"],
+    text: "Internal systems your team runs the business on, like the admin panels we built for Mapalu and House of Play, and external apps your customers use. For Click To Integrate we built both: a customer app, a repairman dashboard and an admin panel as one connected platform.",
+    tags: ["Internal systems", "Customer apps & portals", "Admin panels", "Connected platforms"],
     Graphic: SoftwareGraphic,
   },
   {
@@ -49,8 +49,8 @@ const EASE = "ease-[cubic-bezier(0.65,0,0.35,1)]";
  * Stacked service cards: on desktop the stack sticks to the screen while you
  * scroll, and the scroll position decides which card is open (black, with text,
  * tags and its illustration). The others stay closed and light grey; clicking one
- * scrolls to it. Short laptop screens get a more compact stack so it always fits.
- * On mobile, and with reduced motion, every card is simply open, with no pinning.
+ * scrolls to it. Short laptop screens get a more compact stack so it always fits, and
+ * very short windows open cards by click instead of pinning. On phones every card is open.
  */
 export default function ServicesStack() {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -58,18 +58,32 @@ export default function ServicesStack() {
   /* Height of the pinned cards, so the section ends right after them (no empty screen below) */
   const [stickH, setStickH] = useState(0);
   const [active, setActive] = useState(0);
-  const [pinned, setPinned] = useState(false);
+  /*
+    pin:   laptops and desktops. The stack sticks and scrolling opens one card after another.
+    click: wide but short windows (zoomed in, small laptops), where the pinned stack would not
+           fit. One card is open at a time and clicking a title opens it.
+    list:  phones. Every card is open, one under the other.
+    This no longer depends on "reduce motion": many Windows laptops have animations turned
+    off, and they used to fall back to every card open at once.
+  */
+  const [mode, setMode] = useState<"pin" | "click" | "list">("list");
+  const pinned = mode === "pin";
 
-  // 1) Pin only on desktop, and not for people who turned on "reduce motion"
+  // 1) Pick the mode from the window size, and update it when the window changes
   useGSAP(() => {
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)", () => {
-      setPinned(true);
-      return () => {
-        setPinned(false);
-        setActive(0);
-      };
-    });
+    mm.add(
+      {
+        pin: "(min-width: 768px) and (min-height: 600px)",
+        click: "(min-width: 768px) and (max-height: 599.98px)",
+        list: "(max-width: 767.98px)",
+      },
+      (ctx) => {
+        const { pin, click } = ctx.conditions as Record<string, boolean>;
+        setMode(pin ? "pin" : click ? "click" : "list");
+        return () => setActive(0);
+      },
+    );
     return () => mm.revert();
   });
 
@@ -102,8 +116,12 @@ export default function ServicesStack() {
     { dependencies: [pinned, stickH], scope: wrapRef, revertOnUpdate: true },
   );
 
-  /* Scroll to the middle of a card's stretch, which opens it */
+  /* Pinned: scroll to the middle of a card's stretch, which opens it. Otherwise just open it. */
   const openCard = (i: number) => {
+    if (mode === "click") {
+      setActive(i);
+      return;
+    }
     const el = wrapRef.current;
     if (!el || !pinned) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
@@ -121,7 +139,7 @@ export default function ServicesStack() {
       <div ref={stickRef} className={pinned ? "sticky top-0 pb-2 pt-[max(24px,6vh)]" : ""}>
         <div className="flex flex-col gap-3.5 short:gap-2">
           {cards.map((card, i) => {
-            const open = !pinned || i === active;
+            const open = mode === "list" || i === active;
             return (
               <article
                 key={card.title}
@@ -155,7 +173,7 @@ export default function ServicesStack() {
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    {pinned && !open ? (
+                    {mode !== "list" && !open ? (
                       <button
                         type="button"
                         onClick={(e) => {
