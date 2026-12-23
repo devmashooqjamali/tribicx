@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import TiltCard from "./TiltCard";
 
 /*
   "Thoughts"-style cards: dark tiles with generated tech artwork behind the text.
@@ -272,46 +273,48 @@ export default function Agency() {
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
           {cards.map(({ tag, title, text, Art }) => (
-            <article
-              key={title}
-              className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#050707]"
-              style={{ aspectRatio: "4 / 5" }}
-            >
-              <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
+            <TiltCard key={title} className="group" style={{ aspectRatio: "4 / 5" }}>
+              <article className="absolute inset-0 overflow-hidden rounded-3xl border border-white/10 bg-[#050707]">
                 <Art />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7">
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+              </article>
+              {/* Floats above the card so it shifts against the artwork as the card tilts */}
+              <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7" style={{ transform: "translateZ(30px)" }}>
                 <p className="text-xs font-semibold tracking-wide text-[#3dfafc]">{tag}</p>
                 <h3 className="mt-3 text-2xl font-medium leading-tight lg:text-[28px]">{title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-white/60">{text}</p>
               </div>
-            </article>
+            </TiltCard>
           ))}
 
-          <Link
-            href="/services"
-            aria-label="Explore all Tribicx services"
-            className="group relative block overflow-hidden rounded-3xl border border-white/10 bg-[#050707] transition-colors hover:border-[#3dfafc]/40"
-            style={{ aspectRatio: "4 / 5" }}
-          >
-            <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
-              <ServicesArt />
-            </div>
-            {/* Dark at the top and bottom so both lines of text stay readable */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black via-black/30 to-black/80" />
-            <div className="relative flex h-full flex-col justify-between p-7 lg:p-8">
-              <p className="text-3xl font-medium leading-tight lg:text-[34px]">
-                See how we build products with technical clarity and structural craft.
-              </p>
-              <span className="inline-flex items-center gap-3 font-semibold text-white">
-                Explore All Services
-                <span className="grid h-6 w-6 place-items-center rounded-md border border-white/70 transition-colors group-hover:bg-white group-hover:text-black">
-                  <ArrowUpRight size={14} />
+          <TiltCard style={{ aspectRatio: "4 / 5" }}>
+            <Link
+              href="/services"
+              aria-label="Explore all Tribicx services"
+              className="group absolute inset-0 block"
+              style={{ transformStyle: "preserve-3d" }}
+            >
+              <div className="absolute inset-0 overflow-hidden rounded-3xl border border-white/10 bg-[#050707] transition-colors group-hover:border-[#3dfafc]/40">
+                <ServicesArt />
+                {/* Dark at the top and bottom so both lines of text stay readable */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black via-black/30 to-black/80" />
+              </div>
+              <div
+                className="absolute inset-0 flex flex-col justify-between p-7 lg:p-8"
+                style={{ transform: "translateZ(30px)" }}
+              >
+                <p className="text-3xl font-medium leading-tight lg:text-[34px]">
+                  See how we build products with technical clarity and structural craft.
+                </p>
+                <span className="inline-flex items-center gap-3 font-semibold text-white transition-transform duration-300 group-hover:translate-x-1">
+                  Explore All Services
+                  <span className="grid h-6 w-6 place-items-center rounded-md border border-white/70 transition-colors group-hover:bg-white group-hover:text-black">
+                    <ArrowUpRight size={14} />
+                  </span>
                 </span>
-              </span>
-            </div>
-          </Link>
+              </div>
+            </Link>
+          </TiltCard>
         </div>
       </div>
     </section>

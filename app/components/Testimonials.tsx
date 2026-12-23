@@ -1,14 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
-import { Play } from "lucide-react";
+import { useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Play, Quote } from "lucide-react";
 
 type VideoTestimonial = {
   name: string;
-  // Put files in public/assets/img/testimonials/ and set the paths here.
-  poster?: string; // thumbnail image shown before play
-  video?: string; // e.g. "/assets/video/client-1.mp4"
+  /** Portrait 9:16 MP4 in public/assets/video/ */
+  video: string;
+  /** Still from the video, shown until it loads */
+  poster: string;
 };
 
 type Review = {
@@ -18,12 +20,11 @@ type Review = {
   avatar?: string;
 };
 
-// These thumbnails were exported from Figma with the play button already drawn on them,
-// so the card shows no extra play icon on top of a poster.
+// Videos are 9:16 portrait. The cards use the same shape, so they fill edge to edge.
+// Their intros were trimmed so they open on the client speaking.
 const videos: VideoTestimonial[] = [
-  { name: "Client 1", poster: "/assets/img/testimonials/client-1.webp" },
-  { name: "Client 2", poster: "/assets/img/testimonials/client-2.webp" },
-  { name: "Client 3", poster: "/assets/img/testimonials/client-3.webp" },
+  { name: "Client 1", video: "/assets/video/client-review-1.mp4?v=2", poster: "/assets/video/client-review-1.jpg?v=2" },
+  { name: "Client 2", video: "/assets/video/client-review-2.mp4?v=2", poster: "/assets/video/client-review-2.jpg?v=2" },
 ];
 
 const reviewText =
@@ -36,42 +37,99 @@ const reviews: Review[] = [
   { name: "Joseph Todd", role: "Founder Nounce.ai", text: reviewText },
 ];
 
+const cardShape =
+  "relative aspect-[9/16] w-[72vw] max-w-[320px] shrink-0 snap-center overflow-hidden rounded-2xl md:w-auto md:max-w-none";
+
+/**
+ * Hovering plays a silent preview; leaving pauses it. Clicking plays the full
+ * review from the start, with sound and player controls.
+ */
 function VideoCard({ item }: { item: VideoTestimonial }) {
-  const [playing, setPlaying] = useState(false);
+  const [mode, setMode] = useState<"idle" | "preview" | "playing">("idle");
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const preview = () => {
+    const v = videoRef.current;
+    if (!v || mode !== "idle") return;
+    v.muted = true;
+    v.play().catch(() => {});
+    setMode("preview");
+  };
+
+  const stopPreview = () => {
+    if (mode !== "preview") return;
+    videoRef.current?.pause();
+    setMode("idle");
+  };
+
+  const playFull = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.currentTime = 0;
+    v.muted = false;
+    v.play().catch(() => {});
+    setMode("playing");
+  };
 
   return (
-    <div className="relative aspect-[412/380] overflow-hidden rounded-2xl bg-gradient-to-br from-[#d9dde1] to-[#b9c0c6]">
-      {playing && item.video ? (
-        <video src={item.video} poster={item.poster} controls autoPlay className="h-full w-full object-cover" />
-      ) : (
-        <>
-          {item.poster && (
-            <Image
-              src={item.poster}
-              alt={`${item.name} testimonial`}
-              fill
-              sizes="(min-width: 768px) 33vw, 100vw"
-              className="object-cover"
-            />
-          )}
-          <button
-            type="button"
-            onClick={() => setPlaying(true)}
-            disabled={!item.video}
-            aria-label={`Play ${item.name} testimonial`}
-            className={
-              item.poster
-                ? // Poster already shows a play button: cover the card with an invisible click area
-                  "absolute inset-0 cursor-pointer disabled:cursor-default"
-                : "absolute left-1/2 top-1/2 flex h-[70px] w-[70px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/60 backdrop-blur-sm transition-transform hover:scale-110 disabled:cursor-default disabled:hover:scale-100"
-            }
-          >
-            {!item.poster && (
-              <Play size={28} className="ml-1 fill-black text-black" aria-hidden="true" />
-            )}
-          </button>
-        </>
+    <div className={`group bg-black ${cardShape}`} onPointerEnter={preview} onPointerLeave={stopPreview}>
+      <video
+        ref={videoRef}
+        src={item.video}
+        poster={item.poster}
+        preload="metadata"
+        playsInline
+        loop={mode === "preview"}
+        controls={mode === "playing"}
+        aria-label={`${item.name} video testimonial`}
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      {mode !== "playing" && (
+        <button
+          type="button"
+          onClick={playFull}
+          aria-label={`Play ${item.name} video testimonial with sound`}
+          className="absolute inset-0 grid cursor-pointer place-items-center bg-gradient-to-t from-black/50 via-transparent to-transparent"
+        >
+          <span className="grid h-[70px] w-[70px] place-items-center rounded-full bg-white/75 backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+            <Play size={28} className="ml-1 fill-black text-black" aria-hidden="true" />
+          </span>
+          <span className="absolute inset-x-0 bottom-5 text-center text-sm font-medium text-white">
+            {mode === "preview" ? "Click to watch with sound" : "Client Review"}
+          </span>
+        </button>
       )}
+    </div>
+  );
+}
+
+/** Third slot until another client video is ready: an invitation instead of a stock photo. */
+function StoryCard() {
+  return (
+    <div
+      className={`flex flex-col justify-between border border-[#0d7a76]/20 p-7 text-white ${cardShape}`}
+      style={{
+        background:
+          "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(61,250,252,0.22) 0%, rgba(61,250,252,0) 100%)," +
+          "linear-gradient(160deg, #0b3a3a 0%, #061a1a 60%, #041010 100%)",
+      }}
+    >
+      <Quote size={44} className="text-accent" aria-hidden="true" />
+      <div>
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">More stories soon</p>
+        <p className="mt-4 text-2xl font-medium leading-snug lg:text-[28px]">
+          Your success story could be the next one here.
+        </p>
+        <p className="mt-4 text-[15px] leading-relaxed text-white/70">
+          We are collecting more video reviews from the brands we work with.
+        </p>
+        <Link
+          href="/contact#contact-form"
+          className="btn-gradient mt-7 inline-flex items-center gap-2.5 rounded-md px-5 py-3 text-sm font-medium text-white"
+        >
+          Start Your Project <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
     </div>
   );
 }
@@ -122,10 +180,12 @@ export default function Testimonials() {
         </div>
 
         {/* Video cards */}
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {videos.map((item, i) => (
-            <VideoCard key={i} item={item} />
+        {/* Swipe on phones, three portrait cards side by side from tablets up */}
+        <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-auto md:grid md:max-w-[1040px] md:grid-cols-3 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+          {videos.map((item) => (
+            <VideoCard key={item.video} item={item} />
           ))}
+          <StoryCard />
         </div>
       </div>
 

@@ -221,9 +221,6 @@ function Filters({ selected, onChange }: { selected: Category; onChange: (c: Cat
               }`}
             >
               {cat}
-              <span className={`text-xs tabular-nums ${on ? "text-[#3dfafc]" : "text-black/40"}`}>
-                {projectsIn(cat).length}
-              </span>
             </button>
           );
         })}

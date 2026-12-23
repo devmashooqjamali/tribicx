@@ -299,26 +299,58 @@ html[data-nav="done"] .route-progress {
     opacity 0.25s ease 0.2s;
 }
 
-/* ---------- Cursor glow ---------- */
+/* ---------- Cursor dot and ring ---------- */
 
-.cursor-glow {
+.cursor-dot,
+.cursor-ring {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 90;
-  width: 260px;
-  height: 260px;
+  z-index: 95;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(38 178 173 / 0.34) 0%, rgb(38 178 173 / 0.12) 40%, transparent 70%);
   opacity: 0;
   pointer-events: none;
   will-change: transform;
 }
 
+/* Mid teal reads on both the white and the dark sections */
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: #14a3a3;
+  transition: width 0.25s, height 0.25s;
+}
+
+.cursor-dot.is-hover {
+  width: 5px;
+  height: 5px;
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgb(20 163 163 / 0.65);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s, border-color 0.3s;
+}
+
+.cursor-ring.is-hover {
+  width: 56px;
+  height: 56px;
+  border-color: rgb(20 163 163 / 0.9);
+  background-color: rgb(61 250 252 / 0.1);
+}
+
+.cursor-ring.is-down {
+  width: 26px;
+  height: 26px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-loader,
   .route-progress,
-  .cursor-glow {
+  .cursor-dot,
+  .cursor-ring {
     display: none;
   }
 

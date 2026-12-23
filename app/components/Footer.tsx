@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { siFacebook, siInstagram, siX } from "simple-icons";
+import { pageHref, pagesIn, type Section } from "../lib/sitePages";
 
 // simple-icons no longer ships LinkedIn, so its path is kept here.
 const linkedinPath =
@@ -14,24 +15,24 @@ const socials = [
   { label: "Instagram", path: siInstagram.path, href: "https://www.instagram.com/tribicx" },
 ];
 
+const pageLink = (section: Section) => pagesIn(section).map((p) => ({ label: p.label, href: pageHref(p) }));
+const legal = pageLink("legal");
+
 const columns = [
-  {
-    title: "Quick Links",
-    links: [
-      { label: "Home", href: "/" },
-      { label: "Services", href: "/services" },
-      { label: "Portfolio", href: "/portfolio" },
-      { label: "About Us", href: "/about" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
+  { title: "Services", links: [{ label: "All Services", href: "/services" }, ...pageLink("services")] },
+  { title: "Process", links: pageLink("process") },
   {
     title: "Company",
+    links: [{ label: "About Us", href: "/about" }, ...pageLink("company"), { label: "Contact", href: "/contact" }],
+  },
+  {
+    title: "Resources",
     links: [
-      { label: "About", href: "/about" },
-      { label: "Careers", href: "#" },
-      { label: "Contact", href: "/contact" },
-      { label: "Partners", href: "#" },
+      ...pageLink("resources").filter((l) => l.label !== "FAQs"),
+      { label: "Case Studies", href: "/portfolio" },
+      { label: "Blog", href: "/blog" },
+      ...pageLink("resources").filter((l) => l.label === "FAQs"),
+      ...legal,
     ],
   },
 ];
@@ -49,9 +50,9 @@ export default function Footer() {
       <div className="absolute inset-0 bg-black/30" />
 
       <div className="container-x relative py-12 lg:py-16">
-        <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
+        <div className="flex flex-col gap-12 xl:flex-row xl:justify-between xl:gap-16">
           {/* Brand */}
-          <div className="max-w-[400px]">
+          <div className="max-w-[400px] xl:max-w-[340px]">
             <Link href="/" aria-label="Tribicx home">
               <Image src="/assets/img/logo.png" alt="Tribicx" width={177} height={42} className="h-auto w-40" />
             </Link>
@@ -74,10 +75,10 @@ export default function Footer() {
           </div>
 
           {/* Link columns */}
-          <div className="grid grid-cols-2 gap-10 lg:gap-20">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4 lg:gap-x-12">
             {columns.map((col) => (
               <div key={col.title}>
-                <h3 className="text-lg font-medium">{col.title}</h3>
+                <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">{col.title}</h3>
                 <ul className="mt-5 space-y-3">
                   {col.links.map((link) => (
                     <li key={link.label}>
@@ -96,8 +97,11 @@ export default function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-white/20 pt-8 text-sm text-white/80 sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Tribicx all rights reserved.</p>
           <div className="flex gap-8">
-            <Link href="#" className="hover:text-accent">Privacy Policy</Link>
-            <Link href="#" className="hover:text-accent">Terms &amp; Conditions</Link>
+            {legal.map((l) => (
+              <Link key={l.href} href={l.href} className="hover:text-accent">
+                {l.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

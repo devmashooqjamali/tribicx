@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Rethink_Sans } from "next/font/google";
 import { Suspense } from "react";
-import CursorGlow from "./components/CursorGlow";
+import CursorRing from "./components/CursorRing";
 import PageLoader from "./components/PageLoader";
 import RouteProgress from "./components/RouteProgress";
 import "./globals.css";
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense>
           <RouteProgress />
         </Suspense>
-        <CursorGlow />
+        <CursorRing />
         {children}
       </body>
     </html>

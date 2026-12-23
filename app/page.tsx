@@ -6,7 +6,7 @@ import Testimonials from "./components/Testimonials";
 import Agency from "./components/Agency";
 import WorkInMotion from "./components/WorkInMotion";
 import Blogs from "./components/Blogs";
-import CallToAction from "./components/CallToAction";
+import Standards from "./components/Standards";
 import Faq from "./components/Faq";
 import Footer from "./components/Footer";
 import ScrollReveal from "./components/ScrollReveal";
@@ -24,7 +24,7 @@ export default function Home() {
           <Agency />
           <WorkInMotion />
           <Blogs />
-          <CallToAction />
+          <Standards />
           <Faq />
         </ScrollReveal>
       </main>

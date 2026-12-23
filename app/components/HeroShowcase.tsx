@@ -32,7 +32,7 @@ const slides: ShowcaseSlide[] = [
   },
 ];
 
-const AUTO_PLAY_MS = 5500;
+const AUTO_PLAY_MS = 3500;
 const SWIPE_THRESHOLD = 40;
 
 type HeroShowcaseProps = {
