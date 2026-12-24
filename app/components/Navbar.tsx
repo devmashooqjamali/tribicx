@@ -9,7 +9,6 @@ import ButtonArrow from "./ButtonArrow";
 import ServicesMegaMenu from "./ServicesMegaMenu";
 
 const navLinks = [
-  { label: "Home", href: "/" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "SaaS product", href: "/saas-product" },
   { label: "About", href: "/about" },
@@ -203,6 +202,7 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
       {mounted && (
         <ServicesMegaMenu
           open={menuOpen}
+          theme="light"
           top={menuTop}
           onPointerEnter={cancelClose}
           onPointerLeave={scheduleClose}

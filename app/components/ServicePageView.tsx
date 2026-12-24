@@ -23,6 +23,8 @@ export type ServiceView = {
   /** Service name (for its icon), and the sub-service name on sub-service pages */
   service: string;
   sub?: string;
+  /** Every sub-service of this service, for the index in the hero */
+  index: { name: string; href: string; current?: boolean }[];
   heading: string;
   intro: string;
   challenges: Point[];
@@ -71,16 +73,7 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
   return (
     <>
       <main>
-        <ServiceHero
-          crumbs={view.crumbs}
-          service={view.service}
-          sub={view.sub}
-          heading={view.heading}
-          intro={view.intro}
-          benefits={view.benefits}
-          steps={process.items}
-          tech={view.tech?.map((t) => t.name) ?? view.stack}
-        />
+        <ServiceHero crumbs={view.crumbs} service={view.service} heading={view.heading} intro={view.intro} index={view.index} />
 
         <ScrollReveal auto>
           {/* Overview: one large statement, first sentence in full ink, the rest quieter */}

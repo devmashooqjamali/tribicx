@@ -32,6 +32,7 @@ function toView(page: ServicePage) {
   return {
     crumbs: [{ label: "Services", href: "/services" }, { label: page.label }],
     service: page.label,
+    index: entries.flatMap((m) => m.subServices.map((s) => ({ name: s.name, href: subServiceHref(m, s.name) }))),
     heading: page.heading,
     intro: page.intro,
     challenges: page.challenges,

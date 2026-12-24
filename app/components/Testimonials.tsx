@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Play, Quote } from "lucide-react";
 
@@ -41,33 +41,58 @@ const cardShape =
   "relative aspect-[9/16] w-[72vw] max-w-[320px] shrink-0 snap-center overflow-hidden rounded-2xl md:w-auto md:max-w-none";
 
 /**
- * Hovering plays a silent preview; leaving pauses it. Clicking plays the full
- * review from the start, with sound and player controls.
+ * Hovering plays a silent preview from the start; leaving stops it and shows
+ * the poster again, as before any hover. Clicking plays the full review from
+ * the start, with sound and player controls.
  */
+const INTRO_MS = 1500;
+
 function VideoCard({ item }: { item: VideoTestimonial }) {
   const [mode, setMode] = useState<"idle" | "preview" | "playing">("idle");
   const videoRef = useRef<HTMLVideoElement>(null);
+  const introTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // The brand intro (white screen + logo) shown before the clip, like the original edit
+  const [intro, setIntro] = useState(false);
+
+  useEffect(() => () => clearTimeout(introTimer.current), []);
+
+  /** Shows the logo intro, then plays the clip from the very beginning. */
+  const start = (muted: boolean) => {
+    const v = videoRef.current;
+    if (!v) return;
+    clearTimeout(introTimer.current);
+    v.pause();
+    v.currentTime = 0;
+    v.muted = muted;
+    setIntro(true);
+    introTimer.current = setTimeout(() => {
+      setIntro(false);
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    }, INTRO_MS);
+  };
 
   const preview = () => {
-    const v = videoRef.current;
-    if (!v || mode !== "idle") return;
-    v.muted = true;
-    v.play().catch(() => {});
+    if (mode !== "idle") return;
+    start(true);
     setMode("preview");
   };
 
   const stopPreview = () => {
     if (mode !== "preview") return;
-    videoRef.current?.pause();
+    clearTimeout(introTimer.current);
+    setIntro(false);
+    const v = videoRef.current;
+    if (v) {
+      v.pause();
+      // Reloading puts the poster back instead of the paused frame
+      v.load();
+    }
     setMode("idle");
   };
 
   const playFull = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.currentTime = 0;
-    v.muted = false;
-    v.play().catch(() => {});
+    start(false);
     setMode("playing");
   };
 
@@ -84,6 +109,22 @@ function VideoCard({ item }: { item: VideoTestimonial }) {
         aria-label={`${item.name} video testimonial`}
         className="absolute inset-0 h-full w-full object-cover"
       />
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 grid place-items-center bg-white transition-opacity duration-500 ${
+          intro ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <Image
+          src="/assets/img/logo.png"
+          alt=""
+          width={177}
+          height={42}
+          className={`h-auto w-[55%] transition-transform duration-700 [filter:invert(1)_hue-rotate(180deg)_brightness(0.65)] ${
+            intro ? "scale-100" : "scale-95"
+          }`}
+        />
+      </div>
       {mode !== "playing" && (
         <button
           type="button"

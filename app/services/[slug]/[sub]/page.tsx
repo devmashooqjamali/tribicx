@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServicePageView from "../../../components/ServicePageView";
 import { findServicePage } from "../../../lib/servicePages";
-import { findSubServicePage, subServicePages } from "../../../lib/subServicePages";
+import { findSubServicePage, subServiceHref, subServicePages } from "../../../lib/subServicePages";
 
 // The whole page depends on the slugs in the address, so there is no shared shell to show first.
 export const instant = false;
@@ -36,6 +36,11 @@ export default async function SubServiceRoute({ params }: Props) {
         ],
         service: page.service.title,
         sub: page.name,
+        index: page.service.subServices.map((s) => ({
+          name: s.name,
+          href: subServiceHref(page.service, s.name),
+          current: s.name === page.name,
+        })),
         heading: page.heading,
         intro: page.intro,
         challenges: page.challenges,
