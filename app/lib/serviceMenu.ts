@@ -1,7 +1,7 @@
 /*
   Services mega menu: each main service, its sub-services and the technology
   behind it. From the Tribicx Services & Technology Blueprint.
-  `href` points to the service's own page where one exists, otherwise /services.
+  `href` is the service page (see servicePages.ts).
 */
 
 export type MenuService = {
@@ -36,7 +36,7 @@ export const serviceMenu: MenuService[] = [
   },
   {
     title: "SaaS Development",
-    href: "/services",
+    href: "/services/saas-development",
     subServices: [
       { name: "Multi-Tenant SaaS Architecture", text: "Isolated data and tenant workspaces" },
       { name: "Subscription & Usage Billing", text: "Plans, trials, invoices, and metering" },
@@ -47,7 +47,7 @@ export const serviceMenu: MenuService[] = [
   },
   {
     title: "CRM Solutions",
-    href: "/services",
+    href: "/services/crm-solutions",
     subServices: [
       { name: "Custom Sales Pipelines", text: "Deal stages, quotas, and forecasting" },
       { name: "Lead Capture & Routing", text: "Forms, assignment rules, and SLA alerts" },
@@ -58,7 +58,7 @@ export const serviceMenu: MenuService[] = [
   },
   {
     title: "ERP Systems",
-    href: "/services",
+    href: "/services/erp-systems",
     subServices: [
       { name: "Inventory & Warehouse Control", text: "Multi-location stock, SKUs, and transfers" },
       { name: "Procurement & Supplier POs", text: "Purchase orders, GRNs, and vendor ledgers" },
@@ -80,7 +80,7 @@ export const serviceMenu: MenuService[] = [
   },
   {
     title: "CMS Development",
-    href: "/services",
+    href: "/services/cms-development",
     subServices: [
       { name: "WordPress & Elementor Builds", text: "Editable marketing sites and blogs" },
       { name: "WooCommerce Stores", text: "Product catalogs, shipping rules, and plugins" },
@@ -91,7 +91,7 @@ export const serviceMenu: MenuService[] = [
   },
   {
     title: "Graphic Design & Brand Identity",
-    href: "/services",
+    href: "/services/digital-marketing",
     subServices: [
       { name: "Brand Identity & Guidelines", text: "Logos, typography, and visual systems" },
       { name: "UI/UX & Product Mockups", text: "Web, mobile, and dashboard interfaces" },

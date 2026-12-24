@@ -23,7 +23,7 @@ export default function WorkInMotion() {
           </p>
         </div>
 
-        <div className="relative mt-12 flex overflow-hidden rounded-2xl bg-black text-white md:aspect-[1280/650]">
+        <div className="relative mt-12 flex overflow-hidden rounded-2xl bg-black text-white md:aspect-[1280/540]">
           <AutoplayVideo
             className="absolute inset-0 h-full w-full object-cover"
             src={VIDEO_SRC}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { siFacebook, siInstagram, siX } from "simple-icons";
+import { servicePages } from "../lib/servicePages";
 import { pageHref, pagesIn, type Section } from "../lib/sitePages";
 
 // simple-icons no longer ships LinkedIn, so its path is kept here.
@@ -19,7 +20,12 @@ const pageLink = (section: Section) => pagesIn(section).map((p) => ({ label: p.l
 const legal = pageLink("legal");
 
 const columns = [
-  { title: "Services", links: [{ label: "All Services", href: "/services" }, ...pageLink("services")] },
+  { title: "Services", links: [
+      { label: "All Services", href: "/services" },
+      ...servicePages.map((p) => ({ label: p.label, href: `/services/${p.slug}` })),
+      ...pageLink("services"),
+    ],
+  },
   { title: "Process", links: pageLink("process") },
   {
     title: "Company",
