@@ -7,6 +7,9 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ServiceIcon from "./ServiceIcon";
 import { serviceMenu, subServiceHref } from "../lib/serviceMenu";
 
+// Listed from the last service to the first: design and marketing on top, web and mobile at the bottom
+const services = [...serviceMenu].reverse();
+
 /*
   Desktop Services dropdown. Hovering or focusing a service on the left swaps
   the panel beside it: the service name, its sub-services as a ruled grid,
@@ -59,7 +62,7 @@ const palettes = {
 
 export default function ServicesMegaMenu({ open, top, theme = "dark", onPointerEnter, onPointerLeave, onNavigate }: Props) {
   const [active, setActive] = useState(0);
-  const service = serviceMenu[active];
+  const service = services[active];
   const c = palettes[theme === "light" ? "light" : "dark"];
 
   if (typeof document === "undefined") return null;
@@ -79,7 +82,7 @@ export default function ServicesMegaMenu({ open, top, theme = "dark", onPointerE
       <div className={`mx-auto grid max-w-[1240px] grid-cols-[320px_minmax(0,1fr)] overflow-hidden rounded-[22px] border ${c.panel}`}>
         {/* Main services */}
         <nav aria-label="Service categories" className={`flex flex-col gap-0.5 border-r p-3 ${c.rule}`}>
-          {serviceMenu.map((item, i) => {
+          {services.map((item, i) => {
             const on = i === active;
             return (
               <Link

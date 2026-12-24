@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServicePageView from "../../../components/ServicePageView";
+import { serviceLanding } from "../../../lib/details/landing";
 import { findServicePage } from "../../../lib/servicePages";
 import { findSubServicePage, subServiceHref, subServicePages } from "../../../lib/subServicePages";
 
@@ -25,6 +26,8 @@ export default async function SubServiceRoute({ params }: Props) {
   const page = findSubServicePage(slug, sub);
   if (!page) notFound();
   const parent = findServicePage(slug);
+  // The parent service supplies the banner and the standards
+  const landing = serviceLanding[slug];
 
   return (
     <ServicePageView
@@ -35,28 +38,27 @@ export default async function SubServiceRoute({ params }: Props) {
           { label: page.name },
         ],
         service: page.service.title,
-        sub: page.name,
-        index: page.service.subServices.map((s) => ({
-          name: s.name,
+        title: page.heading,
+        intro: page.intro,
+        links: page.service.subServices.map((s) => ({
+          ...s,
           href: subServiceHref(page.service, s.name),
           current: s.name === page.name,
         })),
-        heading: page.heading,
-        intro: page.intro,
-        challenges: page.challenges,
-        benefits: page.benefits,
-        build: {
-          title: `More in ${page.service.title}`,
+        stack: page.tech.map((t) => t.name),
+        overview: { heading: `${page.name}, done properly`, text: page.overview, audience: page.audience },
+        challenges: { heading: "Challenges we solve", items: page.challenges },
+        offer: {
+          heading: `More ${page.service.title.toLowerCase()} services`,
           items: page.siblings,
           link: { label: `${page.service.title} overview`, href: page.service.href },
         },
-        // The technology section lists the stack with what each tool is for
-        stack: [],
-        related: page.related ?? [],
-        overview: page.overview,
-        audience: page.audience,
-        process: page.process,
+        banner: landing?.banner ?? { heading: "Have a project in mind?", button: "Discuss Your Idea", image: "/assets/img/services/hero.webp" },
+        features: { heading: "What you get", items: page.benefits },
+        process: { heading: "How we deliver", items: page.process },
         tech: page.tech,
+        standards: landing?.standards ?? [],
+        related: page.related ?? [],
         faqs: page.faqs,
       }}
     />

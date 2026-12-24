@@ -72,12 +72,21 @@ export const serviceDetails: Record<string, { overview: string; faqs: { q: strin
       { q: "Which cloud providers do you use?", a: "Mainly AWS and DigitalOcean, chosen to fit your product and budget." },
     ],
   },
-  "digital-marketing": {
+  "graphic-design": {
     overview:
-      "People choose brands they recognise and trust. We create brand identities, design creatives for web, social and print, and run social media strategy, content and campaigns that keep your channels active and growing.",
+      "People choose brands they recognise and trust. We create brand identities, design web, mobile and dashboard interfaces, and produce creatives for social, ads and print, all from one visual system so your business looks the same everywhere.",
     faqs: [
-      { q: "Can you handle both design and posting?", a: "Yes. We design the brand and creatives and manage content and campaigns." },
+      { q: "What do we receive at the end?", a: "Source files in Figma and Adobe formats, exported assets and a brand guideline document." },
+      { q: "Can you refresh our existing brand?", a: "Yes. We can keep what people already recognise and modernise the rest." },
+      { q: "Do you design app and website screens too?", a: "Yes. We design UI/UX for web, mobile and dashboards, ready for developers." },
+    ],
+  },
+  "social-media-marketing": {
+    overview:
+      "Social media works when it is planned, consistent and measured. We plan content for each platform, produce short-form video, run paid campaigns and manage your community, then report what is working each month.",
+    faqs: [
       { q: "Which platforms do you manage?", a: "Instagram, Facebook, TikTok, LinkedIn and Pinterest." },
+      { q: "Can you handle both design and posting?", a: "Yes. We create the content, schedule it and reply to comments and messages." },
       { q: "How do we see results?", a: "A monthly report covers reach, engagement, traffic and campaign results." },
     ],
   },

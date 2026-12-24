@@ -101,7 +101,7 @@ export const serviceMenu: MenuService[] = [
   },
   {
     title: "Graphic Design & Brand Identity",
-    href: "/services/digital-marketing",
+    href: "/services/graphic-design",
     subServices: [
       { name: "Brand Identity & Guidelines", text: "Logos, typography, and visual systems" },
       { name: "UI/UX & Product Mockups", text: "Web, mobile, and dashboard interfaces" },
@@ -123,7 +123,7 @@ export const serviceMenu: MenuService[] = [
   },
   {
     title: "Social Media Marketing",
-    href: "/services/digital-marketing",
+    href: "/services/social-media-marketing",
     subServices: [
       { name: "Content Strategy & Calendars", text: "Platform-specific hooks, formats, and posting schedules" },
       { name: "Paid Social & Ad Campaigns", text: "Targeting, A/B testing, retargeting, and ROAS scaling" },

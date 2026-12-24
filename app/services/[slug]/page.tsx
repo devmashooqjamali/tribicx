@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import ServicePageView from "../../components/ServicePageView";
+import ServicePageView, { type ServiceView } from "../../components/ServicePageView";
+import { serviceLanding } from "../../lib/details/landing";
 import { serviceDetails } from "../../lib/details/services";
 import { infoRoute } from "../../lib/infoRoute";
+import { projects } from "../../lib/projects";
 import { serviceMenu } from "../../lib/serviceMenu";
 import { findServicePage, servicePages, type ServicePage } from "../../lib/servicePages";
+import { steps } from "../../lib/sitePages";
 import { subServiceHref } from "../../lib/subServicePages";
 
 // The whole page depends on the slug in the address, so there is no shared shell to show first.
@@ -26,24 +29,45 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return route.generateMetadata({ params });
 }
 
-function toView(page: ServicePage) {
-  // One page can cover more than one menu entry (Graphic Design and Social Media Marketing)
-  const entries = serviceMenu.filter((m) => m.href === `/services/${page.slug}`);
+function toView(page: ServicePage): ServiceView {
+  const menu = serviceMenu.find((m) => m.href === `/services/${page.slug}`);
+  const landing = serviceLanding[page.slug];
+  const subs = menu?.subServices ?? [];
+  const stack = menu?.stack ?? [];
+
   return {
     crumbs: [{ label: "Services", href: "/services" }, { label: page.label }],
     service: page.label,
-    index: entries.flatMap((m) => m.subServices.map((s) => ({ name: s.name, href: subServiceHref(m, s.name) }))),
-    heading: page.heading,
+    title: landing?.title ?? page.heading,
     intro: page.intro,
-    challenges: page.challenges,
-    benefits: page.benefits,
-    build: {
-      title: "What we build",
-      items: entries.flatMap((m) => m.subServices.map((s) => ({ ...s, href: subServiceHref(m, s.name) }))),
+    links: menu ? subs.map((s) => ({ ...s, href: subServiceHref(menu, s.name) })) : [],
+    stack,
+    overview: {
+      heading: `Your trusted ${page.label.toLowerCase()} partner`,
+      text: landing?.trust ?? serviceDetails[page.slug]?.overview ?? page.intro,
+      // Figures we can stand behind: the claim on the home page and counts from the site's own data
+      stats: [
+        { value: "50+", label: "Growing brands served" },
+        { value: String(projects.length), label: "Projects in our portfolio" },
+        { value: String(subs.length), label: "Specialist services" },
+        { value: String(stack.length), label: "Core technologies" },
+      ],
     },
-    stack: [...new Set(entries.flatMap((m) => m.stack))],
+    challenges: {
+      heading: `${page.label} challenges we solve`,
+      intro: landing?.challengesIntro,
+      items: landing?.challenges ?? page.challenges,
+    },
+    offer: {
+      heading: `${page.label} services we offer`,
+      intro: landing?.servicesIntro,
+      items: menu ? subs.map((s) => ({ ...s, href: subServiceHref(menu, s.name) })) : [],
+    },
+    banner: landing?.banner ?? { heading: "Have a project in mind?", button: "Discuss Your Idea", image: "/assets/img/services/hero.webp" },
+    features: landing?.features ?? { heading: "What you get", items: page.benefits },
+    process: { heading: "How we work", text: steps.build.text, items: steps.build.items },
+    standards: landing?.standards ?? [],
     related: page.related,
-    overview: serviceDetails[page.slug]?.overview,
     faqs: serviceDetails[page.slug]?.faqs,
   };
 }
