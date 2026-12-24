@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import ButtonArrow from "./ButtonArrow";
+import ServicesMegaMenu from "./ServicesMegaMenu";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -15,6 +16,8 @@ const navLinks = [
   { label: "Services", href: "/services" },
   { label: "Contact Us", href: "/contact" },
 ];
+
+const noop = () => () => {};
 
 // "SaaS product" also stays active on the pages below it, like /saas-product/product-1
 const isActive = (href: string, pathname: string) =>
@@ -32,9 +35,52 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
   const light = theme === "light";
   const [open, setOpen] = useState(false);
 
+  // Services mega menu (desktop only): opens on hover or focus, closes after a short grace period
+  const navRef = useRef<HTMLElement>(null);
+  const closeTimer = useRef<number | null>(null);
+  // true only in the browser, so the menu (portalled into <body>) is not rendered on the server
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuTop, setMenuTop] = useState(0);
+
+  const cancelClose = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+
+  const openMenu = () => {
+    cancelClose();
+    const nav = navRef.current;
+    if (nav) setMenuTop(nav.getBoundingClientRect().bottom + window.scrollY);
+    setMenuOpen(true);
+  };
+
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => setMenuOpen(false), 160);
+  };
+
+  const closeMenu = useCallback(() => {
+    cancelClose();
+    setMenuOpen(false);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMenu();
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", closeMenu);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", closeMenu);
+    };
+  }, [menuOpen, closeMenu]);
+
+  useEffect(() => closeMenu, [pathname, closeMenu]);
+
   return (
     <header className={themes[theme]}>
-      <nav className="container-x flex items-center justify-between py-4 lg:py-5 xl:grid xl:grid-cols-[1fr_auto_1fr]">
+      <nav ref={navRef} className="container-x flex items-center justify-between py-4 lg:py-5 xl:grid xl:grid-cols-[1fr_auto_1fr]">
         <Link href="/" aria-label="Tribicx home" className="justify-self-start">
           <Image
             src="/assets/img/logo.png"
@@ -57,12 +103,20 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
         >
           {navLinks.map((link) => {
             const active = isActive(link.href, pathname);
+            const isServices = link.href === "/services";
             return (
-              <li key={link.label}>
+              <li
+                key={link.label}
+                onPointerEnter={isServices ? openMenu : undefined}
+                onPointerLeave={isServices ? scheduleClose : undefined}
+              >
                 <Link
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex items-center rounded-full px-4 py-2 text-sm transition-colors ${
+                  aria-expanded={isServices ? menuOpen : undefined}
+                  aria-controls={isServices ? "services-menu" : undefined}
+                  onFocus={isServices ? openMenu : undefined}
+                  className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm transition-colors ${
                     active
                       ? light
                         ? "bg-black font-medium text-white"
@@ -73,6 +127,13 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
                   }`}
                 >
                   {link.label}
+                  {isServices && (
+                    <ChevronDown
+                      size={14}
+                      aria-hidden="true"
+                      className={`transition-transform duration-300 ${menuOpen ? "rotate-180" : ""}`}
+                    />
+                  )}
                 </Link>
               </li>
             );
@@ -138,6 +199,15 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
             Schedule a Meeting <ButtonArrow />
           </Link>
         </div>
+      )}
+      {mounted && (
+        <ServicesMegaMenu
+          open={menuOpen}
+          top={menuTop}
+          onPointerEnter={cancelClose}
+          onPointerLeave={scheduleClose}
+          onNavigate={closeMenu}
+        />
       )}
     </header>
   );

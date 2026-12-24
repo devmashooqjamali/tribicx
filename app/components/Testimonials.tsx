@@ -182,10 +182,10 @@ export default function Testimonials() {
         {/* Video cards */}
         {/* Swipe on phones, three portrait cards side by side from tablets up */}
         <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-auto md:grid md:max-w-[1040px] md:grid-cols-3 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
-          {videos.map((item) => (
-            <VideoCard key={item.video} item={item} />
-          ))}
+          {/* Video, story card in the middle, video */}
+          <VideoCard item={videos[1]} />
           <StoryCard />
+          <VideoCard item={videos[0]} />
         </div>
       </div>
 

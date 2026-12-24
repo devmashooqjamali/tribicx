@@ -1,5 +1,23 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  BadgeCheck,
+  Bug,
+  ClipboardCheck,
+  Contrast,
+  CreditCard,
+  FingerprintPattern,
+  Gauge,
+  Globe,
+  HeartPulse,
+  LockKeyhole,
+  Play,
+  Radar,
+  Scale,
+  ShieldCheck,
+  Smartphone,
+  type LucideIcon,
+} from "lucide-react";
 
 /*
   Security & Compliance, set as a spec sheet: a statement, an honest note,
@@ -10,39 +28,43 @@ import { ArrowUpRight } from "lucide-react";
 
 type Group = {
   title: string;
+  icon: LucideIcon;
   summary: string;
-  standards: { name: string; how: string }[];
+  standards: { name: string; icon: LucideIcon; how: string }[];
 };
 
 const groups: Group[] = [
   {
     title: "Data privacy",
+    icon: FingerprintPattern,
     summary: "For products that collect personal, health or payment data.",
     standards: [
-      { name: "GDPR", how: "Consent, data minimisation and deletion requests built into every EU-facing flow." },
-      { name: "CCPA / CPRA", how: "Clear notices, opt-outs and data requests for California users." },
-      { name: "HIPAA", how: "Encrypted health data, role-based access and audit logs." },
-      { name: "PCI DSS", how: "Card data stays with certified gateways. Your app never stores it." },
+      { name: "GDPR", icon: Globe, how: "Consent, data minimisation and deletion requests built into every EU-facing flow." },
+      { name: "CCPA / CPRA", icon: Scale, how: "Clear notices, opt-outs and data requests for California users." },
+      { name: "HIPAA", icon: HeartPulse, how: "Encrypted health data, role-based access and audit logs." },
+      { name: "PCI DSS", icon: CreditCard, how: "Card data stays with certified gateways. Your app never stores it." },
     ],
   },
   {
     title: "Security",
+    icon: LockKeyhole,
     summary: "How we write code and run the infrastructure behind it.",
     standards: [
-      { name: "ISO 27001", how: "Documented, risk-based controls and least-privilege access." },
-      { name: "SOC 2", how: "Access, change management and monitoring aligned with the trust principles." },
-      { name: "NIST CSF", how: "Identify, protect, detect, respond, recover: how we harden infrastructure." },
-      { name: "OWASP Top 10", how: "Code tested against injection, broken auth and insecure APIs." },
+      { name: "ISO 27001", icon: ClipboardCheck, how: "Documented, risk-based controls and least-privilege access." },
+      { name: "SOC 2", icon: ShieldCheck, how: "Access, change management and monitoring aligned with the trust principles." },
+      { name: "NIST CSF", icon: Radar, how: "Identify, protect, detect, respond, recover: how we harden infrastructure." },
+      { name: "OWASP Top 10", icon: Bug, how: "Code tested against injection, broken auth and insecure APIs." },
     ],
   },
   {
     title: "Platforms & quality",
+    icon: BadgeCheck,
     summary: "So your product is usable by everyone and approved first time.",
     standards: [
-      { name: "WCAG 2.2", how: "Keyboard support, readable contrast and screen-reader friendly markup." },
-      { name: "Core Web Vitals", how: "Fast loads, stable layouts and quick interactions." },
-      { name: "App Store Guidelines", how: "Built to Apple's review rules from the first screen." },
-      { name: "Google Play Policies", how: "Permissions, data safety and content kept within Google's policies." },
+      { name: "WCAG 2.2", icon: Contrast, how: "Keyboard support, readable contrast and screen-reader friendly markup." },
+      { name: "Core Web Vitals", icon: Gauge, how: "Fast loads, stable layouts and quick interactions." },
+      { name: "App Store Guidelines", icon: Smartphone, how: "Built to Apple's review rules from the first screen." },
+      { name: "Google Play Policies", icon: Play, how: "Permissions, data safety and content kept within Google's policies." },
     ],
   },
 ];
@@ -89,13 +111,24 @@ export default function Standards() {
                 i < groups.length - 1 ? "lg:pr-10" : ""
               }`}
             >
-              <h3 className="text-2xl font-medium">{group.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-white/60">{group.summary}</p>
+              <span className="text-sm font-medium tabular-nums tracking-[0.12em] text-white/40">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="mt-3 flex items-center gap-3">
+                <group.icon size={28} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-accent" />
+                <h3 className="text-2xl font-medium">{group.title}</h3>
+              </div>
+              <p className="mt-3 text-[15px] leading-relaxed text-white/60">{group.summary}</p>
               <dl className="mt-6">
                 {group.standards.map((s) => (
-                  <div key={s.name} className="group/row border-t border-white/10 py-4">
-                    <dt className="text-lg font-medium transition-colors duration-300 group-hover/row:text-accent">{s.name}</dt>
-                    <dd className="mt-1 text-[15px] leading-relaxed text-white/65">{s.how}</dd>
+                  <div key={s.name} className="group/row flex gap-4 border-t border-white/10 py-4">
+                    <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-white/70 transition-colors duration-300 group-hover/row:bg-accent/15 group-hover/row:text-accent">
+                      <s.icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <dt className="text-lg font-medium transition-colors duration-300 group-hover/row:text-accent">{s.name}</dt>
+                      <dd className="mt-1 text-[15px] leading-relaxed text-white/65">{s.how}</dd>
+                    </div>
                   </div>
                 ))}
               </dl>

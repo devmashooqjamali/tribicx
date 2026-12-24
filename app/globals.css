@@ -182,6 +182,20 @@ body {
   background-size: 100% 1.5px;
 }
 
+/* ---------- Services mega menu: panel content eases in when the service changes ---------- */
+
+@keyframes mega-swap {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+.mega-swap {
+  animation: mega-swap 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mega-swap { animation: none; }
+}
+
 /* ---------- Hero entrance: add "rise" (from below) or "rise rise-down" (from above) ---------- */
 
 @keyframes rise {
