@@ -20,8 +20,8 @@ export default function CursorRing() {
 
     mm.add("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
       gsap.set([dot, ring], { xPercent: -50, yPercent: -50 });
-      const dotX = gsap.quickTo(dot, "x", { duration: 0.08, ease: "power3" });
-      const dotY = gsap.quickTo(dot, "y", { duration: 0.08, ease: "power3" });
+      const dotX = gsap.quickTo(dot, "x", { duration: 0.02, ease: "power3" });
+      const dotY = gsap.quickTo(dot, "y", { duration: 0.02, ease: "power3" });
       const ringX = gsap.quickTo(ring, "x", { duration: 0.45, ease: "power3" });
       const ringY = gsap.quickTo(ring, "y", { duration: 0.45, ease: "power3" });
       let shown = false;

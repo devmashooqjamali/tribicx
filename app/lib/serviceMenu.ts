@@ -11,6 +11,16 @@ export type MenuService = {
   stack: string[];
 };
 
+/** "API & Payment Integrations" -> "api-payment-integrations" */
+export const subSlug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** Address of a sub-service page, like /services/web-development/e-commerce-stores */
+export const subServiceHref = (service: Pick<MenuService, "href">, name: string) => `${service.href}/${subSlug(name)}`;
+
 export const serviceMenu: MenuService[] = [
   {
     title: "Website Development",

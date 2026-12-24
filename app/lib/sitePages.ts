@@ -36,7 +36,7 @@ const img = {
   coding: "/assets/img/saas/coding.webp",
 };
 
-const steps = {
+export const steps = {
   build: {
     type: "steps",
     heading: "How We Work",

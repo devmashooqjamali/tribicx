@@ -3,22 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Bot,
-  Boxes,
-  Globe,
-  Layers,
-  Megaphone,
-  PanelsTopLeft,
-  PenTool,
-  Server,
-  Smartphone,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
-import { serviceMenu } from "../lib/serviceMenu";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import ServiceIcon from "./ServiceIcon";
+import { serviceMenu, subServiceHref } from "../lib/serviceMenu";
 
 /*
   Desktop Services dropdown. Hovering or focusing a service on the left swaps
@@ -27,19 +14,6 @@ import { serviceMenu } from "../lib/serviceMenu";
   It is rendered into <body> so heroes with overflow-hidden do not clip it;
   `top` is the page offset of the navbar's bottom edge.
 */
-
-const icons: Record<string, LucideIcon> = {
-  "Website Development": Globe,
-  "Application Development": Smartphone,
-  "SaaS Development": Layers,
-  "CRM Solutions": Users,
-  "ERP Systems": Boxes,
-  "Internal Systems & AI Integration": Bot,
-  "CMS Development": PanelsTopLeft,
-  "Graphic Design & Brand Identity": PenTool,
-  "DevOps Consulting": Server,
-  "Social Media Marketing": Megaphone,
-};
 
 type Props = {
   open: boolean;
@@ -52,7 +26,6 @@ type Props = {
 export default function ServicesMegaMenu({ open, top, onPointerEnter, onPointerLeave, onNavigate }: Props) {
   const [active, setActive] = useState(0);
   const service = serviceMenu[active];
-  const ServiceIcon = icons[service.title] ?? Globe;
 
   if (typeof document === "undefined") return null;
 
@@ -73,7 +46,6 @@ export default function ServicesMegaMenu({ open, top, onPointerEnter, onPointerL
         <nav aria-label="Service categories" className="flex flex-col gap-0.5 bg-gradient-to-b from-[#0c2b2a] to-[#071d1d] p-3">
           {serviceMenu.map((item, i) => {
             const on = i === active;
-            const Icon = icons[item.title] ?? Globe;
             return (
               <Link
                 key={item.title}
@@ -88,7 +60,8 @@ export default function ServicesMegaMenu({ open, top, onPointerEnter, onPointerL
                     : "text-[#b4cfce] hover:bg-white/[0.04] hover:text-white"
                 }`}
               >
-                <Icon
+                <ServiceIcon
+                  name={item.title}
                   size={18}
                   strokeWidth={1.75}
                   aria-hidden="true"
@@ -120,7 +93,7 @@ export default function ServicesMegaMenu({ open, top, onPointerEnter, onPointerL
           <div className="flex items-start justify-between gap-6 px-10 pt-9">
             <div className="flex items-center gap-4">
               <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#3aa9a6] to-[#0d7a76] text-white shadow-[0_8px_22px_-8px_rgba(13,122,118,0.95),inset_0_1px_0_rgba(255,255,255,0.25)]">
-                <ServiceIcon size={22} strokeWidth={1.5} aria-hidden="true" />
+                <ServiceIcon name={service.title} size={22} strokeWidth={1.5} />
               </span>
               <h3 className="text-balance text-[28px] font-medium leading-tight tracking-[-0.02em]">{service.title}</h3>
             </div>
@@ -144,7 +117,7 @@ export default function ServicesMegaMenu({ open, top, onPointerEnter, onPointerL
                 key={sub.name}
                 className={`border-b border-[#1f4f4c] ${i % 2 === 0 ? "border-r pr-4" : "pl-4"}`}
               >
-                <Link href={service.href} onClick={onNavigate} className="group/sub -mx-px block rounded-xl px-4 py-6 transition-colors duration-200 hover:bg-[#0d7a76]/15">
+                <Link href={subServiceHref(service, sub.name)} onClick={onNavigate} className="group/sub -mx-px block rounded-xl px-4 py-6 transition-colors duration-200 hover:bg-[#0d7a76]/15">
                   <span className="flex items-center justify-between gap-3 text-[17px] font-medium text-white transition-colors duration-200 group-hover/sub:text-accent">
                     {sub.name}
                     <ArrowUpRight

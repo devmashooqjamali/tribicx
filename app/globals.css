@@ -360,6 +360,21 @@ html[data-nav="done"] .route-progress {
   height: 26px;
 }
 
+/* Where the dot and ring are shown, they replace the system pointer.
+   Text fields keep the text caret so typing still feels normal. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html,
+  html * {
+    cursor: none !important;
+  }
+
+  html input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]),
+  html textarea,
+  html [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .page-loader,
   .route-progress,
