@@ -77,6 +77,15 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
 
   useEffect(() => closeMenu, [pathname, closeMenu]);
 
+  // A click outside the menu closes it, except on the Services link itself
+  const servicesItem = useRef<HTMLLIElement>(null);
+  const onOutsideClick = useCallback(
+    (target: Node) => {
+      if (!servicesItem.current?.contains(target)) closeMenu();
+    },
+    [closeMenu],
+  );
+
   return (
     <header className={themes[theme]}>
       <nav ref={navRef} className="container-x flex items-center justify-between py-4 lg:py-5 xl:grid xl:grid-cols-[1fr_auto_1fr]">
@@ -106,6 +115,7 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
             return (
               <li
                 key={link.label}
+                ref={isServices ? servicesItem : undefined}
                 onPointerEnter={isServices ? openMenu : undefined}
                 onPointerLeave={isServices ? scheduleClose : undefined}
               >
@@ -207,6 +217,7 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
           onPointerEnter={cancelClose}
           onPointerLeave={scheduleClose}
           onNavigate={closeMenu}
+          onOutsideClick={onOutsideClick}
         />
       )}
     </header>

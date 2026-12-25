@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import CursorRing from "./components/CursorRing";
 import PageLoader from "./components/PageLoader";
 import RouteProgress from "./components/RouteProgress";
+import SmoothScroll from "./components/SmoothScroll";
 import "./globals.css";
 
 const rethinkSans = Rethink_Sans({
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense>
           <RouteProgress />
         </Suspense>
+        <SmoothScroll />
         <CursorRing />
         {children}
       </body>

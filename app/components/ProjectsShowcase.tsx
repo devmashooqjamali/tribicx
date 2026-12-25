@@ -248,15 +248,13 @@ function ProjectTile({ project, span, inRow, priority }: { project: Project; spa
           <div data-pic className="absolute inset-0">
             {fit === "cover" && (
               <>
-                {/* The same picture, blurred, fills the space around the full one */}
-                <Image src={image} alt="" aria-hidden="true" fill sizes="10vw" className="scale-125 object-cover blur-2xl" />
                 <Image
                   src={image}
                   alt={`${title} project`}
                   fill
                   sizes={sizes}
                   priority={priority}
-                  className={`object-contain transition-transform duration-[900ms] ${EASE} group-hover:scale-[1.03]`}
+                  className={`object-cover transition-transform duration-[900ms] ${EASE} group-hover:scale-[1.03]`}
                 />
               </>
             )}

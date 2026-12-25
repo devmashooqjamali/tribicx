@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ServiceIcon from "./ServiceIcon";
@@ -10,9 +10,12 @@ import { serviceMenu, subServiceHref } from "../lib/serviceMenu";
 // Listed from the last service to the first: design and marketing on top, web and mobile at the bottom
 const services = [...serviceMenu].reverse();
 
+/** How long the pointer must rest on a service before it opens, so passing over others on the way to the panel does not switch it */
+const HOVER_DELAY = 140;
+
 /*
-  Desktop Services dropdown. Hovering or focusing a service on the left swaps
-  the panel beside it: the service name, its sub-services as a ruled grid,
+  Desktop Services dropdown. Clicking, focusing or resting the pointer on a service
+  on the left swaps the panel beside it: the service name, its sub-services as a ruled grid,
   and the stack it is built with along the bottom.
   Over dark heroes it is frosted glass, like the navbar pill; on pages with
   the light navbar it is a plain white sheet.
@@ -28,6 +31,8 @@ type Props = {
   onPointerEnter: () => void;
   onPointerLeave: () => void;
   onNavigate: () => void;
+  /** Called on a click anywhere outside the menu and the Services link */
+  onOutsideClick: (target: Node) => void;
 };
 
 const palettes = {
@@ -60,8 +65,32 @@ const palettes = {
   },
 };
 
-export default function ServicesMegaMenu({ open, top, theme = "dark", onPointerEnter, onPointerLeave, onNavigate }: Props) {
+export default function ServicesMegaMenu({ open, top, theme = "dark", onPointerEnter, onPointerLeave, onNavigate, onOutsideClick }: Props) {
   const [active, setActive] = useState(0);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const hoverTimer = useRef<number | null>(null);
+
+  const cancelHover = () => {
+    if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = null;
+  };
+  const hoverService = (i: number) => {
+    cancelHover();
+    hoverTimer.current = window.setTimeout(() => setActive(i), HOVER_DELAY);
+  };
+
+  // Close on a click outside the panel
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (!panelRef.current?.contains(target)) onOutsideClick(target);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open, onOutsideClick]);
+
+  useEffect(() => cancelHover, []);
   const service = services[active];
   const c = palettes[theme === "light" ? "light" : "dark"];
 
@@ -72,14 +101,20 @@ export default function ServicesMegaMenu({ open, top, theme = "dark", onPointerE
       id="services-menu"
       role="region"
       aria-label="Services"
-      onPointerEnter={onPointerEnter}
-      onPointerLeave={onPointerLeave}
       style={{ top }}
-      className={`absolute inset-x-0 z-50 hidden px-5 pt-3 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] xl:block xl:px-20 ${
+      className={`pointer-events-none absolute inset-x-0 z-50 hidden px-5 pt-3 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] xl:block xl:px-20 ${
         open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1.5 opacity-0"
       }`}
     >
-      <div className={`mx-auto grid max-w-[1240px] grid-cols-[320px_minmax(0,1fr)] overflow-hidden rounded-[22px] border ${c.panel}`}>
+      {/* Only the panel itself counts as "in the menu": the space beside it does not keep it open */}
+      <div
+        ref={panelRef}
+        onPointerEnter={onPointerEnter}
+        onPointerLeave={() => {
+          cancelHover();
+          onPointerLeave();
+        }}
+        className={`mx-auto grid max-w-[1240px] ${open ? "pointer-events-auto" : ""} grid-cols-[320px_minmax(0,1fr)] overflow-hidden rounded-[22px] border ${c.panel}`}>
         {/* Main services */}
         <nav aria-label="Service categories" className={`flex flex-col gap-0.5 border-r p-3 ${c.rule}`}>
           {services.map((item, i) => {
@@ -88,8 +123,15 @@ export default function ServicesMegaMenu({ open, top, theme = "dark", onPointerE
               <Link
                 key={item.title}
                 href={item.href}
-                onClick={onNavigate}
-                onPointerEnter={() => setActive(i)}
+                // A click opens the service in the panel; Ctrl or Cmd click still opens its page in a new tab
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                  e.preventDefault();
+                  cancelHover();
+                  setActive(i);
+                }}
+                onPointerEnter={() => hoverService(i)}
+                onPointerLeave={cancelHover}
                 onFocus={() => setActive(i)}
                 aria-current={on ? "true" : undefined}
                 className={`flex items-center gap-3 rounded-xl px-3 py-2 text-[15px] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-accent/60 ${

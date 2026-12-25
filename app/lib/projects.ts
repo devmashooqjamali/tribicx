@@ -46,6 +46,9 @@ export type ProjectDetails = {
 
 const img = (file: string) => `/assets/img/portfolio/${file}`;
 
+/** Mockups of one project, from public/assets/img/portfolio/<folder>/<name>.webp. The first one is the main image. */
+const mockups = (folder: string, ...names: string[]) => names.map((name) => img(`${folder}/${name}.webp`));
+
 /** In order of how they are featured: the home page shows the first ones of each filter. */
 export const projects: Project[] = [
   {
@@ -55,8 +58,8 @@ export const projects: Project[] = [
     kind: "Web, App & Dashboard",
     platform: "software",
     tags: ["Marketplace", "Booking & escrow", "Admin panel"],
-    image: img("click-to-integrate.webp"),
-    gallery: [img("click-to-integrate.webp"), img("cti-devices.webp"), img("cti-dashboard.webp"), img("cti-customer.webp")],
+    image: img("click-to-integrate/dashboard.webp"),
+    gallery: mockups("click-to-integrate", "dashboard", "sell-phones", "repairman-app", "customer-app", "tech-repairs"),
     headline: "One Platform for Mobile Repairs and Spare Parts",
     summary: "A platform that connects customers with verified repair technicians, with a spare parts marketplace, a repairman app and dashboard, and a central admin panel.",
     details: {
@@ -75,9 +78,18 @@ export const projects: Project[] = [
     kind: "AI Mobile App",
     platform: "app",
     tags: ["AI chat & voice", "iOS & Android"],
-    image: img("pet-ai.webp"),
+    image: img("pet-ai-coach/screens.webp"),
+    gallery: mockups("pet-ai-coach", "screens", "profile-chat", "goals", "condition-tracker", "daily-progress", "ai-assistant"),
     headline: "AI Coaching App for Pet Owners",
     summary: "A mobile app where pet owners chat or talk with an AI coach about the diet, health, and training of their pets.",
+    details: {
+      solutionPoints: [
+        "Guided onboarding that builds a digital profile for each pet",
+        "Buddy AI assistant with text chat and a voice mode",
+        "Weekly visual condition tracker for coat, eyes, energy and stool",
+        "Personal goals for health and nutrition, routines and alerts, and behavior training",
+      ],
+    },
   },
   {
     slug: "impress",
@@ -105,7 +117,8 @@ export const projects: Project[] = [
     kind: "Website & ROI Calculator",
     platform: "website",
     tags: ["Solar energy", "United Kingdom"],
-    image: img("lunar-solar.webp"),
+    image: img("lunar-solar/servicing.webp"),
+    gallery: mockups("lunar-solar", "servicing", "savings-calculator", "battery-storage", "pages", "home"),
     headline: "Solar Energy Website with a Savings Calculator",
     summary: "A conversion-focused website for a UK solar specialist that turns complex energy data into clear savings and makes booking a free survey easy.",
     details: {
@@ -143,22 +156,38 @@ export const projects: Project[] = [
     kind: "Mobile App",
     platform: "app",
     tags: ["React Native", "Node.js", "FinTech"],
-    image: img("tradedge.webp"),
+    image: img("tradedge/screens.webp"),
+    gallery: mockups("tradedge", "screens", "overview", "performance", "notifications", "currency-pairs"),
     headline: "Trading Signal App for Traders",
     summary: "A mobile app that brings real-time trading signals from multiple providers into one platform, built with React Native and Node.js.",
+    details: {
+      solutionPoints: [
+        "Live currency pair signals with entry, targets and stop loss",
+        "Top traders, daily news and an economic calendar in one feed",
+        "Performance tracking with win rate and profit by period",
+        "Instant notifications when a signal hits its target or stop loss",
+      ],
+    },
   },
   {
     slug: "kajnow",
     title: "KajNow",
     categories: ["Web & Apps"],
-    kind: "Mobile App",
+    kind: "Mobile App & Dashboard",
     platform: "app",
-    tags: ["Service booking", "React Native"],
-    image: img("kajnow.webp"),
-    fit: "contain",
-    stage: "#fbeee3",
+    tags: ["Service booking", "React Native", "Admin dashboard"],
+    image: img("kajnow/app.webp"),
+    gallery: mockups("kajnow", "app", "dashboard", "provider", "jobs-map", "services"),
     headline: "Service Booking App",
     summary: "A mobile app that connects people with service providers, so they can discover, schedule and manage appointments in one place.",
+    details: {
+      solutionPoints: [
+        "Service list for AC repair, cleaning, car care, electrical work and more",
+        "Provider app with today's jobs, earnings and a job map",
+        "Booking flow from finding a service to starting and completing the job",
+        "Admin dashboard with revenue, jobs, completion rate and transactions",
+      ],
+    },
   },
   {
     slug: "house-of-play",
@@ -203,9 +232,18 @@ export const projects: Project[] = [
     kind: "Mobile App",
     platform: "app",
     tags: ["Built-in chatbot", "Fitness"],
-    image: img("gorun-fitness.webp"),
+    image: img("gorun-fitness/screens.webp"),
+    gallery: mockups("gorun-fitness", "screens", "navigation", "communities", "activity", "plans", "welcome"),
     headline: "Fitness App with Real-Time Feedback",
     summary: "A fitness app that helps runners set goals, get real-time feedback, and ask a built-in chatbot for help.",
+    details: {
+      solutionPoints: [
+        "Running plans and challenges with progress for every goal",
+        "Live route navigation with distance, pace and time",
+        "Activity analytics for steps, calories and weekly progress",
+        "Communities and events, plus the GoRun chatbot for help",
+      ],
+    },
   },
   {
     slug: "heiston",
@@ -214,9 +252,18 @@ export const projects: Project[] = [
     kind: "E-commerce Website",
     platform: "website",
     tags: ["WordPress", "WooCommerce"],
-    image: img("heiston.webp"),
+    image: img("heiston/devices.webp"),
+    gallery: mockups("heiston", "devices", "desktop-mobile", "laptop", "monitor", "sections", "cards"),
     headline: "Online Store for a Global LCD Screen Supplier",
     summary: "A WordPress and WooCommerce store that presents a bulk mobile LCD supplier to distributors, with clear categories and a smooth checkout.",
+    details: {
+      solutionPoints: [
+        "Bulk LCD screen ranges for every major phone brand",
+        "Wholesale solutions and a clear how-it-works section for distributors",
+        "Supply chain, logistics and trust figures up front",
+        "Fast quote requests and a WooCommerce checkout",
+      ],
+    },
   },
   {
     slug: "velin",
@@ -225,9 +272,18 @@ export const projects: Project[] = [
     kind: "Online Store",
     platform: "website",
     tags: ["Fashion", "E-commerce"],
-    image: img("velin.webp"),
+    image: img("velin/devices.webp"),
+    gallery: mockups("velin", "devices", "home", "collection", "pages", "collection-tall"),
     headline: "Online Store for a Modern Bag Brand",
     summary: "An elegant online store for a handbag brand, designed to feel premium on desktop and on mobile.",
+    details: {
+      solutionPoints: [
+        "Editorial home page and collection pages in French",
+        "Product pages with large photos, colors and details",
+        "Collections such as shoulder bags, presented like a magazine",
+        "Shopping that feels the same on desktop, tablet and phone",
+      ],
+    },
   },
   {
     slug: "global-select",
@@ -236,9 +292,18 @@ export const projects: Project[] = [
     kind: "Marketplace",
     platform: "website",
     tags: ["E-commerce", "Italy"],
-    image: img("global-select.webp"),
+    image: img("global-select/collection.webp"),
+    gallery: mockups("global-select", "collection", "devices", "home", "sections"),
     headline: "Online Marketplace for Everyday Deals",
     summary: "An online store for the Italian market with offers, product categories, and simple shopping from start to finish.",
+    details: {
+      solutionPoints: [
+        "Home page with the best offers, weekly deals and new arrivals",
+        "Collection pages with filters for category, brand and price",
+        "Main categories from fashion to electronics in one place",
+        "Layouts that work on laptop, tablet and phone",
+      ],
+    },
   },
   {
     slug: "i-have-the-power",
@@ -247,9 +312,18 @@ export const projects: Project[] = [
     kind: "Website",
     platform: "website",
     tags: ["Personal growth", "Portugal"],
-    image: img("i-have-the-power.webp"),
+    image: img("i-have-the-power/devices.webp"),
+    gallery: mockups("i-have-the-power", "devices", "home", "pages", "potential", "coaching", "team"),
     headline: "Website for a Personal Growth Brand",
     summary: "A website for a Portuguese personal growth brand, designed to look the same on laptop, tablet, and phone.",
+    details: {
+      solutionPoints: [
+        "Solutions for people and for companies, each with its own path",
+        "Coaching, programs and events pages with clear calls to action",
+        "Team page that introduces every coach and trainer",
+        "Results and numbers that build trust from the first screen",
+      ],
+    },
   },
   {
     slug: "sunraysia-supplements",
@@ -258,9 +332,38 @@ export const projects: Project[] = [
     kind: "Online Store",
     platform: "website",
     tags: ["Supplements", "Australia"],
-    image: img("sunraysia.webp"),
+    image: img("sunraysia/showcase.webp"),
+    gallery: mockups("sunraysia", "showcase", "home", "product", "brand"),
     headline: "Online Store for Fitness Supplements",
     summary: "An Australian supplement store with clear categories, bold branding, and an easy way to find the right product.",
+    details: {
+      solutionPoints: [
+        "Shop by goal, so customers find the right product quickly",
+        "Product pages with prices, flavors, sizes and reviews",
+        "Top brands, specials and new arrivals on the home page",
+        "Bold black and yellow branding across every page",
+      ],
+    },
+  },
+  {
+    slug: "why-not",
+    title: "WhyNot",
+    categories: ["Web & Apps", "Custom Software & CRM"],
+    kind: "Social App & Admin Panel",
+    platform: "app",
+    tags: ["Social plans", "Matching & chat", "Admin panel"],
+    image: img("why-not/discover.webp"),
+    gallery: mockups("why-not", "discover", "home", "match", "app-screens", "admin"),
+    headline: "Social App for Spontaneous Plans",
+    summary: "A social platform where people create live plans in their city, like dinner, coffee or a hike, and join others who want to go right now.",
+    details: {
+      solutionPoints: [
+        "Live plans near you, filtered by dinner, coffee, hiking, music, nightlife and more",
+        "Matching when two people join the same plan, with chat that opens right away",
+        "Verified users and ratings to keep every meetup safe",
+        "Admin panel for users, plans, verification requests, reports and audit logs",
+      ],
+    },
   },
 ];
 

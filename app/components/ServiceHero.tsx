@@ -18,7 +18,6 @@ type Props = {
   title: string;
   intro: string;
   links: { name: string; text: string; href: string; current?: boolean }[];
-  stack: string[];
 };
 
 const heroBg =
@@ -26,7 +25,7 @@ const heroBg =
   "radial-gradient(ellipse 40% 50% at 0% 100%, rgba(13,122,118,0.14) 0%, rgba(13,122,118,0) 70%)," +
   "linear-gradient(180deg, #041111 0%, #061a1a 100%)";
 
-export default function ServiceHero({ crumbs, service, title, intro, links, stack }: Props) {
+export default function ServiceHero({ crumbs, service, title, intro, links }: Props) {
   return (
     <section className="relative overflow-hidden text-white" style={{ background: heroBg }}>
       {/* The service's icon, large and faint, behind the list */}
@@ -121,19 +120,6 @@ export default function ServiceHero({ crumbs, service, title, intro, links, stac
               </nav>
             )}
           </div>
-
-          {stack.length > 0 && (
-            <div className="rise rise-4 mt-16 flex flex-col gap-4 border-t border-white/12 pt-7 sm:flex-row sm:items-center sm:gap-8 lg:mt-20">
-              <p className="shrink-0 text-sm text-white/50">Built with</p>
-              <ul className="flex flex-wrap gap-2">
-                {stack.map((tech) => (
-                  <li key={tech} className="rounded-full border border-white/15 px-3.5 py-1.5 text-sm text-white/80">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </HeroFade>
       </div>
     </section>

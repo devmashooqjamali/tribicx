@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -9,7 +8,7 @@ import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import ScrollReveal from "../../components/ScrollReveal";
 import CheckList from "../../components/project/CheckList";
-import { FramedShot, getShots, ShotMarquee, ShotSlider } from "../../components/project/Shots";
+import { getMockups, Mockup, MockupGallery, MockupMarquee } from "../../components/project/Shots";
 import { getDetails, projects } from "../../lib/projects";
 
 // Nearly everything here depends on the project in the address, so there is no shared shell to show first.
@@ -40,7 +39,10 @@ export default async function ProjectPage({ params }: Props) {
 
   const { title, kind, platform, image, headline, summary } = project;
   const details = getDetails(project);
-  const shots = getShots(project);
+  const mockups = getMockups(project);
+  // The main picture opens the page, the second one sits next to the overview and the rest form the gallery
+  const overviewImage = mockups[1] ?? image;
+  const galleryImages = mockups.slice(2);
 
   return (
     <>
@@ -60,8 +62,8 @@ export default async function ProjectPage({ params }: Props) {
           </h1>
           <p className="rise rise-2 mt-5 max-w-[700px] text-base leading-relaxed text-black/80">{summary}</p>
         </section>
-        <div className="rise rise-3 relative aspect-[4/3] bg-[#e9ecef] md:aspect-[1440/670]">
-          {image && <Image src={image} alt={`${title} mockup`} fill preload sizes="100vw" className="object-cover" />}
+        <div className="rise rise-3 container-x">
+          <Mockup src={image} alt={`${title} mockup`} preload sizes="(min-width: 1440px) 1320px, 100vw" />
         </div>
 
         <ScrollReveal auto>
@@ -71,9 +73,7 @@ export default async function ProjectPage({ params }: Props) {
               <h2 className={heading}>Project Overview</h2>
               <p className={paragraph}>{details.overview}</p>
             </div>
-            <div className="relative aspect-[600/420] overflow-hidden rounded-2xl bg-[#e9ecef]">
-              {image && <Image src={image} alt="" fill sizes="(min-width: 1024px) 600px, 100vw" className="object-cover" />}
-            </div>
+            <Mockup src={overviewImage} alt="" sizes="(min-width: 1024px) 600px, 100vw" />
           </section>
 
           {/* Experience */}
@@ -92,16 +92,17 @@ export default async function ProjectPage({ params }: Props) {
                 </p>
               </div>
             </div>
-            <div className="mt-12">
-              <ShotSlider shots={shots} title={title} />
-            </div>
+            {galleryImages.length > 0 && (
+              <div className="container-x mt-12">
+                <MockupGallery srcs={galleryImages} title={title} />
+              </div>
+            )}
           </section>
 
           {/* Challenge */}
           <section className="container-x py-12 lg:py-16">
             <h2 className={heading}>Our Challenge</h2>
             <p className={`${paragraph} max-w-[620px]`}>{details.challenge}</p>
-            <FramedShot shot={shots[1 % shots.length]} alt="" sizes="100vw" className="mt-10 aspect-[1280/790]" />
           </section>
 
           {/* Engagement */}
@@ -112,7 +113,7 @@ export default async function ProjectPage({ params }: Props) {
               <p className={paragraph}>{details.engagement}</p>
             </div>
             <div className="mt-12">
-              <ShotMarquee shots={shots} />
+              <MockupMarquee srcs={mockups} />
             </div>
           </section>
 
@@ -121,7 +122,6 @@ export default async function ProjectPage({ params }: Props) {
             <h2 className={`${heading} max-w-[820px]`}>Delivering Brand Trust Through Design</h2>
             <p className={`${paragraph} max-w-[800px]`}>{details.design}</p>
             <CheckList items={details.designPoints} className="mt-8" />
-            <FramedShot shot={shots[2 % shots.length]} alt="" sizes="100vw" className="mt-12 aspect-[1280/790]" />
 
             <h2 className={`mt-16 lg:mt-20 ${heading}`}>Solution</h2>
             <p className={`${paragraph} max-w-[700px]`}>{details.solution}</p>

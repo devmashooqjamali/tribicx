@@ -1,67 +1,78 @@
 import Image from "next/image";
 import type { Project } from "../../lib/projects";
+import mockupSizes from "../../lib/mockup-sizes.json";
 
-type Shot = { src?: string; position: string };
+// Width and height of each picture, from npm run mockup-sizes. A missing one only causes a small jump while it loads.
+const sizeOf = (src: string) => (mockupSizes as Record<string, number[]>)[src] ?? [1600, 1200];
 
-/** Pictures of a project. With only one image, different parts of it are shown. */
-export function getShots({ image, gallery }: Project): Shot[] {
-  if (gallery?.length) return gallery.map((src) => ({ src, position: "50% 50%" }));
-  return ["50% 50%", "50% 25%", "50% 75%"].map((position) => ({ src: image, position }));
-}
+/** All pictures of a project, the main one first */
+export const getMockups = ({ image, gallery }: Project) => (gallery?.length ? gallery : [image]);
 
-type Props = { shot: Shot; alt: string; sizes: string; className?: string };
+type MockupProps = { src: string; alt: string; sizes: string; preload?: boolean; className?: string };
 
-/** Picture inside a dark, tablet-like frame */
-export function FramedShot({ shot, alt, sizes, className = "" }: Props) {
+/** A picture in its own shape: never cropped, stretched or padded */
+export function Mockup({ src, alt, sizes, preload, className = "" }: MockupProps) {
+  const [width, height] = sizeOf(src);
   return (
-    <div className={`overflow-hidden rounded-2xl bg-[#111] p-2 md:rounded-3xl md:p-4 ${className}`}>
-      <div className="relative h-full overflow-hidden rounded-lg bg-[#e9ecef]">
-        {shot.src && (
-          <Image
-            src={shot.src}
-            alt={alt}
-            fill
-            sizes={sizes}
-            className="object-cover"
-            style={{ objectPosition: shot.position }}
-          />
-        )}
-      </div>
-    </div>
+    <Image
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      sizes={sizes}
+      preload={preload}
+      className={`block h-auto w-full rounded-2xl bg-[#e9ecef] md:rounded-3xl ${className}`}
+    />
   );
 }
 
-/** Three large pictures: the middle one is centered and the others show at the screen edges */
-export function ShotSlider({ shots, title }: { shots: Shot[]; title: string }) {
-  const row = [shots[1 % shots.length], shots[0], shots[2 % shots.length]];
+/** Pictures in columns, each in its own shape */
+export function MockupGallery({ srcs, title }: { srcs: string[]; title: string }) {
   return (
-    <div className="flex justify-center gap-4 overflow-hidden md:gap-12">
-      {row.map((shot, i) => (
-        <FramedShot
-          key={i}
-          shot={shot}
-          alt={i === 1 ? `${title} design` : ""}
-          sizes="82vw"
-          className="aspect-[1180/750] w-[82vw] shrink-0"
+    <div className="columns-1 gap-5 sm:columns-2 md:gap-6 lg:columns-3">
+      {srcs.map((src) => (
+        <Mockup
+          key={src}
+          src={src}
+          alt={`${title} design`}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="mb-5 break-inside-avoid md:mb-6"
         />
       ))}
     </div>
   );
 }
 
-/** Two rows of pictures that move in opposite directions */
-export function ShotMarquee({ shots }: { shots: Shot[] }) {
-  const half = [0, 1, 2, 3].map((i) => shots[i % shots.length]);
+/** Every picture at least once, repeated to fill a row of at least four */
+const fillRow = (srcs: string[]) => Array.from({ length: Math.max(4, srcs.length) }, (_, i) => srcs[i % srcs.length]);
+
+/** Two rows of pictures, all the same height, that move in opposite directions */
+export function MockupMarquee({ srcs }: { srcs: string[] }) {
+  const rows = [
+    { direction: "marquee-left", half: fillRow(srcs) },
+    { direction: "marquee-right", half: fillRow([...srcs].reverse()) },
+  ];
   return (
-    <div aria-hidden="true" className="marquee-pause space-y-5 overflow-hidden md:space-y-12">
-      {["marquee-left", "marquee-right"].map((direction) => (
-        // The space is padding on each card, not a gap, so that moving by 50% loops without a jump
-        <div key={direction} className={`marquee-track flex w-max ${direction}`}>
-          {[...half, ...half].map((shot, i) => (
-            <div key={i} className="pr-4 md:pr-9">
-              <FramedShot shot={shot} alt="" sizes="(min-width: 768px) 640px, 300px" className="aspect-[640/405] w-[300px] md:w-[640px]" />
-            </div>
-          ))}
+    <div aria-hidden="true" className="marquee-pause space-y-5 overflow-hidden md:space-y-8">
+      {rows.map(({ direction, half }) => (
+        // The space is padding on each picture, not a gap, so that moving by 50% loops without a jump.
+        // 7.5s per picture keeps the speed about the same however many pictures there are.
+        <div key={direction} className={`marquee-track flex w-max ${direction}`} style={{ animationDuration: `${half.length * 7.5}s` }}>
+          {[...half, ...half].map((src, i) => {
+            const [width, height] = sizeOf(src);
+            return (
+              <div key={i} className="shrink-0 pr-4 md:pr-8">
+                <Image
+                  src={src}
+                  alt=""
+                  width={width}
+                  height={height}
+                  sizes="(min-width: 768px) 560px, 320px"
+                  className="h-[240px] w-auto rounded-2xl bg-[#e9ecef] md:h-[400px] md:rounded-3xl"
+                />
+              </div>
+            );
+          })}
         </div>
       ))}
     </div>

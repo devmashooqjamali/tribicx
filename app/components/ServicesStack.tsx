@@ -43,7 +43,7 @@ const cards = [
 const SCROLL_PER_CARD = 0.6;
 
 /* One easing for every moving part, so the closing and opening cards move as a pair */
-const EASE = "ease-[cubic-bezier(0.65,0,0.35,1)]";
+const EASE = "ease-[cubic-bezier(0.25,1,0.5,1)]";
 
 /**
  * Stacked service cards: on desktop the stack sticks to the screen while you
@@ -134,14 +134,14 @@ export default function ServicesStack() {
             return (
               <article
                 key={card.title}
-                className={`relative isolate overflow-hidden rounded-[28px] px-7 transition-colors duration-700 sm:px-9 md:px-12 lg:px-14 ${EASE} ${
+                className={`relative isolate overflow-hidden rounded-[28px] px-7 transition-colors duration-[850ms] sm:px-9 md:px-12 lg:px-14 ${EASE} ${
                   open ? "bg-black text-white" : "bg-[#efefef] text-black"
                 }`}
               >
                 {/* Soft teal light behind the open card's illustration */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute -right-20 bottom-[-40%] -z-10 hidden h-[140%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgba(13,122,118,0.45),transparent)] transition-opacity duration-700 md:block ${
+                  className={`pointer-events-none absolute -right-20 bottom-[-40%] -z-10 hidden h-[140%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgba(13,122,118,0.45),transparent)] transition-opacity duration-[850ms] md:block ${
                     open ? "opacity-100" : "opacity-0"
                   }`}
                 />
@@ -149,7 +149,7 @@ export default function ServicesStack() {
                 {/* Illustration: fixed size, so it never re-lays out while the card grows */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute bottom-0 right-0 -z-10 hidden h-[300px] w-[360px] transition-[opacity,translate,scale] duration-700 will-change-transform md:block lg:h-[340px] lg:w-[408px] short:h-[230px] short:w-[276px] ${EASE} ${
+                  className={`pointer-events-none absolute bottom-0 right-0 -z-10 hidden h-[300px] w-[360px] transition-[opacity,translate,scale] duration-[850ms] will-change-transform md:block lg:h-[340px] lg:w-[408px] short:h-[230px] short:w-[276px] ${EASE} ${
                     open ? "translate-y-0 scale-100 opacity-40 delay-100 lg:opacity-100" : "translate-y-10 scale-95 opacity-0"
                   }`}
                 >
@@ -159,7 +159,7 @@ export default function ServicesStack() {
                 <div className="py-7 lg:py-9 short:py-6">
                   <h3 className="flex items-baseline gap-4 md:gap-5">
                     <span
-                      className={`text-sm font-medium tabular-nums transition-opacity duration-700 ${open ? "opacity-60" : "opacity-30"}`}
+                      className={`text-sm font-medium tabular-nums transition-opacity duration-[850ms] ${open ? "opacity-60" : "opacity-30"}`}
                     >
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -169,7 +169,7 @@ export default function ServicesStack() {
                   </h3>
 
                   {/* Accordion: the grid row animates between 0fr (closed) and 1fr (open) */}
-                  <div className={`grid transition-[grid-template-rows] duration-700 ${EASE} ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                  <div className={`grid transition-[grid-template-rows] duration-[850ms] ${EASE} ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                     <div className="overflow-hidden" inert={!open}>
                       <div
                         className={`max-w-[680px] pb-2 pt-5 transition-[opacity,translate] duration-500 md:pl-9 lg:pt-6 short:pt-3 ${

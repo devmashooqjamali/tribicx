@@ -23,8 +23,8 @@ type Review = {
 // Videos are 9:16 portrait. The cards use the same shape, so they fill edge to edge.
 // Their intros were trimmed so they open on the client speaking.
 const videos: VideoTestimonial[] = [
-  { name: "Client 1", video: "/assets/video/client-review-1.mp4?v=2", poster: "/assets/video/client-review-1.jpg?v=2" },
-  { name: "Client 2", video: "/assets/video/client-review-2.mp4?v=2", poster: "/assets/video/client-review-2.jpg?v=2" },
+  { name: "Client 1", video: "/assets/video/client-review-1.mp4?v=3", poster: "/assets/video/client-review-1.jpg?v=3" },
+  { name: "Client 2", video: "/assets/video/client-review-2.mp4?v=3", poster: "/assets/video/client-review-2.jpg?v=3" },
 ];
 
 const reviewText =

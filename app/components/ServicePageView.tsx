@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, CircleCheck, Plus, type LucideIcon } from "lu
 import CallToAction from "./CallToAction";
 import Footer from "./Footer";
 import SectionNav from "./SectionNav";
+import ProcessSteps from "./ProcessSteps";
 import ServiceHero from "./ServiceHero";
 import ScrollReveal from "./ScrollReveal";
 import { projects } from "../lib/projects";
@@ -12,8 +13,8 @@ import { standardsByName } from "../lib/standards";
 
 /*
   One template for service and sub-service pages, in this order:
-  hero, a bar of section links that stays on screen, overview, challenges,
-  the services we offer, a photo banner, features, how we work, technology,
+  hero, a bar of section links that stays on screen, overview, challenges (over the banner photo),
+  the services we offer, features, how we work, technology,
   standards, related work, FAQs, then the call to action.
   Sections with no content are left out, and so are their links.
 */
@@ -35,6 +36,7 @@ export type ServiceView = {
     items: { name: string; text: string; href?: string }[];
     link?: { label: string; href: string };
   };
+  /** Its photo is the background of the challenges section */
   banner: { heading: string; button: string; image: string };
   features: { heading: string; intro?: string; items: { icon?: LucideIcon; title: string; text: string }[] };
   process: { heading: string; text?: string; items: Point[] };
@@ -81,7 +83,6 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
           title={view.title}
           intro={view.intro}
           links={view.links}
-          stack={view.stack}
         />
 
         <div>
@@ -128,18 +129,21 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
               </div>
             </section>
 
-            {/* Challenges: three problems, each with what we do about it */}
-            <section id="challenges" className={`${section} bg-[#f2f7f7] text-black`}>
+            {/* Challenges: three problems, each with what we do about it, over the service's photo */}
+            <section id="challenges" className={`${section} relative isolate overflow-hidden bg-[#020a0a] text-white`}>
+              <Image src={view.banner.image} alt="" fill sizes="100vw" className="-z-20 object-cover" />
+              {/* Dark from the top, so the heading and the three columns stay easy to read */}
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#020a0a]/85 via-[#020a0a]/65 to-[#020a0a]/80" />
               <div className="container-x py-16 lg:py-28">
                 <h2 className={`${h2} max-w-[24ch]`}>{view.challenges.heading}</h2>
                 {view.challenges.intro && (
-                  <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-black/70">{view.challenges.intro}</p>
+                  <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-white/75">{view.challenges.intro}</p>
                 )}
                 <ul className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10 lg:mt-20 lg:gap-14">
                   {view.challenges.items.map((c) => (
-                    <li key={c.title} className="border-t-2 border-[#0d7a76] pt-7">
+                    <li key={c.title} className="border-t-2 border-accent pt-7">
                       <h3 className="text-balance text-[26px] font-semibold leading-[1.15] tracking-[-0.015em] lg:text-[30px]">{c.title}</h3>
-                      <p className="mt-5 text-base leading-relaxed text-black/70 lg:text-[17px]">{c.text}</p>
+                      <p className="mt-5 text-base leading-relaxed text-white/75 lg:text-[17px]">{c.text}</p>
                     </li>
                   ))}
                 </ul>
@@ -200,21 +204,6 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
               </section>
             )}
 
-            {/* Photo banner */}
-            <section className="relative overflow-hidden text-white">
-              <Image src={view.banner.image} alt="" fill sizes="100vw" className="object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#020a0a]/90 via-[#020a0a]/65 to-[#020a0a]/20" />
-              <div className="container-x relative py-24 lg:py-36">
-                <h2 className={`${h2} max-w-[16ch] text-white`}>{view.banner.heading}</h2>
-                <Link
-                  href="/contact#contact-form"
-                  className="btn-gradient mt-9 inline-flex h-[52px] items-center gap-2 rounded-full px-7 text-[15px] font-medium text-white"
-                >
-                  {view.banner.button} <ArrowUpRight size={18} aria-hidden="true" />
-                </Link>
-              </div>
-            </section>
-
             {/* Features: a ruled grid, the last cell asks for a call */}
             {features.length > 0 && (
               <section id="features" className={`${section} bg-white text-black`}>
@@ -225,10 +214,24 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
                     {features.map((f) => {
                       const Icon = f.icon ?? CircleCheck;
                       return (
-                        <li key={f.title} className="group rounded-2xl border border-black/10 p-7 transition-colors duration-300 hover:border-[#0d7a76]/40 lg:p-8">
-                          <Icon size={34} strokeWidth={1.4} aria-hidden="true" className="text-[#0d7a76]" />
-                          <h3 className="mt-8 text-[22px] font-semibold leading-tight tracking-[-0.01em] lg:text-2xl">{f.title}</h3>
-                          <p className="mt-3 text-[15px] leading-relaxed text-black/65">{f.text}</p>
+                        // On hover the card fills with the theme's dark teal gradient and its text turns light
+                        <li
+                          key={f.title}
+                          className="group relative isolate overflow-hidden rounded-2xl border border-black/10 p-7 transition-[border-color,translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-transparent hover:shadow-[0_24px_50px_-24px_rgba(6,26,26,0.6)] lg:p-8"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                            style={{ background: darkBg }}
+                          />
+                          <Icon
+                            size={34}
+                            strokeWidth={1.4}
+                            aria-hidden="true"
+                            className="text-[#0d7a76] transition-[color,scale] duration-500 group-hover:scale-110 group-hover:text-accent"
+                          />
+                          <h3 className="mt-8 text-[22px] font-semibold leading-tight tracking-[-0.01em] transition-colors duration-500 group-hover:text-white lg:text-2xl">{f.title}</h3>
+                          <p className="mt-3 text-[15px] leading-relaxed text-black/65 transition-colors duration-500 group-hover:text-white/70">{f.text}</p>
                         </li>
                       );
                     })}
@@ -256,17 +259,7 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
                   <h2 className={`${h2} lg:col-span-7`}>{view.process.heading}</h2>
                   {view.process.text && <p className="text-lg leading-relaxed text-white/70 lg:col-span-5">{view.process.text}</p>}
                 </div>
-                <ol className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-                  {view.process.items.map((step, i) => (
-                    <li key={step.title} className="bg-[#061a1a] p-7 lg:p-8">
-                      <span className="text-[44px] font-semibold leading-none tracking-[-0.03em] text-accent tabular-nums">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <h3 className="mt-8 text-[22px] font-semibold tracking-[-0.01em]">{step.title}</h3>
-                      <p className="mt-3 text-[15px] leading-relaxed text-white/65">{step.text}</p>
-                    </li>
-                  ))}
-                </ol>
+                <ProcessSteps items={view.process.items} />
               </div>
             </section>
 
@@ -311,11 +304,20 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
                   </div>
                   <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:mt-16 lg:grid-cols-4">
                     {standards.map((s) => (
-                      <li key={s.name} className="flex flex-col items-center rounded-2xl bg-[#f2f7f7] px-5 py-9 text-center">
-                        <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-[#0d7a76] shadow-[0_6px_20px_-8px_rgba(13,122,118,0.35)]">
+                      // On hover the card lifts onto white with a teal edge, and its icon fills with teal
+                      <li
+                        key={s.name}
+                        className="group relative isolate flex flex-col items-center overflow-hidden rounded-2xl border border-transparent bg-[#f2f7f7] px-5 py-9 text-center transition-[translate,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#0d7a76]/25 hover:bg-white hover:shadow-[0_24px_50px_-24px_rgba(13,122,118,0.45)]"
+                      >
+                        {/* A soft teal light rises from the bottom of the card */}
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/3 translate-y-full bg-[radial-gradient(ellipse_at_50%_100%,rgba(13,122,118,0.14),transparent_70%)] opacity-0 transition-[translate,opacity] duration-500 group-hover:translate-y-0 group-hover:opacity-100"
+                        />
+                        <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-[#0d7a76] shadow-[0_6px_20px_-8px_rgba(13,122,118,0.35)] transition-[background-color,color,scale,rotate,box-shadow] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-[#0d7a76] group-hover:text-white group-hover:shadow-[0_10px_28px_-8px_rgba(13,122,118,0.6)]">
                           <s.icon size={28} strokeWidth={1.5} aria-hidden="true" />
                         </span>
-                        <h3 className="mt-5 text-lg font-semibold">{s.name}</h3>
+                        <h3 className="mt-5 text-lg font-semibold transition-colors duration-300 group-hover:text-[#0b5f5c]">{s.name}</h3>
                         <p className="mt-2 text-sm leading-relaxed text-black/60">{s.how}</p>
                       </li>
                     ))}
