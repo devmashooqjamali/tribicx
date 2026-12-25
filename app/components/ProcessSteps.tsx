@@ -1,79 +1,87 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
+import { gsap, ScrollTrigger, useGSAP } from "@/app/lib/gsap";
 
 type Step = { title: string; text: string };
 
-/** Time (ms) the line takes to reach the next step */
-const STEP_MS = 700;
-
 /**
- * Numbered process steps on a timeline. When the steps scroll into view the line
- * draws from one node to the next, each node and card lights up as the line reaches it,
- * and then a soft light keeps running along the line. The line runs across the top on
- * wide screens and down the left side on phones. It plays again each time the steps
- * come back into view from below.
+ * Numbered process steps down one line. The line fills as you scroll, tied to
+ * the scrollbar, with a small light at its tip; each step lights up when the
+ * line reaches it and goes dark again when you scroll back above it.
+ * With "reduce motion" the whole line and every step are shown lit.
  */
 export default function ProcessSteps({ items }: { items: Step[] }) {
   const ref = useRef<HTMLOListElement>(null);
-  const [on, setOn] = useState(false);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setOn(true);
-        // Reset only when the steps leave below the screen, so scrolling past them does not replay it
-        else if (entry.boundingClientRect.top > (entry.rootBounds?.bottom ?? innerHeight)) setOn(false);
-      },
-      { threshold: 0.3 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+  useGSAP(
+    () => {
+      const list = ref.current;
+      if (!list) return;
+      const track = list.querySelector<HTMLElement>("[data-track]")!;
+      const fill = list.querySelector<HTMLElement>("[data-fill]")!;
+      const tip = list.querySelector<HTMLElement>("[data-tip]")!;
+      const steps = [...list.querySelectorAll<HTMLElement>(":scope > li")];
+
+      // The line runs from the centre of the first number to the centre of the last
+      const fit = () => {
+        const last = steps[steps.length - 1];
+        track.style.bottom = `${last.offsetHeight - 24}px`;
+      };
+      fit();
+      ScrollTrigger.addEventListener("refreshInit", fit);
+
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const scrub = { trigger: track, start: "top 60%", end: "bottom 60%", scrub: 0.5 };
+        gsap.fromTo(fill, { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: scrub });
+        gsap.fromTo(tip, { y: 0 }, { y: () => track.offsetHeight, ease: "none", scrollTrigger: { ...scrub, invalidateOnRefresh: true } });
+        steps.forEach((li) =>
+          ScrollTrigger.create({
+            trigger: li,
+            start: "top 60%",
+            onEnter: () => li.classList.add("is-on"),
+            onLeaveBack: () => li.classList.remove("is-on"),
+          }),
+        );
+      });
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set(fill, { scaleY: 1 });
+        gsap.set(tip, { autoAlpha: 0 });
+        steps.forEach((li) => li.classList.add("is-on"));
+      });
+
+      return () => {
+        ScrollTrigger.removeEventListener("refreshInit", fit);
+        mm.revert();
+      };
+    },
+    { scope: ref },
+  );
 
   return (
-    <ol
-      ref={ref}
-      data-on={on || undefined}
-      className="process-steps mt-14 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4"
-      style={{ "--step-ms": `${STEP_MS}ms` } as React.CSSProperties}
-    >
-      {items.map((step, i) => {
-        const last = i === items.length - 1;
-        return (
-          <li key={step.title} className="relative pl-10 sm:pl-0 sm:pt-12" style={{ "--i": i } as React.CSSProperties}>
-            {/* Line to the next step: down the left on phones, across the top from 640px */}
-            {!last && (
-              <span
-                aria-hidden="true"
-                className={`process-track absolute left-[7px] top-[46px] h-[calc(100%+1rem-16px)] w-[2px] overflow-hidden rounded-full bg-white/10 sm:left-4 sm:top-[7px] sm:h-[2px] sm:w-[calc(100%+1rem-16px)] ${
-                  i % 2 === 1 ? "sm:max-lg:hidden" : ""
-                }`}
-              >
-                <span className="process-fill absolute inset-0 rounded-full bg-gradient-to-b from-accent to-accent/60 sm:bg-gradient-to-r" />
-                <span className="process-spark absolute rounded-full" />
-              </span>
-            )}
+    <ol ref={ref} data-no-reveal className="relative">
+      <span data-track aria-hidden="true" className="absolute left-[23px] top-6 w-px bg-white/12">
+        <span data-fill className="absolute inset-0 origin-top bg-gradient-to-b from-[#0d7a76] to-accent" style={{ transform: "scaleY(0)" }} />
+        <span
+          data-tip
+          className="absolute -left-[3px] -top-[3px] h-[7px] w-[7px] rounded-full bg-accent shadow-[0_0_14px_3px_rgba(61,250,252,0.55)]"
+        />
+      </span>
 
-            {/* Node */}
-            <span
-              aria-hidden="true"
-              className="process-node absolute left-0 top-[30px] h-4 w-4 rounded-full border-2 border-white/20 bg-[#061a1a] sm:top-0"
-            />
-
-            {/* Card */}
-            <div className="process-card h-full rounded-2xl border border-white/10 bg-white/[0.03] p-7 transition-[translate,border-color,background-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-accent/40 hover:bg-white/[0.06] hover:shadow-[0_24px_50px_-24px_rgba(61,250,252,0.35)] lg:p-8">
-              <span className="process-number block text-[44px] font-semibold leading-none tracking-[-0.03em] tabular-nums">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-8 text-[22px] font-semibold tracking-[-0.01em]">{step.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/65">{step.text}</p>
-            </div>
-          </li>
-        );
-      })}
+      {items.map((step, i) => (
+        <li key={step.title} className="group relative grid grid-cols-[48px_minmax(0,1fr)] gap-6 pb-14 last:pb-0 sm:gap-8 lg:pb-16">
+          <span className="relative z-10 grid h-12 w-12 place-items-center rounded-full border border-white/15 bg-[#061a1a] text-sm font-semibold tabular-nums text-white/55 transition-[background-color,border-color,color,box-shadow] duration-500 group-[.is-on]:border-accent group-[.is-on]:bg-accent group-[.is-on]:text-[#041111] group-[.is-on]:shadow-[0_8px_30px_-6px_rgba(61,250,252,0.55)]">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <div className="pt-2.5">
+            <h3 className="text-[22px] font-semibold leading-tight tracking-[-0.01em] text-white/60 transition-colors duration-500 group-[.is-on]:text-white sm:text-[26px]">
+              {step.title}
+            </h3>
+            <p className="mt-3 max-w-[52ch] text-base leading-relaxed text-white/60">{step.text}</p>
+          </div>
+        </li>
+      ))}
     </ol>
   );
 }

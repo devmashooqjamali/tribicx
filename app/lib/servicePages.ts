@@ -233,6 +233,47 @@ export const servicePages: ServicePage[] = [
     ],
     related: [],
   },
+  {
+    slug: "ecommerce-development",
+    label: "Ecommerce Development",
+    heading: "Online Stores Built to Sell",
+    intro: "Shopify, WooCommerce and custom storefronts with smooth checkout, fast pages and the integrations you need.",
+    image: img.services,
+    challenges: [
+      { title: "Abandoned carts", text: "Buyers leave at a long or confusing checkout." },
+      { title: "Hard-to-find products", text: "Large catalogs without good search and filters." },
+      { title: "Manual order work", text: "Orders and stock copied between tools by hand." },
+    ],
+    benefits: [
+      { title: "Store design", text: "A storefront that fits your brand." },
+      { title: "Smooth checkout", text: "Fewer steps and more ways to pay." },
+      { title: "Integrations", text: "Inventory, shipping and email connected." },
+      { title: "Growth", text: "Speed work, testing and analytics." },
+    ],
+    related: [
+      { slug: "cars245", text: "Auto parts store with vehicle-based search and worldwide delivery." },
+      { slug: "heiston", text: "WooCommerce store for a bulk mobile LCD supplier." },
+      { slug: "sunraysia-supplements", text: "Supplement store with shop-by-goal and bold branding." },
+    ],
+  },
+  {
+    slug: "blockchain-development",
+    label: "Blockchain Development",
+    heading: "Secure Blockchain Solutions",
+    intro: "Smart contracts, decentralised apps and Web3 integrations, built and tested with security first.",
+    image: img.coding,
+    challenges: [
+      { title: "Permanent mistakes", text: "Bugs in deployed contracts cannot be undone." },
+      { title: "Confusing Web3", text: "Wallets and gas fees turn users away." },
+      { title: "Wrong fit", text: "Blockchain used where it adds nothing." },
+    ],
+    benefits: [
+      { title: "Smart contracts", text: "Written, tested and ready for audit." },
+      { title: "dApps", text: "Front ends that make on-chain features simple." },
+      { title: "Wallets", text: "Easy connection and onboarding." },
+      { title: "Honest advice", text: "Blockchain only where it helps." },
+    ],
+    related: [],
+  },
 ];
-
 export const findServicePage = (slug: string) => servicePages.find((p) => p.slug === slug);

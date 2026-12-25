@@ -1,21 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CircleCheck, Plus, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus, type LucideIcon } from "lucide-react";
 import CallToAction from "./CallToAction";
 import Footer from "./Footer";
+import ParallaxMedia from "./ParallaxMedia";
 import SectionNav from "./SectionNav";
 import ProcessSteps from "./ProcessSteps";
 import ServiceHero from "./ServiceHero";
 import ScrollReveal from "./ScrollReveal";
+import { featureIcon } from "../lib/featureIcons";
 import { projects } from "../lib/projects";
 import type { Point } from "../lib/servicePages";
+import type { ServicePhotos } from "../lib/servicePhotos";
 import { standardsByName } from "../lib/standards";
 
 /*
   One template for service and sub-service pages, in this order:
-  hero, a bar of section links that stays on screen, overview, challenges (over the banner photo),
-  the services we offer, features, how we work, technology,
-  standards, related work, FAQs, then the call to action.
+  hero (with the service's photo), a bar of section links that stays on screen, overview,
+  challenges (over the second photo), the services we offer, features, how we work,
+  technology, standards, related work, FAQs, then the call to action.
   Sections with no content are left out, and so are their links.
 */
 
@@ -36,8 +39,10 @@ export type ServiceView = {
     items: { name: string; text: string; href?: string }[];
     link?: { label: string; href: string };
   };
-  /** Its photo is the background of the challenges section */
+  /** Its photo is the background of the challenges section when the service has no photos of its own */
   banner: { heading: string; button: string; image: string };
+  /** The service's own photos: one beside the hero title, one behind the challenges */
+  photos?: ServicePhotos;
   features: { heading: string; intro?: string; items: { icon?: LucideIcon; title: string; text: string }[] };
   process: { heading: string; text?: string; items: Point[] };
   /** Technology with what it is used for; without it the stack is shown as tiles */
@@ -47,8 +52,10 @@ export type ServiceView = {
   faqs?: { q: string; a: string }[];
 };
 
-const h2 = "text-balance text-[32px] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-[42px] lg:text-[52px]";
+const h2 = "text-balance text-[34px] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-[44px] lg:text-[54px]";
 const section = "scroll-mt-16";
+const pad = "py-20 lg:py-32";
+const ease = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 const darkBg =
   "radial-gradient(ellipse 50% 70% at 100% 0%, rgba(13,122,118,0.32) 0%, rgba(13,122,118,0) 100%)," +
@@ -60,8 +67,8 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
     .filter((r): r is typeof r & { project: NonNullable<typeof r.project> } => Boolean(r.project));
   const standards = view.standards.map((name) => standardsByName[name]).filter(Boolean);
   const features = view.features.items;
-  // The dark call-to-action cell fills whatever is left of the last row of three
-  const ctaSpan = ["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"][features.length % 3];
+  // Three or four across, whichever leaves no gap in the last row
+  const standardCols = standards.length % 4 !== 0 && standards.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4";
 
   const links = [
     { id: "overview", label: "Overview" },
@@ -83,6 +90,7 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
           title={view.title}
           intro={view.intro}
           links={view.links}
+          photo={view.photos && { src: view.photos.hero, alt: view.photos.alt }}
         />
 
         <div>
@@ -91,22 +99,24 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
           <ScrollReveal auto>
             {/* Overview: who we are for this service, with figures or the audience */}
             <section id="overview" className={`${section} bg-white text-black`}>
-              <div className="container-x py-16 lg:py-28">
+              <div className={`container-x ${pad}`}>
                 <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
                   <h2 className={`${h2} lg:col-span-6`}>{view.overview.heading}</h2>
-                  <p className="text-lg leading-relaxed text-black/70 lg:col-span-6 lg:pt-3">{view.overview.text}</p>
+                  <p className="max-w-[62ch] text-lg leading-relaxed text-black/70 lg:col-span-5 lg:col-start-8 lg:pt-3">
+                    {view.overview.text}
+                  </p>
                 </div>
 
                 {view.overview.stats && (
-                  <dl className="mt-14 grid grid-cols-2 gap-y-10 border-t border-black/10 pt-10 lg:mt-20 lg:grid-cols-4">
+                  <dl className="mt-16 grid grid-cols-2 gap-y-10 border-t border-black/10 pt-10 lg:mt-24 lg:grid-cols-4">
                     {view.overview.stats.map((s) => (
                       <div key={s.label} className="pr-6">
                         <dt className="sr-only">{s.label}</dt>
                         <dd>
-                          <span className="block text-[44px] font-semibold leading-none tracking-[-0.03em] text-[#0b5f5c] sm:text-[56px] lg:text-[64px]">
+                          <span className="block text-[44px] font-semibold leading-none tracking-[-0.03em] text-[#0b5f5c] tabular-nums sm:text-[56px] lg:text-[64px]">
                             {s.value}
                           </span>
-                          <span className="mt-3 block text-lg text-black/70 sm:text-xl">{s.label}</span>
+                          <span className="mt-3 block text-lg text-black/65">{s.label}</span>
                         </dd>
                       </div>
                     ))}
@@ -114,12 +124,12 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
                 )}
 
                 {view.overview.audience && view.overview.audience.length > 0 && (
-                  <div className="mt-14 border-t border-black/10 pt-10 lg:mt-20">
+                  <div className="mt-16 lg:mt-24">
                     <h3 className="text-base font-medium text-[#0d7a76]">Who it&apos;s for</h3>
-                    <ul className="mt-6 grid gap-8 sm:grid-cols-3">
+                    <ul className="mt-6 grid gap-x-10 sm:grid-cols-3">
                       {view.overview.audience.map((a) => (
-                        <li key={a.title}>
-                          <p className="text-2xl font-semibold tracking-[-0.01em]">{a.title}</p>
+                        <li key={a.title} className="border-t border-black/10 py-7">
+                          <p className="text-[22px] font-semibold tracking-[-0.01em]">{a.title}</p>
                           <p className="mt-2 text-base leading-relaxed text-black/65">{a.text}</p>
                         </li>
                       ))}
@@ -129,31 +139,40 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
               </div>
             </section>
 
-            {/* Challenges: three problems, each with what we do about it, over the service's photo */}
+            {/* Challenges: problems and what we do about them, over the service's second photo */}
             <section id="challenges" className={`${section} relative isolate overflow-hidden bg-[#020a0a] text-white`}>
-              <Image src={view.banner.image} alt="" fill sizes="100vw" className="-z-20 object-cover" />
-              {/* Dark from the top, so the heading and the three columns stay easy to read */}
-              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#020a0a]/85 via-[#020a0a]/65 to-[#020a0a]/80" />
-              <div className="container-x py-16 lg:py-28">
-                <h2 className={`${h2} max-w-[24ch]`}>{view.challenges.heading}</h2>
-                {view.challenges.intro && (
-                  <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-white/75">{view.challenges.intro}</p>
-                )}
-                <ul className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10 lg:mt-20 lg:gap-14">
+              <ParallaxMedia shift={16} className="absolute inset-0 -z-20">
+                <Image src={view.photos?.detail ?? view.banner.image} alt="" fill sizes="100vw" className="object-cover" />
+              </ParallaxMedia>
+              {/* Darker on the left where the heading sits, so text stays easy to read */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(2,10,10,0.94)_0%,rgba(2,10,10,0.82)_45%,rgba(2,10,10,0.7)_100%)]"
+              />
+              <div className={`container-x grid gap-12 lg:grid-cols-12 lg:gap-16 ${pad}`}>
+                <div className="lg:col-span-5">
+                  <div className="lg:sticky lg:top-32">
+                    <h2 className={`${h2} max-w-[16ch]`}>{view.challenges.heading}</h2>
+                    {view.challenges.intro && (
+                      <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-white/75">{view.challenges.intro}</p>
+                    )}
+                  </div>
+                </div>
+                <ul className="lg:col-span-7">
                   {view.challenges.items.map((c) => (
-                    <li key={c.title} className="border-t-2 border-accent pt-7">
-                      <h3 className="text-balance text-[26px] font-semibold leading-[1.15] tracking-[-0.015em] lg:text-[30px]">{c.title}</h3>
-                      <p className="mt-5 text-base leading-relaxed text-white/75 lg:text-[17px]">{c.text}</p>
+                    <li key={c.title} className="border-t border-white/20 py-9 first:pt-9 lg:py-11">
+                      <h3 className="text-balance text-[24px] font-semibold leading-[1.15] tracking-[-0.015em] lg:text-[30px]">{c.title}</h3>
+                      <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-white/75 lg:text-[17px]">{c.text}</p>
                     </li>
                   ))}
                 </ul>
               </div>
             </section>
 
-            {/* The services we offer: links to each sub-service page */}
+            {/* The services we offer: a ruled list of links to each sub-service page */}
             {view.offer.items.length > 0 && (
               <section id="services" className={`${section} bg-white text-black`}>
-                <div className="container-x py-16 lg:py-28">
+                <div className={`container-x ${pad}`}>
                   <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
                     <div>
                       <h2 className={`${h2} max-w-[20ch]`}>{view.offer.heading}</h2>
@@ -169,32 +188,34 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
                       </Link>
                     )}
                   </div>
-                  <ul className={`mt-12 grid gap-5 sm:grid-cols-2 lg:mt-16 ${view.offer.items.length === 3 ? "lg:grid-cols-3" : ""}`}>
+                  <ul className="mt-12 border-b border-black/10 lg:mt-16">
                     {view.offer.items.map((s) => {
                       const body = (
                         <>
-                          <span className="flex items-start justify-between gap-6">
-                            <span className="text-2xl font-semibold tracking-[-0.01em] transition-colors group-hover:text-[#0d7a76]">{s.name}</span>
-                            {s.href && (
-                              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-black/10 transition-colors duration-300 group-hover:border-[#0d7a76] group-hover:bg-[#0d7a76] group-hover:text-white">
-                                <ArrowUpRight size={18} aria-hidden="true" />
-                              </span>
-                            )}
+                          <span
+                            className={`text-[24px] font-semibold leading-tight tracking-[-0.015em] transition-[translate,color] duration-500 ${ease} group-hover:translate-x-2 group-hover:text-[#0b5f5c] md:col-span-5 lg:text-[30px]`}
+                          >
+                            {s.name}
                           </span>
-                          <span className="mt-4 block max-w-[46ch] text-base leading-relaxed text-black/65">{s.text}</span>
+                          <span className="max-w-[52ch] text-base leading-relaxed text-black/65 md:col-span-6">{s.text}</span>
+                          {s.href && (
+                            <span
+                              className={`hidden h-12 w-12 place-items-center justify-self-end rounded-full border border-black/15 transition-[background-color,border-color,color,rotate] duration-500 ${ease} group-hover:-rotate-45 group-hover:border-[#0d7a76] group-hover:bg-[#0d7a76] group-hover:text-white md:col-span-1 md:grid`}
+                            >
+                              <ArrowRight size={20} aria-hidden="true" />
+                            </span>
+                          )}
                         </>
                       );
+                      const row = "grid gap-3 border-t border-black/10 py-8 md:grid-cols-12 md:items-center md:gap-8 lg:py-10";
                       return (
                         <li key={s.name}>
                           {s.href ? (
-                            <Link
-                              href={s.href}
-                              className="group block h-full rounded-2xl border border-black/10 p-7 transition-colors duration-300 hover:border-[#0d7a76]/40 hover:bg-[#f2f7f7] lg:p-9"
-                            >
+                            <Link href={s.href} className={`group ${row}`}>
                               {body}
                             </Link>
                           ) : (
-                            <div className="h-full rounded-2xl border border-black/10 p-7 lg:p-9">{body}</div>
+                            <div className={row}>{body}</div>
                           )}
                         </li>
                       );
@@ -204,83 +225,101 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
               </section>
             )}
 
-            {/* Features: a ruled grid, the last cell asks for a call */}
+            {/* Features: the heading and a call stay in view while the list scrolls past */}
             {features.length > 0 && (
-              <section id="features" className={`${section} bg-white text-black`}>
-                <div className="container-x py-16 lg:py-28">
-                  <h2 className={`${h2} max-w-[20ch]`}>{view.features.heading}</h2>
-                  {view.features.intro && <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-black/70">{view.features.intro}</p>}
-                  <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+              <section id="features" className={`${section} bg-[#f4f8f8] text-black`}>
+                <div className={`container-x grid gap-12 lg:grid-cols-12 lg:gap-16 ${pad}`}>
+                  <div className="lg:col-span-4">
+                    <div className="lg:sticky lg:top-32">
+                      <h2 className={`${h2} max-w-[14ch]`}>{view.features.heading}</h2>
+                      {view.features.intro && <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-black/70">{view.features.intro}</p>}
+                      <p className="mt-8 max-w-[34ch] text-base leading-relaxed text-black/65">
+                        Need something that is not on this list? Tell us what you are building.
+                      </p>
+                      <Link
+                        href="/schedule-meeting"
+                        className="group mt-5 inline-flex items-center gap-2 rounded-full bg-[#061a1a] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#0d7a76]"
+                      >
+                        Book a Strategy Call
+                        <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </Link>
+                    </div>
+                  </div>
+                  <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-8">
                     {features.map((f) => {
-                      const Icon = f.icon ?? CircleCheck;
+                      const Icon = f.icon ?? featureIcon(f.title);
                       return (
                         // On hover the card fills with the theme's dark teal gradient and its text turns light
                         <li
                           key={f.title}
-                          className="group relative isolate overflow-hidden rounded-2xl border border-black/10 p-7 transition-[border-color,translate,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-transparent hover:shadow-[0_24px_50px_-24px_rgba(6,26,26,0.6)] lg:p-8"
+                          className={`group relative isolate overflow-hidden rounded-2xl border border-black/[0.07] bg-white p-7 transition-[border-color,translate,box-shadow] duration-500 ${ease} hover:-translate-y-1 hover:border-transparent hover:shadow-[0_24px_50px_-24px_rgba(6,26,26,0.6)] lg:p-9`}
                         >
                           <span
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                             style={{ background: darkBg }}
                           />
-                          <Icon
-                            size={34}
-                            strokeWidth={1.4}
-                            aria-hidden="true"
-                            className="text-[#0d7a76] transition-[color,scale] duration-500 group-hover:scale-110 group-hover:text-accent"
-                          />
-                          <h3 className="mt-8 text-[22px] font-semibold leading-tight tracking-[-0.01em] transition-colors duration-500 group-hover:text-white lg:text-2xl">{f.title}</h3>
-                          <p className="mt-3 text-[15px] leading-relaxed text-black/65 transition-colors duration-500 group-hover:text-white/70">{f.text}</p>
+                          <span className="grid h-12 w-12 place-items-center rounded-xl bg-[#e6f1f0] text-[#0d7a76] transition-[background-color,color] duration-500 group-hover:bg-white/10 group-hover:text-accent">
+                            <Icon size={24} strokeWidth={1.6} aria-hidden="true" />
+                          </span>
+                          <h3 className="mt-10 text-[21px] font-semibold leading-tight tracking-[-0.01em] transition-colors duration-500 group-hover:text-white lg:text-[23px]">
+                            {f.title}
+                          </h3>
+                          <p className="mt-3 text-[15px] leading-relaxed text-black/65 transition-colors duration-500 group-hover:text-white/75">{f.text}</p>
                         </li>
                       );
                     })}
-                    <li className={`flex flex-col justify-between gap-8 rounded-2xl p-7 text-white sm:col-span-2 lg:p-8 ${ctaSpan}`} style={{ background: darkBg }}>
-                      <p className="text-balance text-[26px] font-semibold leading-[1.15] tracking-[-0.015em] lg:text-[30px]">
-                        Need something that is not on this list?
-                      </p>
-                      <Link
-                        href="/schedule-meeting"
-                        className="group inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-colors hover:bg-accent"
-                      >
-                        Book a Strategy Call
-                        <ArrowUpRight size={16} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </Link>
-                    </li>
                   </ul>
                 </div>
               </section>
             )}
 
-            {/* How we work: numbered stages */}
+            {/* How we work: the steps on a line that fills as you scroll */}
             <section id="process" className={`${section} text-white`} style={{ background: darkBg }}>
-              <div className="container-x py-16 lg:py-28">
-                <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
-                  <h2 className={`${h2} lg:col-span-7`}>{view.process.heading}</h2>
-                  {view.process.text && <p className="text-lg leading-relaxed text-white/70 lg:col-span-5">{view.process.text}</p>}
+              <div className={`container-x grid gap-14 lg:grid-cols-12 lg:gap-16 ${pad}`}>
+                <div className="lg:col-span-5">
+                  <div className="lg:sticky lg:top-32">
+                    <h2 className={`${h2} max-w-[14ch]`}>{view.process.heading}</h2>
+                    <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-white/70">
+                      {view.process.text ??
+                        "One team from the first workshop to launch day, with a working build to review at the end of every stage."}
+                    </p>
+                    <Link
+                      href="/schedule-meeting"
+                      className="btn-gradient mt-9 inline-flex h-[50px] items-center gap-2 rounded-lg px-6 text-[15px] font-medium text-white"
+                    >
+                      Plan your project with us
+                      <ArrowUpRight size={17} aria-hidden="true" />
+                    </Link>
+                  </div>
                 </div>
-                <ProcessSteps items={view.process.items} />
+                <div className="lg:col-span-7 lg:pt-2">
+                  <ProcessSteps items={view.process.items} />
+                </div>
               </div>
             </section>
 
             {/* Technology: what each tool is for, or the stack as tiles */}
             {(view.tech?.length || view.stack.length > 0) && (
-              <section className={`${section} bg-[#f2f7f7] text-black`}>
-                <div className="container-x grid gap-10 py-16 lg:grid-cols-12 lg:gap-12 lg:py-28">
+              <section className={`${section} bg-white text-black`}>
+                <div className={`container-x grid gap-10 lg:grid-cols-12 lg:gap-16 ${pad}`}>
                   <h2 className={`${h2} lg:col-span-4`}>Technology we use</h2>
                   {view.tech?.length ? (
                     <dl className="border-t border-black/15 lg:col-span-8">
                       {view.tech.map((t) => (
-                        <div key={t.name} className="grid gap-1 border-b border-black/10 py-5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-8">
+                        <div key={t.name} className="grid gap-1 border-b border-black/10 py-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-8">
                           <dt className="text-lg font-semibold text-[#0b5f5c]">{t.name}</dt>
                           <dd className="text-base leading-relaxed text-black/65">{t.use}</dd>
                         </div>
                       ))}
                     </dl>
                   ) : (
-                    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-4">
+                    <ul className="flex flex-wrap content-start gap-2.5 lg:col-span-8">
                       {view.stack.map((tech) => (
-                        <li key={tech} className="grid min-h-[88px] place-items-center rounded-xl bg-white px-4 text-center text-base font-medium">
+                        <li
+                          key={tech}
+                          className="rounded-full border border-black/12 px-5 py-2.5 text-base font-medium transition-colors duration-300 hover:border-[#0d7a76] hover:bg-[#0d7a76] hover:text-white"
+                        >
                           {tech}
                         </li>
                       ))}
@@ -292,33 +331,33 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
 
             {/* Standards: the rules this kind of product is built to */}
             {standards.length > 0 && (
-              <section id="standards" className={`${section} bg-white text-black`}>
-                <div className="container-x py-16 lg:py-28">
+              <section id="standards" className={`${section} bg-[#f4f8f8] text-black`}>
+                <div className={`container-x ${pad}`}>
                   <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
                     <h2 className={`${h2} lg:col-span-6`}>Security & compliance we build to</h2>
-                    <p className="text-lg leading-relaxed text-black/70 lg:col-span-6 lg:pt-3">
+                    <p className="max-w-[62ch] text-lg leading-relaxed text-black/70 lg:col-span-5 lg:col-start-8 lg:pt-3">
                       Security and compliance are planned in from the first sprint: architecture, data handling, testing and
                       release. These are the standards that usually apply to this kind of work. Where a formal audit or
                       certification is needed, we prepare your product and documentation for it.
                     </p>
                   </div>
-                  <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:mt-16 lg:grid-cols-4">
+                  <ul className={`mt-14 grid gap-3 sm:grid-cols-2 lg:mt-20 ${standardCols}`}>
                     {standards.map((s) => (
-                      // On hover the card lifts onto white with a teal edge, and its icon fills with teal
+                      // On hover the card lifts with a teal edge, and its icon fills with teal
                       <li
                         key={s.name}
-                        className="group relative isolate flex flex-col items-center overflow-hidden rounded-2xl border border-transparent bg-[#f2f7f7] px-5 py-9 text-center transition-[translate,background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-[#0d7a76]/25 hover:bg-white hover:shadow-[0_24px_50px_-24px_rgba(13,122,118,0.45)]"
+                        className={`group relative isolate overflow-hidden rounded-2xl border border-black/[0.07] bg-white p-7 transition-[translate,border-color,box-shadow] duration-500 ${ease} hover:-translate-y-1.5 hover:border-[#0d7a76]/30 hover:shadow-[0_24px_50px_-24px_rgba(13,122,118,0.45)]`}
                       >
                         {/* A soft teal light rises from the bottom of the card */}
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/3 translate-y-full bg-[radial-gradient(ellipse_at_50%_100%,rgba(13,122,118,0.14),transparent_70%)] opacity-0 transition-[translate,opacity] duration-500 group-hover:translate-y-0 group-hover:opacity-100"
                         />
-                        <span className="grid h-16 w-16 place-items-center rounded-full bg-white text-[#0d7a76] shadow-[0_6px_20px_-8px_rgba(13,122,118,0.35)] transition-[background-color,color,scale,rotate,box-shadow] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-[#0d7a76] group-hover:text-white group-hover:shadow-[0_10px_28px_-8px_rgba(13,122,118,0.6)]">
-                          <s.icon size={28} strokeWidth={1.5} aria-hidden="true" />
+                        <span className="grid h-12 w-12 place-items-center rounded-full bg-[#e6f1f0] text-[#0d7a76] transition-[background-color,color,scale,rotate] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-[#0d7a76] group-hover:text-white">
+                          <s.icon size={22} strokeWidth={1.6} aria-hidden="true" />
                         </span>
-                        <h3 className="mt-5 text-lg font-semibold transition-colors duration-300 group-hover:text-[#0b5f5c]">{s.name}</h3>
-                        <p className="mt-2 text-sm leading-relaxed text-black/60">{s.how}</p>
+                        <h3 className="mt-8 text-lg font-semibold transition-colors duration-300 group-hover:text-[#0b5f5c]">{s.name}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-black/65">{s.how}</p>
                       </li>
                     ))}
                   </ul>
@@ -328,8 +367,8 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
 
             {/* Related work */}
             {related.length > 0 && (
-              <section id="work" className={`${section} bg-[#f2f7f7] text-black`}>
-                <div className="container-x py-16 lg:py-28">
+              <section id="work" className={`${section} bg-white text-black`}>
+                <div className={`container-x ${pad}`}>
                   <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-12">
                     <h2 className={h2}>Related work</h2>
                     <Link
@@ -340,31 +379,25 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
                       <ArrowUpRight size={18} aria-hidden="true" className="transition-transform duration-300 group-hover/all:-translate-y-0.5 group-hover/all:translate-x-0.5" />
                     </Link>
                   </div>
-                  <ul className={`mt-12 grid gap-6 sm:grid-cols-2 ${related.length >= 3 ? "lg:grid-cols-3" : ""}`}>
+                  <ul className={`mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-16 ${related.length >= 3 ? "lg:grid-cols-3" : ""}`}>
                     {related.map(({ project, text }) => (
                       <li key={project.slug}>
                         <Link
                           href={`/portfolio/${project.slug}`}
                           className="group block rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d7a76]"
                         >
-                          <div className="relative h-[260px] overflow-hidden rounded-[22px] sm:h-[300px]" style={{ backgroundColor: project.stage ?? "#0b2326" }}>
-                            {project.fit === "contain" ? (
-                              <div className="absolute inset-[8%] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]">
-                                <Image src={project.image} alt={`${project.title} project`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain" />
-                              </div>
-                            ) : (
-                              <Image
-                                src={project.image}
-                                alt={`${project.title} project`}
-                                fill
-                                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                                className={`transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] ${
-                                  project.fit === "browser" ? "object-cover object-top" : "object-cover"
-                                }`}
-                              />
-                            )}
+                          <div className="relative aspect-[4/3] overflow-hidden rounded-[22px]" style={{ backgroundColor: project.stage ?? "#0b2326" }}>
+                            <Image
+                              src={project.image}
+                              alt={`${project.title} project`}
+                              fill
+                              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                              className={`transition-transform duration-700 ${ease} group-hover:scale-[1.04] ${
+                                project.fit === "browser" ? "object-cover object-top" : project.fit === "contain" ? "object-contain p-[8%]" : "object-cover"
+                              }`}
+                            />
                           </div>
-                          <div className="mt-5 flex items-start justify-between gap-4">
+                          <div className="mt-6 flex items-start justify-between gap-4">
                             <div>
                               <p className="text-sm text-[#0d7a76]">{project.kind}</p>
                               <h3 className="mt-1 text-xl font-semibold transition-colors group-hover:text-[#0d7a76]">{project.title}</h3>
@@ -385,16 +418,18 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
             {/* Questions */}
             {view.faqs && view.faqs.length > 0 && (
               <section id="faqs" className={`${section} bg-white text-black`}>
-                <div className="container-x grid gap-10 py-16 lg:grid-cols-12 lg:gap-12 lg:py-28">
+                <div className={`container-x grid gap-10 border-t border-black/10 lg:grid-cols-12 lg:gap-16 ${pad}`}>
                   <h2 className={`lg:col-span-4 ${h2}`}>Frequently asked questions</h2>
                   <div className="divide-y divide-black/10 border-y border-black/10 lg:col-span-8">
                     {view.faqs.map((f) => (
                       <details key={f.q} className="group py-6">
                         <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold sm:text-xl [&::-webkit-details-marker]:hidden">
                           {f.q}
-                          <Plus size={22} aria-hidden="true" className="shrink-0 text-[#0d7a76] transition-transform duration-300 group-open:rotate-45" />
+                          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-black/10 text-[#0d7a76] transition-[rotate,background-color,color] duration-300 group-open:rotate-45 group-open:bg-[#0d7a76] group-open:text-white">
+                            <Plus size={18} aria-hidden="true" />
+                          </span>
                         </summary>
-                        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-black/70">{f.a}</p>
+                        <p className="mt-3 max-w-[65ch] pr-12 text-base leading-relaxed text-black/70">{f.a}</p>
                       </details>
                     ))}
                   </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ServicePageView from "../../../components/ServicePageView";
 import { serviceLanding } from "../../../lib/details/landing";
+import { servicePhotos } from "../../../lib/servicePhotos";
 import { findServicePage } from "../../../lib/servicePages";
 import { findSubServicePage, subServiceHref, subServicePages } from "../../../lib/subServicePages";
 
@@ -49,11 +50,12 @@ export default async function SubServiceRoute({ params }: Props) {
         overview: { heading: `${page.name}, done properly`, text: page.overview, audience: page.audience },
         challenges: { heading: "Challenges we solve", items: page.challenges },
         offer: {
-          heading: `More ${page.service.title.toLowerCase()} services`,
+          heading: `More ${page.service.title} services`,
           items: page.siblings,
           link: { label: `${page.service.title} overview`, href: page.service.href },
         },
         banner: landing?.banner ?? { heading: "Have a project in mind?", button: "Discuss Your Idea", image: "/assets/img/services/hero.webp" },
+        photos: servicePhotos[slug],
         features: { heading: "What you get", items: page.benefits },
         process: { heading: "How we deliver", items: page.process },
         tech: page.tech,

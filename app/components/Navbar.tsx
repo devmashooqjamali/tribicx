@@ -6,21 +6,29 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import ButtonArrow from "./ButtonArrow";
+import NavDropdown from "./NavDropdown";
 import ServicesMegaMenu from "./ServicesMegaMenu";
+import { companyMenu, industriesMenu } from "../lib/navMenus";
 
-const navLinks = [
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "SaaS product", href: "/saas-product" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Contact Us", href: "/contact" },
+type MenuId = "services" | "industries" | "company";
+
+/** `menu` opens a dropdown on desktop; `also` lists other paths the link counts as active on */
+const navLinks: { label: string; href: string; menu?: MenuId; also?: string[] }[] = [
+  { label: "Services", href: "/services", menu: "services" },
+  { label: "Work", href: "/portfolio" },
+  { label: "Industries", href: industriesMenu.href, menu: "industries" },
+  { label: "Company", href: companyMenu.href, menu: "company", also: ["/company", "/saas-product"] },
+  { label: "Contact", href: "/contact" },
 ];
+
+const dropdowns = { industries: industriesMenu, company: companyMenu };
 
 const noop = () => () => {};
 
-// "SaaS product" also stays active on the pages below it, like /saas-product/product-1
-const isActive = (href: string, pathname: string) =>
-  href === pathname || (href !== "/" && pathname.startsWith(`${href}/`));
+// A link also stays active on the pages below it, like /saas-product/product-1
+const under = (href: string, pathname: string) => href === pathname || (href !== "/" && pathname.startsWith(`${href}/`));
+const isActive = (link: (typeof navLinks)[number], pathname: string) =>
+  [link.href, ...(link.also ?? [])].some((href) => under(href, pathname));
 
 const themes = {
   dark: "bg-black text-white",
@@ -34,34 +42,35 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
   const light = theme === "light";
   const [open, setOpen] = useState(false);
 
-  // Services mega menu (desktop only): opens on hover or focus, closes after a short grace period
+  // Desktop dropdowns (Services, Industries, Company): one opens on hover or focus, closes after a short grace period
   const navRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<number | null>(null);
-  // true only in the browser, so the menu (portalled into <body>) is not rendered on the server
+  // true only in the browser, so the menus (portalled into <body>) are not rendered on the server
   const mounted = useSyncExternalStore(noop, () => true, () => false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menu, setMenu] = useState<MenuId | null>(null);
   const [menuTop, setMenuTop] = useState(0);
+  const menuOpen = menu !== null;
 
   const cancelClose = () => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
     closeTimer.current = null;
   };
 
-  const openMenu = () => {
+  const openMenu = (id: MenuId) => {
     cancelClose();
     const nav = navRef.current;
     if (nav) setMenuTop(nav.getBoundingClientRect().bottom + window.scrollY);
-    setMenuOpen(true);
+    setMenu(id);
   };
 
   const scheduleClose = () => {
     cancelClose();
-    closeTimer.current = window.setTimeout(() => setMenuOpen(false), 160);
+    closeTimer.current = window.setTimeout(() => setMenu(null), 160);
   };
 
   const closeMenu = useCallback(() => {
     cancelClose();
-    setMenuOpen(false);
+    setMenu(null);
   }, []);
 
   useEffect(() => {
@@ -77,13 +86,14 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
 
   useEffect(() => closeMenu, [pathname, closeMenu]);
 
-  // A click outside the menu closes it, except on the Services link itself
-  const servicesItem = useRef<HTMLLIElement>(null);
+  // A click outside the open menu closes it, except on its own navbar link
+  const menuItems = useRef<Partial<Record<MenuId, HTMLLIElement | null>>>({});
   const onOutsideClick = useCallback(
     (target: Node) => {
-      if (!servicesItem.current?.contains(target)) closeMenu();
+      const own = menu ? menuItems.current[menu] : null;
+      if (!own?.contains(target)) closeMenu();
     },
-    [closeMenu],
+    [menu, closeMenu],
   );
 
   return (
@@ -110,21 +120,21 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
           }`}
         >
           {navLinks.map((link) => {
-            const active = isActive(link.href, pathname);
-            const isServices = link.href === "/services";
+            const active = isActive(link, pathname);
+            const id = link.menu;
             return (
               <li
                 key={link.label}
-                ref={isServices ? servicesItem : undefined}
-                onPointerEnter={isServices ? openMenu : undefined}
-                onPointerLeave={isServices ? scheduleClose : undefined}
+                ref={id ? (el) => void (menuItems.current[id] = el) : undefined}
+                onPointerEnter={id ? () => openMenu(id) : undefined}
+                onPointerLeave={id ? scheduleClose : undefined}
               >
                 <Link
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  aria-expanded={isServices ? menuOpen : undefined}
-                  aria-controls={isServices ? "services-menu" : undefined}
-                  onFocus={isServices ? openMenu : undefined}
+                  aria-expanded={id ? menu === id : undefined}
+                  aria-controls={id ? `${id}-menu` : undefined}
+                  onFocus={id ? () => openMenu(id) : undefined}
                   className={`inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm transition-colors ${
                     active
                       ? light
@@ -136,11 +146,11 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
                   }`}
                 >
                   {link.label}
-                  {isServices && (
+                  {id && (
                     <ChevronDown
                       size={14}
                       aria-hidden="true"
-                      className={`transition-transform duration-300 ${menuOpen ? "rotate-180" : ""}`}
+                      className={`transition-transform duration-300 ${menu === id ? "rotate-180" : ""}`}
                     />
                   )}
                 </Link>
@@ -177,7 +187,7 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
         >
           <ul className="flex flex-col gap-1 py-4">
             {navLinks.map((link) => {
-              const active = isActive(link.href, pathname);
+              const active = isActive(link, pathname);
               return (
                 <li key={link.label}>
                   <Link
@@ -210,15 +220,29 @@ export default function Navbar({ theme = "dark" }: { theme?: keyof typeof themes
         </div>
       )}
       {mounted && (
-        <ServicesMegaMenu
-          open={menuOpen}
-          theme="light"
-          top={menuTop}
-          onPointerEnter={cancelClose}
-          onPointerLeave={scheduleClose}
-          onNavigate={closeMenu}
-          onOutsideClick={onOutsideClick}
-        />
+        <>
+          <ServicesMegaMenu
+            open={menu === "services"}
+            theme="light"
+            top={menuTop}
+            onPointerEnter={cancelClose}
+            onPointerLeave={scheduleClose}
+            onNavigate={closeMenu}
+            onOutsideClick={onOutsideClick}
+          />
+          {(Object.keys(dropdowns) as (keyof typeof dropdowns)[]).map((id) => (
+            <NavDropdown
+              key={id}
+              menu={dropdowns[id]}
+              open={menu === id}
+              top={menuTop}
+              onPointerEnter={cancelClose}
+              onPointerLeave={scheduleClose}
+              onNavigate={closeMenu}
+              onOutsideClick={onOutsideClick}
+            />
+          ))}
+        </>
       )}
     </header>
   );

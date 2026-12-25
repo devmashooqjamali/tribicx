@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ServicePageView, { type ServiceView } from "../../components/ServicePageView";
 import { serviceLanding } from "../../lib/details/landing";
+import { servicePhotos } from "../../lib/servicePhotos";
 import { serviceDetails } from "../../lib/details/services";
 import { infoRoute } from "../../lib/infoRoute";
 import { projects } from "../../lib/projects";
@@ -32,8 +33,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function toView(page: ServicePage): ServiceView {
   const menu = serviceMenu.find((m) => m.href === `/services/${page.slug}`);
   const landing = serviceLanding[page.slug];
+  // Services without sub-service pages list theirs from serviceLanding instead (no links)
   const subs = menu?.subServices ?? [];
-  const stack = menu?.stack ?? [];
+  const offers = menu ? subs.map((s) => ({ ...s, href: subServiceHref(menu, s.name) })) : (landing?.services ?? []).map((s) => ({ name: s.title, text: s.text }));
+  const stack = menu?.stack ?? landing?.stack ?? [];
 
   return {
     crumbs: [{ label: "Services", href: "/services" }, { label: page.label }],
@@ -49,9 +52,9 @@ function toView(page: ServicePage): ServiceView {
       stats: [
         { value: "50+", label: "Growing brands served" },
         { value: String(projects.length), label: "Projects in our portfolio" },
-        { value: String(subs.length), label: "Specialist services" },
+        { value: String(offers.length), label: "Specialist services" },
         { value: String(stack.length), label: "Core technologies" },
-      ],
+      ].filter((s) => s.value !== "0"),
     },
     challenges: {
       heading: `${page.label} challenges we solve`,
@@ -61,9 +64,10 @@ function toView(page: ServicePage): ServiceView {
     offer: {
       heading: `${page.label} services we offer`,
       intro: landing?.servicesIntro,
-      items: menu ? subs.map((s) => ({ ...s, href: subServiceHref(menu, s.name) })) : [],
+      items: offers,
     },
     banner: landing?.banner ?? { heading: "Have a project in mind?", button: "Discuss Your Idea", image: "/assets/img/services/hero.webp" },
+    photos: servicePhotos[page.slug],
     features: landing?.features ?? { heading: "What you get", items: page.benefits },
     process: { heading: "How we work", text: steps.build.text, items: steps.build.items },
     standards: landing?.standards ?? [],

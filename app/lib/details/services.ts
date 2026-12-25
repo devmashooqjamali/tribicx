@@ -90,4 +90,22 @@ export const serviceDetails: Record<string, { overview: string; faqs: { q: strin
       { q: "How do we see results?", a: "A monthly report covers reach, engagement, traffic and campaign results." },
     ],
   },
+  "ecommerce-development": {
+    overview:
+      "An online store has to be easy to browse, quick to load and simple to pay in. We build stores on Shopify, WooCommerce and custom stacks, and connect them to the payment, shipping and inventory tools that keep orders moving.",
+    faqs: [
+      { q: "Shopify or WooCommerce?", a: "Shopify suits most brands that want a managed platform; WooCommerce suits teams already on WordPress or needing full control. We recommend one after looking at your catalog and plans." },
+      { q: "Can you move our existing store?", a: "Yes. We move products, customers and orders, and set up redirects so you keep your search rankings." },
+      { q: "Which payment methods can we offer?", a: "Cards, PayPal, Apple Pay, Google Pay and local options, depending on your country and platform." },
+    ],
+  },
+  "blockchain-development": {
+    overview:
+      "Blockchain adds transparency and ownership, but mistakes on-chain are permanent. We design, test and review smart contracts and dApps carefully, and build Web3 experiences that ordinary users can follow.",
+    faqs: [
+      { q: "Which blockchains do you work with?", a: "Ethereum, Polygon and other EVM-compatible networks." },
+      { q: "Do you audit smart contracts?", a: "We test and review every contract and prepare it for an independent third-party audit, which we recommend before launch." },
+      { q: "Do we really need a blockchain?", a: "Not always. We look at your goals first and tell you honestly if a regular database would serve you better." },
+    ],
+  },
 };

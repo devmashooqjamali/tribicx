@@ -41,6 +41,10 @@ import {
   Repeat,
   Search,
   ShieldCheck,
+  FileCheck2,
+  Link2,
+  Coins,
+  Image as ImageIcon,
   ShoppingCart,
   Sparkles,
   Target,
@@ -48,6 +52,7 @@ import {
   Type,
   Users,
   Video,
+  Wallet,
   WifiOff,
   Workflow,
   type LucideIcon,
@@ -73,6 +78,10 @@ export type ServiceLanding = {
   features: { heading: string; intro: string; items: Feature[] };
   banner: { heading: string; button: string; image: string };
   standards: string[];
+  /** For a service without sub-service pages in serviceMenu: the services listed on its page */
+  services?: Point[];
+  /** For a service without an entry in serviceMenu: its technology stack */
+  stack?: string[];
 };
 
 const banner = {
@@ -463,5 +472,98 @@ export const serviceLanding: Record<string, ServiceLanding> = {
     },
     banner: { heading: "Ready to Grow Your Social Channels?", button: "Plan Your Strategy", image: banner.meeting },
     standards: [],
+  },
+  "ecommerce-development": {
+    title: "Ecommerce Development Services",
+    trust:
+      "We design and build online stores on Shopify, WooCommerce and custom stacks: the product catalog, search and filters, a short checkout, and the payments, shipping and inventory tools that run the store every day. Stores we have built include Cars245, Heiston, Sunraysia Supplements and Velin.",
+    challengesIntro: "Most stores lose sales in small, avoidable ways. We find and fix them while the store is designed and built.",
+    challenges: [
+      {
+        title: "Carts That Never Check Out",
+        text: "Long forms, surprise costs and missing payment options make buyers leave at the last step. We keep checkout short, show costs early and offer the cards and wallets your customers use.",
+      },
+      {
+        title: "Products That Are Hard to Find",
+        text: "A large catalog without good search and filters feels like a maze. We plan categories, filters and search so shoppers reach the right product in a few clicks.",
+      },
+      {
+        title: "Orders Handled by Hand",
+        text: "Copying orders, stock and shipping details between tools wastes hours and causes mistakes. We connect your store to inventory, shipping, accounting and email tools.",
+      },
+    ],
+    servicesIntro: "From a first store to a multi-vendor marketplace, each build is planned around how your customers shop.",
+    services: [
+      { title: "Store Design", text: "Custom themes that match your brand and highlight your best products." },
+      { title: "Checkout Optimisation", text: "Fewer steps, more payment options and less cart abandonment." },
+      { title: "Marketplace Builds", text: "Multi-vendor platforms with seller dashboards and commission handling." },
+      { title: "Integrations", text: "ERP, inventory, shipping, reviews and email tools connected to your store." },
+      { title: "Subscriptions", text: "Recurring orders and memberships that build predictable revenue." },
+      { title: "Growth & CRO", text: "A/B testing, speed work and analytics to lift your conversion rate." },
+    ],
+    features: {
+      heading: "Store Features That Help You Sell",
+      intro: "The building blocks we add to online stores so they keep selling after launch.",
+      items: [
+        { icon: ShoppingCart, title: "Fast Checkout", text: "A short checkout with guest buying and saved details." },
+        { icon: CreditCard, title: "Payments & Wallets", text: "Cards, PayPal, Apple Pay and Google Pay, set up securely." },
+        { icon: Filter, title: "Search & Filters", text: "Find products by category, brand, size or price." },
+        { icon: MonitorSmartphone, title: "Mobile-First Design", text: "Product pages and checkout built for phones first." },
+        { icon: Truck, title: "Shipping & Tracking", text: "Rates, labels and order tracking for your customers." },
+        { icon: Boxes, title: "Inventory Sync", text: "Stock levels kept in step across your channels." },
+        { icon: Repeat, title: "Subscriptions", text: "Recurring orders and memberships, billed automatically." },
+        { icon: BarChart3, title: "Sales Analytics", text: "Revenue, conversion and best sellers at a glance." },
+      ],
+    },
+    banner: { heading: "Ready to Sell More Online?", button: "Plan Your Store", image: banner.team },
+    standards: ["PCI DSS", "GDPR", "WCAG 2.2", "Core Web Vitals", "OWASP Top 10", "CCPA / CPRA"],
+    stack: ["Shopify", "WooCommerce", "Next.js", "Stripe", "PayPal", "Klaviyo"],
+  },
+
+  "blockchain-development": {
+    title: "Blockchain Development Services",
+    trust:
+      "We build smart contracts, decentralised apps and Web3 features for products that need transparency and ownership, with careful testing, audit support and a user experience that does not scare people away. We also tell you honestly when a regular database is the better choice.",
+    challengesIntro: "On a blockchain, mistakes are permanent and public. We plan, test and review every contract before it goes live.",
+    challenges: [
+      {
+        title: "Contracts You Cannot Undo",
+        text: "A bug in a deployed contract can lock or lose funds for good. We write contracts with full test coverage, internal review and support for third-party audits.",
+      },
+      {
+        title: "Web3 That Confuses Users",
+        text: "Wallet pop-ups, gas fees and long addresses turn people away. We design simple onboarding, clear transaction steps and helpful error messages.",
+      },
+      {
+        title: "Blockchain Where It Is Not Needed",
+        text: "Not every idea needs a chain. We look at your goals first and recommend blockchain only where it adds real trust or ownership.",
+      },
+    ],
+    servicesIntro: "From a single smart contract to a full dApp, built and tested with security first.",
+    services: [
+      { title: "Smart Contracts", text: "Token, NFT, staking and escrow contracts written and tested to high standards." },
+      { title: "dApp Development", text: "Web and mobile front ends that make on-chain features easy to use." },
+      { title: "Token & NFT Platforms", text: "Minting, marketplaces and loyalty programmes built on-chain." },
+      { title: "Wallet Integration", text: "MetaMask, WalletConnect and embedded wallets with simple onboarding." },
+      { title: "Supply Chain Tracking", text: "Tamper-proof records for goods, documents and certificates." },
+      { title: "Consulting", text: "Honest advice on whether blockchain is the right fit for your idea." },
+    ],
+    features: {
+      heading: "Blockchain Features Built With Care",
+      intro: "What we put into every Web3 build so it is safe to launch and easy to use.",
+      items: [
+        { icon: FileCheck2, title: "Tested Contracts", text: "Unit and integration tests for every contract function." },
+        { icon: ShieldCheck, title: "Audit Support", text: "Code and documentation ready for a third-party audit." },
+        { icon: Wallet, title: "Wallet Connection", text: "MetaMask, WalletConnect and embedded wallets." },
+        { icon: Coins, title: "Tokens", text: "ERC-20 tokens for payments, rewards or governance." },
+        { icon: ImageIcon, title: "NFTs", text: "ERC-721 and ERC-1155 minting and marketplaces." },
+        { icon: Link2, title: "Multi-Chain", text: "Ethereum, Polygon and other EVM networks." },
+        { icon: Gauge, title: "Gas Optimisation", text: "Contracts written to keep transaction fees low." },
+        { icon: LayoutDashboard, title: "Admin Dashboards", text: "Manage contracts, users and on-chain data in one place." },
+      ],
+    },
+    banner: { heading: "Thinking About Web3?", button: "Talk to Our Team", image: banner.desk },
+    standards: ["OWASP Top 10", "ISO 27001", "SOC 2", "GDPR"],
+    stack: ["Solidity", "Ethereum", "Polygon", "Hardhat", "ethers.js", "WalletConnect"],
   },
 };
