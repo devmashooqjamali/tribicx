@@ -7,8 +7,8 @@ import Faq from "../../components/Faq";
 import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import ScrollReveal from "../../components/ScrollReveal";
-import CheckList from "../../components/project/CheckList";
-import { getMockups, Mockup, MockupGallery, MockupMarquee } from "../../components/project/Shots";
+import PointList from "../../components/project/PointList";
+import { getMockups, Mockup, MockupMarquee } from "../../components/project/Shots";
 import { getDetails, projects } from "../../lib/projects";
 
 // Nearly everything here depends on the project in the address, so there is no shared shell to show first.
@@ -40,11 +40,11 @@ export default async function ProjectPage({ params }: Props) {
   const { title, kind, platform, image, headline, summary } = project;
   const details = getDetails(project);
   const mockups = getMockups(project);
-  // The main picture opens the page, the second one sits next to the overview and the rest form the gallery
+  // The main picture opens the page, the second one sits next to the overview and all of them run in the moving rows
   const overviewImage = mockups[1] ?? image;
-  const galleryImages = mockups.slice(2);
   // Mockup scenes have room to crop to a fixed size, plain screenshots would lose their content
   const crop = !project.fit || project.fit === "cover";
+  const designImage = crop ? mockups[2] : undefined;
 
   return (
     <>
@@ -70,10 +70,17 @@ export default async function ProjectPage({ params }: Props) {
 
         <ScrollReveal auto>
           {/* Overview */}
-          <section className="container-x grid items-center gap-10 py-16 lg:grid-cols-[1fr_600px] lg:gap-20 lg:py-20">
+          <section
+            className={`container-x grid items-center gap-10 py-12 lg:gap-20 lg:py-16 ${
+              crop ? "lg:grid-cols-[1fr_480px]" : "lg:grid-cols-[1fr_600px]"
+            }`}
+          >
             <div>
               <h2 className={heading}>Project Overview</h2>
-              <p className={paragraph}>{details.overview}</p>
+              <p className={`${paragraph} lg:text-lg lg:leading-relaxed`}>{details.overview}</p>
+              {details.overviewMore && (
+                <p className={`${paragraph} lg:text-lg lg:leading-relaxed`}>{details.overviewMore}</p>
+              )}
             </div>
             <Mockup
               src={overviewImage}
@@ -99,49 +106,65 @@ export default async function ProjectPage({ params }: Props) {
                 </p>
               </div>
             </div>
-            {galleryImages.length > 0 && (
-              <div className="container-x mt-12">
-                <MockupGallery srcs={galleryImages} title={title} crop={crop} />
-              </div>
-            )}
-          </section>
-
-          {/* Challenge */}
-          <section className="container-x py-12 lg:py-16">
-            <h2 className={heading}>Our Challenge</h2>
-            <p className={`${paragraph} max-w-[620px]`}>{details.challenge}</p>
-          </section>
-
-          {/* Engagement */}
-          <section className="py-12 lg:py-16">
-            <div className="container-x mx-auto max-w-[1020px] text-center">
-              <p className="text-lg font-medium text-[#0d7a76] md:text-2xl">The Impact</p>
-              <h2 className={`mt-4 ${heading}`}>Improved Customer Engagement</h2>
-              <p className={paragraph}>{details.engagement}</p>
-            </div>
             <div className="mt-12">
               <MockupMarquee srcs={mockups} />
             </div>
           </section>
 
-          {/* Design, solution and results */}
-          <section className="container-x py-12 lg:py-16">
-            <h2 className={`${heading} max-w-[820px]`}>Delivering Brand Trust Through Design</h2>
-            <p className={`${paragraph} max-w-[800px]`}>{details.design}</p>
-            <CheckList items={details.designPoints} className="mt-8" />
-
-            <h2 className={`mt-16 lg:mt-20 ${heading}`}>Solution</h2>
-            <p className={`${paragraph} max-w-[700px]`}>{details.solution}</p>
-            <CheckList items={details.solutionPoints} className="mt-8" />
-
-            <h2 className={`mt-16 lg:mt-20 ${heading}`}>Project Results</h2>
-            <CheckList items={details.results} className="mt-9 max-w-[1100px] sm:grid-cols-2" />
+          {/* Challenge: heading on the left, a large statement on the right */}
+          <section className="container-x py-12 lg:py-20">
+            <div className="grid gap-5 border-t border-black/15 pt-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:pt-14">
+              <h2 className={heading}>Our Challenge</h2>
+              <p className="text-xl leading-relaxed text-black/80 lg:text-[28px] lg:leading-[1.5]">{details.challenge}</p>
+            </div>
           </section>
 
-          {/* CallToAction has no top padding of its own */}
-          <div className="pt-12 lg:pt-16">
-            <CallToAction />
-          </div>
+          {/* Design: next to a mockup, or in two columns of text when the project has no picture to spare */}
+          <section className="container-x pb-16 lg:pb-24">
+            <div className={`grid gap-10 lg:gap-20 ${designImage ? "items-center lg:grid-cols-2 xl:grid-cols-[560px_1fr]" : "items-start lg:grid-cols-2"}`}>
+              {designImage && (
+                <Mockup
+                  src={designImage}
+                  alt={`${title} design`}
+                  sizes="(min-width: 1024px) 560px, 100vw"
+                  className="aspect-square"
+                />
+              )}
+              <div>
+                <h2 className={heading}>Delivering Brand Trust Through Design</h2>
+                <p className={`${paragraph} lg:text-lg lg:leading-relaxed`}>{details.design}</p>
+                {designImage && <PointList items={details.designPoints} className="mt-8" />}
+              </div>
+              {!designImage && <PointList items={details.designPoints} />}
+            </div>
+          </section>
+
+          {/* Solution */}
+          <section className="bg-[#071a1a] text-white">
+            <div className="container-x grid gap-10 py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:py-24">
+              <div>
+                <h2 className={heading}>Solution</h2>
+                <p className="mt-5 text-base leading-relaxed text-white/75 lg:text-lg lg:leading-relaxed">
+                  {details.solution}
+                </p>
+              </div>
+              <PointList items={details.solutionPoints} dark />
+            </div>
+          </section>
+
+          {/* Results */}
+          <section className="container-x py-16 lg:py-24">
+            <h2 className={heading}>Project Results</h2>
+            <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
+              {details.results.map((result) => (
+                <li key={result} className="border-t border-black/15 py-6 text-lg font-medium leading-snug lg:min-h-[120px]">
+                  {result}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <CallToAction />
           <Faq />
         </ScrollReveal>
       </main>

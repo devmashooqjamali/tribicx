@@ -34,9 +34,10 @@ export type Project = {
 
 export type ProjectDetails = {
   overview: string;
+  /** Second paragraph of the overview: what this product does for the people who use it */
+  overviewMore?: string;
   experience: string;
   challenge: string;
-  engagement: string;
   design: string;
   designPoints: string[];
   solution: string;
@@ -63,6 +64,7 @@ export const projects: Project[] = [
     headline: "One Platform for Mobile Repairs and Spare Parts",
     summary: "A platform that connects customers with verified repair technicians, with a spare parts marketplace, a repairman app and dashboard, and a central admin panel.",
     details: {
+      overviewMore: "Customers can find a nearby repairman and book right away, or post a job and compare the offers they receive. Chat, order tracking and escrow-based payments keep both sides informed and protected. Repairmen manage bids and earnings from their own app, while admins look after users, disputes, inventory and commissions from one panel.",
       solutionPoints: [
         "Customers find nearby repairmen, book instantly or post jobs to receive offers",
         "Real-time chat, escrow-based payments, order tracking and wallets",
@@ -83,6 +85,7 @@ export const projects: Project[] = [
     headline: "AI Coaching App for Pet Owners",
     summary: "A mobile app where pet owners chat or talk with an AI coach about the diet, health, and training of their pets.",
     details: {
+      overviewMore: "Every pet starts with a guided setup that builds its own digital profile. From there, owners can ask the Buddy assistant a question by text or voice, follow personal goals for health, routines and training, and use a weekly visual tracker to notice changes in coat, eyes, energy and stool.",
       solutionPoints: [
         "Guided onboarding that builds a digital profile for each pet",
         "Buddy AI assistant with text chat and a voice mode",
@@ -102,6 +105,7 @@ export const projects: Project[] = [
     headline: "Motorcycle Parts Management System",
     summary: "One web system that runs store, purchase, dispatch, sales and accounts for a motorcycle parts business, with a quality check on every incoming part.",
     details: {
+      overviewMore: "Accounts, cities and other core records are entered once and used across the whole system. Every incoming part is checked against its purchase order, and quality reports can be viewed by date, vendor, item or remaining balance, so the team always knows what has arrived, what passed and what is still pending.",
       solutionPoints: [
         "Master entries for accounts, cities and other core records",
         "Inward and quality control against purchase orders",
@@ -122,6 +126,7 @@ export const projects: Project[] = [
     headline: "Solar Energy Website with a Savings Calculator",
     summary: "A conversion-focused website for a UK solar specialist that turns complex energy data into clear savings and makes booking a free survey easy.",
     details: {
+      overviewMore: "Visitors can estimate their annual savings, grid dependency and CO2 impact before they speak to anyone. The website also presents solar panels, batteries, EV chargers and air-to-water machines, backed by case studies with real system specs, and leads people to a free estimate or a 30-minute survey booking.",
       solutionPoints: [
         "Solar and battery ROI estimator with annual savings, grid dependency and CO2 impact",
         "Showcase of solar PV, batteries, EV chargers and air-to-water machines",
@@ -141,6 +146,7 @@ export const projects: Project[] = [
     headline: "Store and Inventory Management System",
     summary: "An admin panel that brings sales, inventory, purchasing and team operations into one place, with real-time visibility for store owners.",
     details: {
+      overviewMore: "Store owners can see revenue, orders, taxes, discounts and returns by date without opening a spreadsheet. Products, categories, customers and suppliers are managed in the same place as purchase orders, and roles and tasks make it clear who in the team is responsible for what.",
       solutionPoints: [
         "Sales summary with revenue, orders, taxes, discounts and returns by date",
         "Product, category, customer and supplier management with stock and pricing",
@@ -161,6 +167,7 @@ export const projects: Project[] = [
     headline: "Trading Signal App for Traders",
     summary: "A mobile app that brings real-time trading signals from multiple providers into one platform, built with React Native and Node.js.",
     details: {
+      overviewMore: "Each signal shows its entry, targets and stop loss, so a trader can understand it at a glance. Top traders, daily news and an economic calendar sit in one feed, performance is tracked by win rate and profit, and a notification arrives as soon as a signal reaches its target or stop loss.",
       solutionPoints: [
         "Live currency pair signals with entry, targets and stop loss",
         "Top traders, daily news and an economic calendar in one feed",
@@ -181,6 +188,7 @@ export const projects: Project[] = [
     headline: "Service Booking App",
     summary: "A mobile app that connects people with service providers, so they can discover, schedule and manage appointments in one place.",
     details: {
+      overviewMore: "Customers choose from services such as AC repair, cleaning, car care and electrical work, and follow the booking until the job is complete. Providers get their own app with the jobs of the day, their earnings and a job map, while the admin dashboard shows revenue, completion rate and transactions.",
       solutionPoints: [
         "Service list for AC repair, cleaning, car care, electrical work and more",
         "Provider app with today's jobs, earnings and a job map",
@@ -203,6 +211,7 @@ export const projects: Project[] = [
     headline: "Product and Supplier Management System",
     summary: "An admin platform that keeps the pricing, data and media of a large play equipment catalog organized, and shows the team exactly what is still missing.",
     details: {
+      overviewMore: "Each product keeps its cost, markup and sell price together with its specs, CAD files and visuals. A completeness report points out what is missing, bulk CSV import and export saves time on a large catalog, and roles and reports keep suppliers and users organized.",
       solutionPoints: [
         "Product management with cost, markup and sell price",
         "Data completeness report for missing thumbnails, specs, CAD files and visuals",
@@ -224,6 +233,9 @@ export const projects: Project[] = [
     gallery: [img("cars245.webp"), img("cars245-catalog.webp"), img("cars245-product.webp")],
     headline: "Auto Parts Store with Shop by Vehicle",
     summary: "A global online store for auto parts, with vehicle-based search, a catalog of millions of products and worldwide delivery.",
+    details: {
+      overviewMore: "Shoppers can start with their vehicle or search directly by product code, category or manufacturer. Clear categories such as filters, bulbs, lighting and braking systems narrow the catalog down, and each product page keeps the price, availability and delivery details close to the add to cart button.",
+    },
   },
   {
     slug: "gorun-fitness",
@@ -237,6 +249,7 @@ export const projects: Project[] = [
     headline: "Fitness App with Real-Time Feedback",
     summary: "A fitness app that helps runners set goals, get real-time feedback, and ask a built-in chatbot for help.",
     details: {
+      overviewMore: "Runners can join plans and challenges, follow a live route with distance, pace and time, and see their steps, calories and weekly progress in clear charts. Communities and events keep them motivated, and the GoRun chatbot is there whenever they need help.",
       solutionPoints: [
         "Running plans and challenges with progress for every goal",
         "Live route navigation with distance, pace and time",
@@ -257,6 +270,7 @@ export const projects: Project[] = [
     headline: "Online Store for a Global LCD Screen Supplier",
     summary: "A WordPress and WooCommerce store that presents a bulk mobile LCD supplier to distributors, with clear categories and a smooth checkout.",
     details: {
+      overviewMore: "Distributors can browse bulk LCD screens for every major phone brand and see how ordering works before they get in touch. Supply chain, logistics and trust figures are shown early, and buyers can either request a quick quote or go straight through the WooCommerce checkout.",
       solutionPoints: [
         "Bulk LCD screen ranges for every major phone brand",
         "Wholesale solutions and a clear how-it-works section for distributors",
@@ -277,6 +291,7 @@ export const projects: Project[] = [
     headline: "Online Store for a Modern Bag Brand",
     summary: "An elegant online store for a handbag brand, designed to feel premium on desktop and on mobile.",
     details: {
+      overviewMore: "The home page and collections, written in French, are laid out like a fashion magazine, with large photos that let the bags speak for themselves. Product pages keep colors and details easy to compare, and shopping feels the same on a desktop, a tablet or a phone.",
       solutionPoints: [
         "Editorial home page and collection pages in French",
         "Product pages with large photos, colors and details",
@@ -297,6 +312,7 @@ export const projects: Project[] = [
     headline: "Online Marketplace for Everyday Deals",
     summary: "An online store for the Italian market with offers, product categories, and simple shopping from start to finish.",
     details: {
+      overviewMore: "The home page brings the best offers, weekly deals and new arrivals together, so shoppers see something useful right away. Main categories run from fashion to electronics, and filters for category, brand and price help people reach the right product on any device.",
       solutionPoints: [
         "Home page with the best offers, weekly deals and new arrivals",
         "Collection pages with filters for category, brand and price",
@@ -317,6 +333,7 @@ export const projects: Project[] = [
     headline: "Website for a Personal Growth Brand",
     summary: "A website for a Portuguese personal growth brand, designed to look the same on laptop, tablet, and phone.",
     details: {
+      overviewMore: "People and companies each get their own path to the solutions that fit them. Coaching, programs and events have clear calls to action, a team page introduces every coach and trainer, and results and numbers build trust from the first screen.",
       solutionPoints: [
         "Solutions for people and for companies, each with its own path",
         "Coaching, programs and events pages with clear calls to action",
@@ -337,6 +354,7 @@ export const projects: Project[] = [
     headline: "Online Store for Fitness Supplements",
     summary: "An Australian supplement store with clear categories, bold branding, and an easy way to find the right product.",
     details: {
+      overviewMore: "Customers can shop by goal instead of searching through a long list of products. Each product page brings price, flavors, sizes and reviews together, the home page highlights top brands, specials and new arrivals, and the bold black and yellow branding stays the same throughout.",
       solutionPoints: [
         "Shop by goal, so customers find the right product quickly",
         "Product pages with prices, flavors, sizes and reviews",
@@ -357,6 +375,7 @@ export const projects: Project[] = [
     headline: "Social App for Spontaneous Plans",
     summary: "A social platform where people create live plans in their city, like dinner, coffee or a hike, and join others who want to go right now.",
     details: {
+      overviewMore: "People can browse live plans nearby and filter them by dinner, coffee, hiking, music, nightlife and more. When two people join the same plan they are matched and a chat opens right away. Verified users and ratings support safer meetups, and an admin panel handles users, reports and verification requests.",
       solutionPoints: [
         "Live plans near you, filtered by dinner, coffee, hiking, music, nightlife and more",
         "Matching when two people join the same plan, with chat that opens right away",
@@ -375,12 +394,12 @@ export const projectsIn = (category: Category) =>
 export function getDetails(project: Project): ProjectDetails {
   const { title } = project;
   const product = { app: "app", website: "website", software: "system" }[project.platform];
+  const aProduct = project.platform === "app" ? "an app" : `a ${product}`;
 
   return {
     overview: `${project.summary} Our team worked on the structure, the look, and the details of every screen, so that ${title} is clear to new visitors and comfortable for people who come back often.`,
     experience: `We planned each screen of the ${product} around what people want to do first. Text is easy to read, buttons are easy to find, and every step leads naturally to the next one.`,
-    challenge: `${title} needed a ${product} that explains a lot without feeling crowded. The challenge was to keep the brand personality strong while making every important action quick and simple.`,
-    engagement: `A clear layout, strong visuals, and consistent screens give people a reason to stay longer and explore more of what ${title} offers.`,
+    challenge: `${title} needed ${aProduct} that explains a lot without feeling crowded. The challenge was to keep the brand personality strong while making every important action quick and simple.`,
     design: `Good design makes a brand feel reliable. We built one visual language for ${title} and used it on every screen.`,
     designPoints: [
       "One consistent style for colors, type, and icons",
@@ -388,7 +407,7 @@ export function getDetails(project: Project): ProjectDetails {
       "Layouts with enough space to keep the focus on what matters",
       "Reusable parts that keep new screens in the same style",
     ],
-    solution: `We delivered a ${product} that is simple on the surface and well organized underneath, so ${title} can keep growing without starting over.`,
+    solution: `We delivered ${aProduct} that is simple on the surface and well organized underneath, so ${title} can keep growing without starting over.`,
     solutionPoints: [
       "Simple navigation with the main actions always in reach",
       "Screens planned for small and large displays",

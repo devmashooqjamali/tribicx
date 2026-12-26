@@ -26,32 +26,6 @@ export function Mockup({ src, alt, sizes, preload, className = "" }: MockupProps
   );
 }
 
-// Columns that leave no empty space in the last row on desktop. Two pictures stay the size of three in a row.
-const galleryColumns: Record<number, string> = {
-  1: "",
-  2: "sm:grid-cols-2 lg:mx-auto lg:max-w-[904px]",
-  4: "sm:grid-cols-2 lg:grid-cols-4",
-};
-
-type GalleryProps = { srcs: string[]; title: string; crop: boolean };
-
-/** Pictures in a grid, all the same size. Without `crop` each keeps its own shape. */
-export function MockupGallery({ srcs, title, crop }: GalleryProps) {
-  return (
-    <div className={`grid items-start gap-5 md:gap-6 ${galleryColumns[srcs.length] ?? "sm:grid-cols-2 lg:grid-cols-3"}`}>
-      {srcs.map((src) => (
-        <Mockup
-          key={src}
-          src={src}
-          alt={`${title} design`}
-          sizes={srcs.length === 1 ? "100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
-          className={crop ? "aspect-[3/4]" : ""}
-        />
-      ))}
-    </div>
-  );
-}
-
 /** Every picture at least once, repeated to fill a row of at least four */
 const fillRow = (srcs: string[]) => Array.from({ length: Math.max(4, srcs.length) }, (_, i) => srcs[i % srcs.length]);
 
