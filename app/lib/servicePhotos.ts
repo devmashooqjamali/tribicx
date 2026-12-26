@@ -1,6 +1,6 @@
 /*
   Two photos per service, in public/assets/img/services/photos/:
-  "hero" sits beside the title, "detail" is the background of the challenges section.
+  "hero" sits beside the overview text on some services, "detail" is used in the challenges section.
   All are from Pexels (free to use, no attribution needed); the number is the Pexels photo id,
   e.g. https://www.pexels.com/photo/1181675/
 */

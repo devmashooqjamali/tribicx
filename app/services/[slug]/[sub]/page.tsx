@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import ServicePageView from "../../../components/ServicePageView";
 import { serviceLanding } from "../../../lib/details/landing";
 import { servicePhotos } from "../../../lib/servicePhotos";
-import { findServicePage } from "../../../lib/servicePages";
 import { findSubServicePage, subServiceHref, subServicePages } from "../../../lib/subServicePages";
 
 // The whole page depends on the slugs in the address, so there is no shared shell to show first.
@@ -26,18 +25,13 @@ export default async function SubServiceRoute({ params }: Props) {
   const { slug, sub } = await params;
   const page = findSubServicePage(slug, sub);
   if (!page) notFound();
-  const parent = findServicePage(slug);
   // The parent service supplies the banner and the standards
   const landing = serviceLanding[slug];
 
   return (
     <ServicePageView
       view={{
-        crumbs: [
-          { label: "Services", href: "/services" },
-          { label: parent?.label ?? page.service.title, href: page.service.href },
-          { label: page.name },
-        ],
+        slug,
         service: page.service.title,
         title: page.heading,
         intro: page.intro,

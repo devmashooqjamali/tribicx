@@ -42,7 +42,6 @@ export default function ServicesPage() {
     <>
       <main>
         <ServiceHero
-          crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
           service="Our"
           title="One team to design, build and grow your product"
           intro="Websites, mobile apps, SaaS platforms and business systems, with AI built in where it helps. Tell us what you need and we take it from the first idea to launch."
