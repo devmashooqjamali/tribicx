@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { serviceLanding } from "../lib/details/landing";
@@ -15,8 +14,8 @@ function subServices(slug: string): { name: string; href?: string }[] {
 }
 
 /**
- * One group on /services: what it is for and a mockup on the left, which stays
- * in view on desktop, and its services as a ruled list on the right.
+ * One group on /services: what it is for on the left, which stays in view on
+ * desktop, and its services as a ruled list on the right.
  */
 export default function ServiceGroup({ group, dark = false }: { group: Group; dark?: boolean }) {
   const line = dark ? "border-white/15" : "border-black/12";
@@ -29,9 +28,6 @@ export default function ServiceGroup({ group, dark = false }: { group: Group; da
           <div className="lg:sticky lg:top-28">
             <h2 className="text-balance text-3xl font-medium leading-tight tracking-[-0.02em] sm:text-4xl lg:text-5xl">{group.heading}</h2>
             <p className={`mt-5 max-w-[46ch] text-base leading-relaxed lg:text-lg ${dark ? "text-white/70" : "text-black/70"}`}>{group.text}</p>
-            <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-[22px]">
-              <Image src={group.image} alt={group.imageAlt} fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
-            </div>
           </div>
         </div>
 

@@ -35,7 +35,7 @@ const faqs = [
 export default function ServicesPage() {
   const work = featured.flatMap((slug) => {
     const project = projects.find((p) => p.slug === slug);
-    return project ? [{ project, text: project.headline }] : [];
+    return project ? [{ project, text: project.summary }] : [];
   });
 
   return (
@@ -47,7 +47,6 @@ export default function ServicesPage() {
           title="One team to design, build and grow your product"
           intro="Websites, mobile apps, SaaS platforms and business systems, with AI built in where it helps. Tell us what you need and we take it from the first idea to launch."
           links={serviceGroups.map(({ id, name, summary }) => ({ name, text: summary, href: `#${id}` }))}
-          photo={{ src: "/assets/img/portfolio/i-have-the-power/devices.webp", alt: "I Have The Power website on a laptop, tablet and phone" }}
         />
         <ScrollReveal auto>
           {serviceGroups.map((group, i) => (
