@@ -3,8 +3,8 @@ import { ArrowUpRight } from "lucide-react";
 import AutoplayVideo from "./AutoplayVideo";
 
 // Background video; the poster image shows until it starts playing.
-const VIDEO_SRC = "/assets/video/work-in-motion.mp4";
-const POSTER_SRC = "/assets/img/work/work-in-motion.webp";
+const VIDEO_SRC = "/assets/video/office-team.mp4";
+const POSTER_SRC = "/assets/img/work/office-team.webp";
 
 export default function WorkInMotion() {
   return (

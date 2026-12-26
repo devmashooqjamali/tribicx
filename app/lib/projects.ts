@@ -58,8 +58,8 @@ export const projects: Project[] = [
     kind: "Web, App & Dashboard",
     platform: "software",
     tags: ["Marketplace", "Booking & escrow", "Admin panel"],
-    image: img("click-to-integrate/dashboard.webp"),
-    gallery: mockups("click-to-integrate", "dashboard", "sell-phones", "repairman-app", "customer-app", "tech-repairs"),
+    image: img("click-to-integrate/dashboard-monitor.webp"),
+    gallery: mockups("click-to-integrate", "dashboard-monitor", "sell-phones", "repairman-app", "customer-app", "tech-repairs"),
     headline: "One Platform for Mobile Repairs and Spare Parts",
     summary: "A platform that connects customers with verified repair technicians, with a spare parts marketplace, a repairman app and dashboard, and a central admin panel.",
     details: {

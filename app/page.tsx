@@ -23,9 +23,9 @@ export default function Home() {
           <Testimonials />
           <Agency />
           <WorkInMotion />
-          <Blogs />
-          <Standards />
           <Faq />
+          <Standards />
+          <Blogs />
         </ScrollReveal>
       </main>
       <Footer />

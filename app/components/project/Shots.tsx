@@ -10,7 +10,7 @@ export const getMockups = ({ image, gallery }: Project) => (gallery?.length ? ga
 
 type MockupProps = { src: string; alt: string; sizes: string; preload?: boolean; className?: string };
 
-/** A picture in its own shape: never cropped, stretched or padded */
+/** A picture in its own shape, unless className gives it a fixed one (aspect-*), which it then fills without stretching */
 export function Mockup({ src, alt, sizes, preload, className = "" }: MockupProps) {
   const [width, height] = sizeOf(src);
   return (
@@ -21,22 +21,31 @@ export function Mockup({ src, alt, sizes, preload, className = "" }: MockupProps
       height={height}
       sizes={sizes}
       preload={preload}
-      className={`block h-auto w-full rounded-2xl bg-[#e9ecef] md:rounded-3xl ${className}`}
+      className={`block h-auto w-full rounded-2xl object-cover bg-[#e9ecef] md:rounded-3xl ${className}`}
     />
   );
 }
 
-/** Pictures in columns, each in its own shape */
-export function MockupGallery({ srcs, title }: { srcs: string[]; title: string }) {
+// Columns that leave no empty space in the last row on desktop. Two pictures stay the size of three in a row.
+const galleryColumns: Record<number, string> = {
+  1: "",
+  2: "sm:grid-cols-2 lg:mx-auto lg:max-w-[904px]",
+  4: "sm:grid-cols-2 lg:grid-cols-4",
+};
+
+type GalleryProps = { srcs: string[]; title: string; crop: boolean };
+
+/** Pictures in a grid, all the same size. Without `crop` each keeps its own shape. */
+export function MockupGallery({ srcs, title, crop }: GalleryProps) {
   return (
-    <div className="columns-1 gap-5 sm:columns-2 md:gap-6 lg:columns-3">
+    <div className={`grid items-start gap-5 md:gap-6 ${galleryColumns[srcs.length] ?? "sm:grid-cols-2 lg:grid-cols-3"}`}>
       {srcs.map((src) => (
         <Mockup
           key={src}
           src={src}
           alt={`${title} design`}
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="mb-5 break-inside-avoid md:mb-6"
+          sizes={srcs.length === 1 ? "100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+          className={crop ? "aspect-[3/4]" : ""}
         />
       ))}
     </div>

@@ -43,6 +43,8 @@ export default async function ProjectPage({ params }: Props) {
   // The main picture opens the page, the second one sits next to the overview and the rest form the gallery
   const overviewImage = mockups[1] ?? image;
   const galleryImages = mockups.slice(2);
+  // Mockup scenes have room to crop to a fixed size, plain screenshots would lose their content
+  const crop = !project.fit || project.fit === "cover";
 
   return (
     <>
@@ -73,7 +75,12 @@ export default async function ProjectPage({ params }: Props) {
               <h2 className={heading}>Project Overview</h2>
               <p className={paragraph}>{details.overview}</p>
             </div>
-            <Mockup src={overviewImage} alt="" sizes="(min-width: 1024px) 600px, 100vw" />
+            <Mockup
+              src={overviewImage}
+              alt=""
+              sizes="(min-width: 1024px) 600px, 100vw"
+              className={crop ? "aspect-square" : ""}
+            />
           </section>
 
           {/* Experience */}
@@ -94,7 +101,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             {galleryImages.length > 0 && (
               <div className="container-x mt-12">
-                <MockupGallery srcs={galleryImages} title={title} />
+                <MockupGallery srcs={galleryImages} title={title} crop={crop} />
               </div>
             )}
           </section>
