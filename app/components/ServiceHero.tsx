@@ -31,7 +31,7 @@ export default function ServiceHero({ crumbs, service, title, intro, links, phot
     <section className="relative overflow-hidden text-white" style={{ background: heroBg }}>
       <Navbar theme="transparent" />
 
-      <div className="container-x pb-14 pt-8 lg:pb-20 lg:pt-10">
+      <div className="container-x pb-10 pt-8 lg:pb-12">
         <nav aria-label="Breadcrumb" className="rise rise-down">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-white/55">
             {crumbs.map((c, i) => (
@@ -51,7 +51,7 @@ export default function ServiceHero({ crumbs, service, title, intro, links, phot
           </ol>
         </nav>
 
-        <div className={`mt-10 grid gap-12 lg:mt-14 lg:items-center lg:gap-16 ${photo ? "lg:grid-cols-12" : ""}`}>
+        <div className={`mt-10 grid gap-12 lg:items-center lg:gap-16 ${photo ? "lg:grid-cols-12" : ""}`}>
           <HeroFade className={photo ? "lg:col-span-7" : "max-w-[60rem]"}>
             <h1 className="hero-heading text-balance text-[42px] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-[56px] lg:text-[64px] xl:text-[76px]">
               {title}
@@ -77,7 +77,7 @@ export default function ServiceHero({ crumbs, service, title, intro, links, phot
             <ParallaxMedia
               reveal
               shift={12}
-              className="relative aspect-[16/11] overflow-hidden rounded-3xl bg-[#0a2626] lg:col-span-5 lg:aspect-[4/5] lg:max-h-[620px]"
+              className="relative aspect-[16/11] overflow-hidden rounded-3xl bg-[#0a2626] lg:col-span-5 lg:aspect-auto lg:h-[440px]"
             >
               <Image
                 src={photo.src}
@@ -95,7 +95,7 @@ export default function ServiceHero({ crumbs, service, title, intro, links, phot
 
         {/* The service's sub-services */}
         {links.length > 0 && (
-          <nav aria-label={`${service} services`} className="rise rise-4 mt-14 lg:mt-20">
+          <nav aria-label={`${service} services`} className="rise rise-4 mt-12 lg:mt-14">
             <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-px overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none">
               {links.map((l) => (
                 <li key={l.href} className="w-[78%] shrink-0 snap-start sm:w-auto">

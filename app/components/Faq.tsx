@@ -22,7 +22,8 @@ const faqs = [
   },
 ];
 
-export default function Faq() {
+/** Questions and answers. Without `items` it shows the general marketing questions. */
+export default function Faq({ items = faqs }: { items?: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -42,7 +43,7 @@ export default function Faq() {
 
         {/* Right: accordion */}
         <ul>
-          {faqs.map((item, i) => {
+          {items.map((item, i) => {
             const isOpen = open === i;
             return (
               <li key={item.q} className="border-b border-[#0d7a76]/50">

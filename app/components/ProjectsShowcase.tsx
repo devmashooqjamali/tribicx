@@ -31,8 +31,11 @@ function layout(count: number) {
   while (cells.length < count) {
     const left = count - cells.length;
     let row = ROWS[r % ROWS.length];
-    // A short last row gets its own split instead of leaving holes
-    if (left < row.length) row = left === 1 ? [12] : [7, 5];
+    // The last cards are split so that none is left alone: a full-width card crops its picture too much
+    if (left === 3) row = [4, 4, 4];
+    else if (left === 4) row = [7, 5];
+    else if (left === 2) row = cells.at(-2)?.span === 7 ? [5, 7] : [7, 5];
+    else if (left === 1) row = [12];
     row.forEach((span) => cells.push({ span, inRow: row.length }));
     r++;
   }

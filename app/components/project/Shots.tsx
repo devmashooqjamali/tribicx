@@ -10,6 +10,12 @@ export const getMockups = ({ image, gallery }: Project) => (gallery?.length ? ga
 
 type MockupProps = { src: string; alt: string; sizes: string; preload?: boolean; className?: string };
 
+/** True for pictures that are square or taller than wide */
+export const isTall = (src: string) => {
+  const [width, height] = sizeOf(src);
+  return height >= width;
+};
+
 /** A picture in its own shape, unless className gives it a fixed one (aspect-*), which it then fills without stretching */
 export function Mockup({ src, alt, sizes, preload, className = "" }: MockupProps) {
   const [width, height] = sizeOf(src);

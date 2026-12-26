@@ -8,7 +8,7 @@ import Footer from "../../components/Footer";
 import Navbar from "../../components/Navbar";
 import ScrollReveal from "../../components/ScrollReveal";
 import PointList from "../../components/project/PointList";
-import { getMockups, Mockup, MockupMarquee } from "../../components/project/Shots";
+import { getMockups, isTall, Mockup, MockupMarquee } from "../../components/project/Shots";
 import { getDetails, projects } from "../../lib/projects";
 
 // Nearly everything here depends on the project in the address, so there is no shared shell to show first.
@@ -65,7 +65,13 @@ export default async function ProjectPage({ params }: Props) {
           <p className="rise rise-2 mt-5 max-w-[700px] text-base leading-relaxed text-black/80">{summary}</p>
         </section>
         <div className="rise rise-3 container-x">
-          <Mockup src={image} alt={`${title} mockup`} preload sizes="(min-width: 1440px) 1320px, 100vw" />
+          <Mockup
+            src={image}
+            alt={`${title} mockup`}
+            preload
+            sizes="(min-width: 1440px) 1320px, 100vw"
+            className={crop && isTall(image) ? "aspect-video" : ""}
+          />
         </div>
 
         <ScrollReveal auto>
