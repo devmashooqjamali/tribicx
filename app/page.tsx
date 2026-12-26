@@ -22,9 +22,9 @@ export default function Home() {
           <Portfolio />
           <Testimonials />
           <Agency />
-          <WorkInMotion />
-          <Faq />
           <Standards />
+          <Faq />
+          <WorkInMotion />
           <Blogs />
         </ScrollReveal>
       </main>
