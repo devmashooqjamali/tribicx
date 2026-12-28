@@ -5,7 +5,7 @@ import Faq from "../../components/Faq";
 import Footer from "../../components/Footer";
 import ScrollReveal from "../../components/ScrollReveal";
 import MeetingBenefits from "../../components/MeetingBenefits";
-import PageHero from "../../components/PageHero";
+import ServiceHero from "../../components/ServiceHero";
 import CoreFeatures from "../../components/saas/CoreFeatures";
 import ProblemSolution from "../../components/saas/ProblemSolution";
 import ProductReviews from "../../components/saas/ProductReviews";
@@ -38,15 +38,21 @@ export default async function SaasDetailPage({ params }: Props) {
   return (
     <>
       <main>
-        <PageHero
-          wide
-          shade
-          image={product.heroImage}
-          tagline={product.name}
+        <ServiceHero
           title={product.heading}
-          text={product.intro}
-          button={{ label: "Get Started", href: "/contact#contact-form" }}
-          secondButton={{ label: "Schedule a Demo", href: "/schedule-meeting" }}
+          intro={product.intro}
+          linksLabel="SaaS products"
+          links={saasProducts.map(({ slug, name, intro }) => ({
+            name,
+            text: intro,
+            href: `/saas-product/${slug}`,
+            current: slug === product.slug,
+          }))}
+          design={{ tone: "corners", links: "pills" }}
+          actions={[
+            { label: "Get Started", href: "/contact#contact-form" },
+            { label: "Schedule a Demo", href: "/schedule-meeting" },
+          ]}
         />
         <ScrollReveal auto>
           <MeetingBenefits />

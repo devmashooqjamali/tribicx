@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Handshake, Rocket, ShieldCheck, type LucideIcon } from "lucide-react";
+import { h2, pad } from "../service/styles";
 
 const points: { icon: LucideIcon; title: string; text: string }[] = [
   {
@@ -22,34 +23,27 @@ const points: { icon: LucideIcon; title: string; text: string }[] = [
 export default function SaasScale() {
   return (
     <section className="bg-white text-black">
-      <div className="container-x grid items-center gap-10 py-16 lg:grid-cols-[522fr_720fr] lg:py-20">
-        <div className="relative aspect-[522/644] overflow-hidden rounded-lg">
+      <div className={`container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-16 ${pad}`}>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[#e9ecef] lg:col-span-5 lg:aspect-[522/644]">
           <Image
             src="/assets/img/saas/coding.webp"
             alt="Developer writing code on a laptop"
             fill
-            sizes="(min-width: 1024px) 45vw, 100vw"
+            sizes="(min-width: 1024px) 40vw, 100vw"
             className="object-cover"
           />
         </div>
 
-        <div>
-          <p className="text-lg text-[#0d7a76] md:text-2xl">
-            Your Trusted <span className="font-bold">SaaS Development Partner</span>
-          </p>
-          <h2 className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">
-            <span className="font-semibold">We Build SaaS</span> That Scales
-          </h2>
-          <ul className="mt-9 space-y-5">
+        <div className="lg:col-span-7">
+          <h2 className={h2}>We build SaaS that scales</h2>
+          <ul className="mt-10 border-b border-black/12">
             {points.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="card-lift rounded-lg border border-[#0d7a76]/40 p-5">
-                <div className="flex items-center gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-md border border-[#0d7a76]/40 text-[#0d7a76]">
-                    <Icon size={22} aria-hidden="true" />
-                  </span>
-                  <h3 className="text-lg font-medium uppercase">{title}</h3>
+              <li key={title} className="flex gap-6 border-t border-black/12 py-7">
+                <Icon size={28} strokeWidth={1.5} aria-hidden="true" className="mt-0.5 shrink-0 text-[#0d7a76]" />
+                <div>
+                  <h3 className="text-xl font-semibold leading-tight">{title}</h3>
+                  <p className="mt-2 max-w-[56ch] text-base leading-relaxed text-black/70">{text}</p>
                 </div>
-                <p className="mt-3 text-base leading-snug text-black/80">{text}</p>
               </li>
             ))}
           </ul>

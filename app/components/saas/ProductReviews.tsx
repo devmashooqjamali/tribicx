@@ -1,17 +1,18 @@
 import { Star } from "lucide-react";
 import type { SaasProduct } from "../../lib/saasProducts";
+import { h2, pad } from "../service/styles";
 
 export default function ProductReviews({ reviews }: Pick<SaasProduct, "reviews">) {
   return (
     <section className="bg-white text-black">
-      <div className="container-x py-12 lg:py-16">
-        <h2 className="text-center text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
+      <div className={`container-x ${pad}`}>
+        <h2 className={`mx-auto max-w-[820px] text-center ${h2}`}>
           Trusted by Businesses Worldwide
         </h2>
 
-        <ul className="mt-10 grid gap-5 md:grid-cols-3 xl:gap-16">
+        <ul className="mt-12 grid gap-5 md:grid-cols-3 lg:mt-16">
           {reviews.map((review, i) => (
-            <li key={i} className="flex flex-col rounded-xl bg-[#050b1f] p-6 text-white shadow-[0_8px_24px_rgba(0,0,0,0.15)]">
+            <li key={i} className="flex flex-col rounded-[22px] bg-[#061a1a] p-7 text-white">
               <div role="img" aria-label="5 out of 5 stars" className="flex gap-1 text-[#fbbf24]">
                 {Array.from({ length: 5 }, (_, n) => (
                   <Star key={n} size={16} className="fill-current" aria-hidden="true" />

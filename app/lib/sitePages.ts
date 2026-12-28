@@ -22,18 +22,9 @@ export type InfoPage = {
   /** Short name, used in the footer */
   label: string;
   description: string;
-  hero: { tagline: string; title: string; text: string; image: string };
+  /** `action` is the label of the button to the contact form, when "Start Your Project" does not fit */
+  hero: { title: string; text: string; action?: string };
   blocks: Block[];
-};
-
-const img = {
-  services: "/assets/img/services/hero.webp",
-  about: "/assets/img/about/hero.webp",
-  office: "/assets/img/about/office.webp",
-  contact: "/assets/img/contact/hero.webp",
-  schedule: "/assets/img/schedule/hero.webp",
-  team: "/assets/img/saas/team.webp",
-  coding: "/assets/img/saas/coding.webp",
 };
 
 export const steps = {
@@ -58,10 +49,8 @@ export const sitePages: InfoPage[] = [
     label: "Process Overview",
     description: "How Tribicx takes your product from first idea to launch and beyond.",
     hero: {
-      tagline: "Our Process",
       title: "A Clear Path From Idea to Launch",
       text: "A proven, transparent process that keeps every project on time, on budget and focused on results.",
-      image: img.team,
     },
     blocks: [
       {
@@ -92,10 +81,8 @@ export const sitePages: InfoPage[] = [
     label: "Fixed Cost Project",
     description: "A fixed price, fixed scope engagement for projects with clear requirements.",
     hero: {
-      tagline: "Fixed Cost Project",
       title: "One Price. Clear Scope. No Surprises.",
       text: "Know exactly what you will get, when you will get it and what it will cost before work begins.",
-      image: img.office,
     },
     blocks: [
       {
@@ -131,10 +118,8 @@ export const sitePages: InfoPage[] = [
     label: "Talent On Demand",
     description: "Hire dedicated Tribicx developers and designers who work as part of your team.",
     hero: {
-      tagline: "Talent On Demand",
       title: "Extend Your Team in Days, Not Months",
       text: "Dedicated developers, designers and QA engineers who join your team and work your way.",
-      image: img.team,
     },
     blocks: [
       {
@@ -165,10 +150,8 @@ export const sitePages: InfoPage[] = [
     label: "Product Engineering",
     description: "End-to-end product engineering: strategy, design, development and growth.",
     hero: {
-      tagline: "Product Engineering",
       title: "We Build Products, Not Just Code",
       text: "Strategy, design, engineering and growth from one team that cares about your product's success.",
-      image: img.coding,
     },
     blocks: [
       {
@@ -199,10 +182,9 @@ export const sitePages: InfoPage[] = [
     label: "Careers",
     description: "Join Tribicx and build digital products for clients around the world.",
     hero: {
-      tagline: "Careers",
       title: "Build Your Career With Tribicx",
       text: "Join a team of designers, developers and marketers who love building products that matter.",
-      image: img.office,
+      action: "Send Your CV",
     },
     blocks: [
       {
@@ -232,10 +214,9 @@ export const sitePages: InfoPage[] = [
     label: "White Label Partnership",
     description: "Agencies can resell Tribicx design and development services under their own brand.",
     hero: {
-      tagline: "White Label Partnership",
       title: "Your Brand. Our Team.",
       text: "Deliver more to your clients by adding our design and development team behind your agency's name.",
-      image: img.team,
+      action: "Become a Partner",
     },
     blocks: [
       {
@@ -264,10 +245,9 @@ export const sitePages: InfoPage[] = [
     label: "Referral Program",
     description: "Refer a client to Tribicx and earn a reward when the project starts.",
     hero: {
-      tagline: "Referral Program",
       title: "Refer a Client, Earn a Reward",
       text: "Know someone who needs a website, app or marketing? Introduce them to Tribicx and get rewarded.",
-      image: img.contact,
+      action: "Refer a Client",
     },
     blocks: [
       {
@@ -296,10 +276,8 @@ export const sitePages: InfoPage[] = [
     label: "Startup Accelerator",
     description: "MVP development, technical guidance and launch support for early-stage startups.",
     hero: {
-      tagline: "Startup Accelerator",
       title: "From Idea to MVP, Fast",
       text: "Startup-friendly packages to design, build and launch your first product, with guidance at every step.",
-      image: img.schedule,
     },
     blocks: [
       {
@@ -330,10 +308,8 @@ export const sitePages: InfoPage[] = [
     label: "Tools",
     description: "The design, development and project tools the Tribicx team uses every day.",
     hero: {
-      tagline: "Tools",
       title: "The Tools Behind Our Work",
       text: "The design, development and collaboration tools we use to deliver quality work on time.",
-      image: img.coding,
     },
     blocks: [
       {
@@ -355,10 +331,8 @@ export const sitePages: InfoPage[] = [
     label: "Industries",
     description: "Industries Tribicx builds digital products for.",
     hero: {
-      tagline: "Industries",
       title: "Solutions for Every Industry",
       text: "We bring the same care and craft to every industry, with an understanding of its users and rules.",
-      image: img.office,
     },
     blocks: [
       {
@@ -384,10 +358,8 @@ export const sitePages: InfoPage[] = [
     label: "Technologies",
     description: "The languages, frameworks and platforms Tribicx builds with.",
     hero: {
-      tagline: "Technologies",
       title: "Modern Technology, Proven Results",
       text: "We build with modern, well-supported technologies chosen for performance, security and long-term value.",
-      image: img.coding,
     },
     blocks: [
       {
@@ -411,10 +383,8 @@ export const sitePages: InfoPage[] = [
     label: "FAQs",
     description: "Answers to common questions about working with Tribicx.",
     hero: {
-      tagline: "FAQs",
       title: "Frequently Asked Questions",
       text: "Quick answers about our services, pricing, process and support.",
-      image: img.contact,
     },
     blocks: [
       {
@@ -441,10 +411,8 @@ export const sitePages: InfoPage[] = [
     label: "Privacy Policy",
     description: "How Tribicx collects, uses and protects your personal information.",
     hero: {
-      tagline: "Legal",
       title: "Privacy Policy",
       text: "How we collect, use and protect the information you share with us.",
-      image: img.office,
     },
     blocks: [
       {
@@ -468,10 +436,8 @@ export const sitePages: InfoPage[] = [
     label: "Terms & Conditions",
     description: "The terms that apply when you use the Tribicx website and services.",
     hero: {
-      tagline: "Legal",
       title: "Terms & Conditions",
       text: "The terms that apply when you use our website and work with Tribicx.",
-      image: img.office,
     },
     blocks: [
       {

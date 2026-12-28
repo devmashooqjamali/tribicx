@@ -22,8 +22,8 @@ const faqs = [
   },
 ];
 
-/** Questions and answers. Without `items` it shows the general marketing questions. */
-export default function Faq({ items = faqs }: { items?: { q: string; a: string }[] }) {
+/** Questions and answers. Without `items` it shows the general marketing questions. `heading` replaces the standard title and text. */
+export default function Faq({ items = faqs, heading }: { items?: { q: string; a: string }[]; heading?: string }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
@@ -32,13 +32,15 @@ export default function Faq({ items = faqs }: { items?: { q: string; a: string }
         {/* Left: heading */}
         <div>
           <p className="text-lg font-bold text-[#0d7a76] md:text-2xl">FAQ</p>
-          <h2 className="mt-4 text-3xl leading-tight sm:text-4xl lg:text-5xl">
-            Frequently Asked Questions
+          <h2 className="mt-4 text-balance text-3xl leading-tight sm:text-4xl lg:text-5xl">
+            {heading ?? "Frequently Asked Questions"}
           </h2>
-          <p className="mt-6 max-w-[380px] text-base leading-relaxed text-black/70">
-            We compiled a list of answers to address your most pressing
-            questions regarding our Services.
-          </p>
+          {!heading && (
+            <p className="mt-6 max-w-[380px] text-base leading-relaxed text-black/70">
+              We compiled a list of answers to address your most pressing
+              questions regarding our Services.
+            </p>
+          )}
         </div>
 
         {/* Right: accordion */}

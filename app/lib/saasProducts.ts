@@ -10,8 +10,6 @@ export type SaasProduct = {
   name: string;
   /** Picture in the box on the SaaS product page. Leave out to show a grey box with the name. */
   image?: string;
-  /** Wide, dark photo behind the heading of the detail page */
-  heroImage: string;
   heading: string;
   intro: string;
   problems: Item[];
@@ -20,7 +18,6 @@ export type SaasProduct = {
   reviews: { text: string; name: string; role: string }[];
   /** Section with the sideways scrolling cards. Leave out to hide it. */
   showcase?: {
-    tagline: string;
     heading: string;
     text: string;
     cardsHeading: string;
@@ -47,8 +44,6 @@ const paymentCard = {
 
 // Content from the Figma design. Every product starts with it and changes what is different.
 const base: Omit<SaasProduct, "slug" | "name"> = {
-  // Stand-in photo: put the Figma one in public/assets/img/saas/ and change this path.
-  heroImage: "/assets/img/services/hero.webp",
   heading: "Build & Scale Your Digital Business with Tribicx",
   intro:
     "All-in-one SaaS platform that helps you automate work, manage clients, and grow your business from one place.",
@@ -72,7 +67,6 @@ const base: Omit<SaasProduct, "slug" | "name"> = {
   ],
   reviews: [review, review, review],
   showcase: {
-    tagline: "Pick your start",
     heading: "Start accepting payments",
     text: "Skip the work of building a checkout from scratch. Choose the payment option that fits your business and start selling online.",
     cardsHeading: "Multiple ways to accept payments online",

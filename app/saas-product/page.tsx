@@ -3,13 +3,13 @@ import CallToAction from "../components/CallToAction";
 import Faq from "../components/Faq";
 import Footer from "../components/Footer";
 import ScrollReveal from "../components/ScrollReveal";
-import Navbar from "../components/Navbar";
+import ServiceHero from "../components/ServiceHero";
 import ClientStories from "../components/saas/ClientStories";
 import SaasFeatures from "../components/saas/SaasFeatures";
-import SaasHero from "../components/saas/SaasHero";
 import SaasProducts from "../components/saas/SaasProducts";
 import SaasScale from "../components/saas/SaasScale";
 import SaasVideo from "../components/saas/SaasVideo";
+import { companyLinks } from "../lib/navMenus";
 
 export const metadata: Metadata = {
   title: "SaaS Product | Tribicx",
@@ -19,9 +19,18 @@ export const metadata: Metadata = {
 export default function SaasProductPage() {
   return (
     <>
-      <Navbar theme="light" />
       <main>
-        <SaasHero />
+        <ServiceHero
+          title="SaaS Products That Drive Growth"
+          intro="We design and develop scalable SaaS solutions that help businesses enhance user experience, and accelerate growth in the digital world."
+          linksLabel="Company pages"
+          links={companyLinks("/saas-product")}
+          design={{ tone: "rise", links: "row" }}
+          actions={[
+            { label: "Schedule a Meeting", href: "/schedule-meeting" },
+            { label: "View Our Work", href: "/portfolio" },
+          ]}
+        />
         <ScrollReveal auto>
           <SaasVideo />
           <SaasFeatures />

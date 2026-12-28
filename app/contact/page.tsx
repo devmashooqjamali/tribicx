@@ -1,50 +1,65 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import CallToAction from "../components/CallToAction";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import ContactForm from "../components/ContactForm";
 import Faq from "../components/Faq";
 import Footer from "../components/Footer";
+import FormHero from "../components/FormHero";
 import ScrollReveal from "../components/ScrollReveal";
-import PageHero from "../components/PageHero";
+import StepsSection from "../components/StepsSection";
+import { servicePages } from "../lib/servicePages";
 
 export const metadata: Metadata = {
   title: "Contact Us | Tribicx",
   description: "Tell Tribicx about your website, app, design or software project.",
 };
 
+const nextSteps = [
+  { title: "We read your message", text: "Someone from the team goes through your idea and notes what we need to ask." },
+  { title: "We talk it through", text: "A short call about your goals, users and constraints. We are happy to sign an NDA first." },
+  { title: "You get a clear estimate", text: "Scope, timeline and price in writing, as a fixed cost project or a dedicated team." },
+  { title: "We start building", text: "Design first, then two-week sprints with a working demo at the end of each one." },
+];
+
+const faqs = [
+  { q: "How much does a project cost?", a: "It depends on scope. After a short call we send a clear estimate. We offer fixed cost projects and dedicated team options." },
+  { q: "How long will my project take?", a: "Websites usually take 3 to 6 weeks and MVP apps 8 to 12 weeks. Larger products are delivered in phases." },
+  { q: "Do you sign an NDA?", a: "Yes. We are happy to sign an NDA before you share any details about your idea." },
+  { q: "Can you work with my existing team?", a: "Absolutely. We can join your team through Talent on Demand or take ownership of a specific part of the product." },
+];
+
 export default function ContactPage() {
   return (
     <>
       <main>
-        <PageHero
-          wide
-          image="/assets/img/contact/hero.webp"
-          tagline="Let's Build Something Great Together"
-          title="Turn Ideas Into Powerful Digital Solutions"
-          text="Have a project in mind? Share your idea with us and our team will help you plan, design, and build a digital product that moves your business forward."
-        />
+        <FormHero
+          tone="grid"
+          title="Tell us what you want to build"
+          intro="Have a project in mind? Share your idea with us and our team will help you plan, design, and build a digital product that moves your business forward."
+          formId="contact-form"
+          form={<ContactForm services={[...servicePages.map((p) => p.label), "Not sure yet"]} />}
+        >
+          <div className="mt-10 border-t border-white/20 pt-8 lg:mt-14">
+            <p className="text-xl font-medium">Would you rather talk?</p>
+            <p className="mt-2 max-w-[44ch] text-base leading-relaxed text-white/70">
+              Pick a day and time that suits you and go through your idea with our team.
+            </p>
+            <Link
+              href="/schedule-meeting"
+              className="mt-5 inline-flex items-center gap-2 font-medium text-accent underline-offset-[6px] hover:underline"
+            >
+              Book a strategy call <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
+        </FormHero>
 
         <ScrollReveal auto>
-          <section id="contact-form" className="bg-white text-black">
-            <div className="container-x grid gap-10 py-16 lg:grid-cols-[545fr_695fr] lg:py-20">
-              <div className="relative aspect-[545/553] overflow-hidden rounded-lg lg:aspect-auto">
-                <Image
-                  src="/assets/img/contact/laptop.webp"
-                  alt="Laptop and phone showing a website designed for both screens"
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <ContactForm />
-            </div>
-          </section>
-
-          {/* CallToAction has no top padding of its own */}
-          <div className="bg-white pt-12 lg:pt-16">
-            <CallToAction />
-          </div>
-          <Faq />
+          <Faq items={faqs} heading="Before you write to us" />
+          <StepsSection
+            heading="What happens next"
+            text="From your first message to the first sprint, you always know where things stand."
+            items={nextSteps}
+          />
         </ScrollReveal>
       </main>
       <Footer />

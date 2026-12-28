@@ -1,22 +1,19 @@
 import type { SaasProduct } from "../../lib/saasProducts";
+import { darkBg, h2, pad } from "../service/styles";
 
 export default function CoreFeatures({ features }: Pick<SaasProduct, "features">) {
   return (
-    <section className="bg-white text-black">
-      <div className="container-x py-12 lg:py-16">
-        <div className="text-center">
-          <h2 className="text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">Core Features</h2>
-          <p className="mt-4 text-base text-black/80">Powerful tools to run and grow your business</p>
-        </div>
+    <section className="text-white" style={{ background: darkBg }}>
+      <div className={`container-x ${pad}`}>
+        <h2 className={h2}>Core Features</h2>
+        <p className="mt-6 text-lg text-white/75">Powerful tools to run and grow your business</p>
 
-        <ul className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="card-lift rounded-lg border border-[#0d7a76]/40 p-6">
-              <span className="flex size-[42px] items-center justify-center rounded-md bg-[#0d7a76] text-white">
-                <Icon size={22} aria-hidden="true" />
-              </span>
-              <h3 className="mt-5 text-lg font-semibold">{title}</h3>
-              <p className="mt-2 text-base leading-snug text-black/80">{text}</p>
+            <li key={title} className="rounded-[22px] border border-white/15 bg-white/[0.04] p-7">
+              <Icon size={28} strokeWidth={1.5} aria-hidden="true" className="text-accent" />
+              <h3 className="mt-8 text-xl font-semibold leading-tight">{title}</h3>
+              <p className="mt-3 text-base leading-relaxed text-white/70">{text}</p>
             </li>
           ))}
         </ul>

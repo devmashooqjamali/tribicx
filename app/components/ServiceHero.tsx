@@ -7,19 +7,25 @@ import Navbar from "./Navbar";
 import HeroArt, { TitleFrame } from "./service/HeroArt";
 
 /*
-  Hero for service and sub-service pages: a large title, the intro and two
+  Hero for service pages and the other inner pages: a large title, the intro and two
   buttons, all centred. Below, on a service's own page, a drawing of what we
   build (service/HeroArt.tsx); on other pages the sub-services, the current one
   marked. The tone and the style of the links come from serviceDesigns.ts.
 */
 
-type HeroLink = { name: string; text: string; href: string; current?: boolean };
+type HeroAction = { label: string; href: string };
+export type HeroLink = { name: string; text: string; href: string; current?: boolean };
 
 type Props = {
-  service: string;
+  /** Name of the group the links belong to, read out by screen readers: "<service> services" */
+  service?: string;
+  /** Full name for the links, when they are not services */
+  linksLabel?: string;
   title: string;
   intro: string;
-  links: HeroLink[];
+  links?: HeroLink[];
+  /** The two buttons. The first one is filled. Pass an empty list for none. */
+  actions?: HeroAction[];
   design?: ServiceDesign["hero"];
   /** Slug of the service whose drawing is shown in place of the links */
   art?: string;
@@ -30,7 +36,12 @@ const base = "linear-gradient(180deg, #041111 0%, #061a1a 100%)";
 const gridLines =
   "linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px) 0 0 / 72px 72px, linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px) 0 0 / 72px 72px";
 
-const backgrounds = {
+const defaultActions: HeroAction[] = [
+  { label: "Start Your Project", href: "/contact#contact-form" },
+  { label: "Book a Strategy Call", href: "/schedule-meeting" },
+];
+
+export const backgrounds = {
   dark: `${glow}, ${base}`,
   grid: `${gridLines}, ${glow}, ${base}`,
   // Light from below, behind the drawing
@@ -42,7 +53,7 @@ const backgrounds = {
   white: "#ffffff",
 };
 
-export default function ServiceHero({ service, title, intro, links, art, design = { tone: "dark", links: "row" } }: Props) {
+export default function ServiceHero({ service, linksLabel = `${service} services`, title, intro, links = [], actions = defaultActions, art, design = { tone: "dark", links: "row" } }: Props) {
   const { tone } = design;
   // Dark text on a light background
   const light = tone === "light" || tone === "white";
@@ -61,24 +72,25 @@ export default function ServiceHero({ service, title, intro, links, art, design 
         <p className={`rise rise-2 mx-auto mt-7 max-w-[54ch] text-base leading-relaxed sm:text-lg ${light ? "text-black/70" : "text-white/70"}`}>
           {intro}
         </p>
-        <div className="rise rise-3 mt-10 flex flex-wrap items-center justify-center gap-3.5">
-          <Link
-            href="/contact#contact-form"
-            className="btn-gradient inline-flex h-[52px] items-center gap-2 rounded-lg px-6 text-[15px] font-medium text-white"
-          >
-            Start Your Project <ButtonArrow />
-          </Link>
-          <Link
-            href="/schedule-meeting"
-            className={`btn-outline inline-flex h-[52px] items-center gap-2 rounded-lg border px-6 text-[15px] font-medium ${
-              light ? "border-black/50 text-black hover:text-white" : "border-white/70 text-white"
-            }`}
-          >
-            Book a Strategy Call <ButtonArrow />
-          </Link>
-        </div>
+        {actions.length > 0 && (
+          <div className="rise rise-3 mt-10 flex flex-wrap items-center justify-center gap-3.5">
+            {actions.map(({ label, href }, i) => (
+              <Link
+                key={href}
+                href={href}
+                className={`inline-flex h-[52px] items-center gap-2 rounded-lg px-6 text-[15px] font-medium ${
+                  i === 0
+                    ? "btn-gradient text-white"
+                    : `btn-outline border ${light ? "border-black/50 text-black hover:text-white" : "border-white/70 text-white"}`
+                }`}
+              >
+                {label} <ButtonArrow />
+              </Link>
+            ))}
+          </div>
+        )}
       </HeroFade>
-      {!art && links.length > 0 && <HeroLinks service={service} links={links} style={design.links} light={light} />}
+      {!art && links.length > 0 && <HeroLinks label={linksLabel} links={links} style={design.links} light={light} />}
     </>
   );
 
@@ -110,8 +122,7 @@ export default function ServiceHero({ service, title, intro, links, art, design 
   );
 }
 
-function HeroLinks({ service, links, style, light }: { service: string; links: HeroLink[]; style: ServiceDesign["hero"]["links"]; light: boolean }) {
-  const label = `${service} services`;
+function HeroLinks({ label, links, style, light }: { label: string; links: HeroLink[]; style: ServiceDesign["hero"]["links"]; light: boolean }) {
   const current = light ? "text-[#0b5f5c]" : "text-accent";
   const muted = light ? "text-black/65" : "text-white/65";
 

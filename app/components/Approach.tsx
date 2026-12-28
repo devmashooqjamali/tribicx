@@ -1,71 +1,46 @@
 import Link from "next/link";
-import { Layers, Target, Users, Zap, type LucideIcon } from "lucide-react";
-import ScrollLine from "./ScrollLine";
+import { ArrowUpRight, Compass, Hammer, Search, Users, type LucideIcon } from "lucide-react";
+import { darkBg, h2, pad } from "./service/styles";
 
-type Card = { icon: LucideIcon; title: string; text: string };
-
-// The Figma design repeats the same title and text on all four cards.
-const title = "Fast Execution";
-const text = "Rapid prototyping and iterative development for quick, efficient results.";
-
-const leftCards: Card[] = [
-  { icon: Zap, title, text },
-  { icon: Target, title, text },
+const parts: { icon: LucideIcon; title: string; text: string }[] = [
+  { icon: Search, title: "Research", text: "We learn your goals, users and constraints before anyone opens a design file." },
+  { icon: Compass, title: "Strategy", text: "We agree on scope, timeline and budget, and pick the features that matter first." },
+  { icon: Users, title: "Collaboration", text: "You follow the work on a shared board and approve designs before we write code." },
+  { icon: Hammer, title: "Execution", text: "Two-week sprints with working demos, code reviews and testing at every step." },
 ];
-const rightCards: Card[] = [
-  { icon: Layers, title, text },
-  { icon: Users, title, text },
-];
-
-function CardColumn({ cards, className = "" }: { cards: Card[]; className?: string }) {
-  return (
-    <ul className={`flex flex-col gap-5 md:gap-[46px] ${className}`}>
-      {cards.map(({ icon: Icon, title, text }, i) => (
-        <li key={i} className="min-h-[217px] rounded-xl bg-[#1c1c1c] p-5 text-white">
-          <span className="flex size-[50px] items-center justify-center rounded-full bg-[#0d7a76]">
-            <Icon size={22} aria-hidden="true" />
-          </span>
-          <h3 className="mt-5 text-lg font-medium">{title}</h3>
-          <p className="mt-3 text-base leading-snug text-white/80">{text}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function Approach() {
   return (
-    <section className="bg-white text-black">
-      <div className="container-x grid items-center gap-12 py-16 lg:grid-cols-[minmax(0,410px)_minmax(0,690px)] lg:justify-between lg:py-20">
-        <div>
-          <h2 className="text-3xl font-medium leading-tight text-[#0d7a76] sm:text-4xl lg:text-5xl">
-            Our Approach
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-black/80">
-            Great digital products succeed when user needs and business goals
-            work together. The best products are created by balancing user
-            experience with business strategy, where user needs meet business
-            goals.
-          </p>
-          <p className="mt-5 text-base leading-relaxed text-black/80">
-            Our process combines research, strategy, collaboration, and
-            execution to create digital products that are user-friendly,
-            impactful, and built to scale.
-          </p>
-          <Link
-            href="/schedule-meeting"
-            className="btn-gradient mt-9 inline-flex rounded-md px-8 py-3.5 font-medium text-white"
-          >
-            Schedule My Call
-          </Link>
+    <section className="text-white" style={{ background: darkBg }}>
+      <div className={`container-x ${pad}`}>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
+          <h2 className={`lg:col-span-6 ${h2}`}>User needs and business goals, working together</h2>
+          <div className="lg:col-span-6">
+            <p className="max-w-[54ch] text-lg leading-relaxed text-white/75">
+              Our process combines research, strategy, collaboration, and
+              execution to create digital products that are user-friendly,
+              impactful, and built to scale.
+            </p>
+            <Link
+              href="/process"
+              className="mt-5 inline-flex items-center gap-2 font-medium text-accent underline-offset-[6px] hover:underline"
+            >
+              See our process <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
-        {/* Two staggered card columns with a line between them */}
-        <div className="grid gap-5 md:grid-cols-[1fr_8px_1fr] md:gap-x-8 xl:gap-x-10">
-          <CardColumn cards={leftCards} className="md:pt-[135px]" />
-          <ScrollLine className="hidden md:block" />
-          <CardColumn cards={rightCards} />
-        </div>
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+          {parts.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="flex flex-col justify-between gap-12 rounded-[22px] border border-white/15 bg-white/[0.04] p-7 lg:min-h-[300px]">
+              <Icon size={30} strokeWidth={1.5} aria-hidden="true" className="text-accent" />
+              <div>
+                <h3 className="text-[23px] font-semibold leading-tight">{title}</h3>
+                <p className="mt-3 text-base leading-relaxed text-white/70">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

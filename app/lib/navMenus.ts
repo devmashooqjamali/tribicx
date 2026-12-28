@@ -60,3 +60,7 @@ export const companyMenu: NavMenu = {
   ],
   footer: { label: "Contact the team", href: "/contact" },
 };
+
+/** The Company pages as links for a page hero, with the page you are on marked */
+export const companyLinks = (current: string) =>
+  companyMenu.items.map(({ title, text, href }) => ({ name: title, text, href, current: href === current }));

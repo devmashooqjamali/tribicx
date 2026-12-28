@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowRight, ChartColumn, Cloud, CreditCard, Layers, Palette, Plug, type LucideIcon } from "lucide-react";
+import { ChartColumn, Cloud, CreditCard, Layers, Palette, Plug, type LucideIcon } from "lucide-react";
+import { darkBg, h2, pad } from "../service/styles";
 
 const features: { icon: LucideIcon; title: string; text: string }[] = [
   {
@@ -36,38 +36,19 @@ const features: { icon: LucideIcon; title: string; text: string }[] = [
 
 export default function SaasFeatures() {
   return (
-    <section className="bg-white text-black">
-      <div className="container-x py-12 lg:py-16">
-        <div className="mx-auto max-w-[640px] text-center">
-          <p className="text-lg text-[#0d7a76] md:text-2xl">
-            <span className="font-bold">What</span> You Get
-          </p>
-          <h2 className="mt-5 text-3xl font-medium leading-tight sm:text-4xl lg:text-5xl">
-            Everything to Launch Your SaaS product
-          </h2>
-          <p className="mt-5 text-base leading-relaxed text-black/80">
-            From the first wireframe to a live product, all in one team.
-          </p>
-        </div>
+    <section className="text-white" style={{ background: darkBg }}>
+      <div className={`container-x ${pad}`}>
+        <h2 className={`max-w-[820px] ${h2}`}>Everything to launch your SaaS product</h2>
+        <p className="mt-6 text-lg leading-relaxed text-white/75">
+          From the first wireframe to a live product, all in one team.
+        </p>
 
-        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
           {features.map(({ icon: Icon, title, text }) => (
-            <li key={title}>
-              <Link
-                href="/contact#contact-form"
-                className="card-lift group flex h-full min-h-[240px] flex-col rounded-lg border border-[#0d7a76]/40 p-5 hover:border-[#0d7a76]"
-              >
-                <span className="flex size-[42px] items-center justify-center rounded-md bg-[#0d7a76] text-white">
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-xl font-medium">{title}</h3>
-                <p className="mt-2 text-base leading-snug text-black/80">{text}</p>
-                <ArrowRight
-                  size={22}
-                  aria-hidden="true"
-                  className="ml-auto mt-auto text-[#0d7a76] transition-transform group-hover:translate-x-1"
-                />
-              </Link>
+            <li key={title} className="rounded-[22px] border border-white/15 bg-white/[0.04] p-7">
+              <Icon size={28} strokeWidth={1.5} aria-hidden="true" className="text-accent" />
+              <h3 className="mt-8 text-xl font-semibold leading-tight">{title}</h3>
+              <p className="mt-3 text-base leading-relaxed text-white/70">{text}</p>
             </li>
           ))}
         </ul>
