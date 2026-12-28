@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Plus, type LucideIcon } from "lucide-react";
+import CountUp from "./CountUp";
 import CallToAction from "./CallToAction";
 import Footer from "./Footer";
 import ParallaxMedia from "./ParallaxMedia";
@@ -16,13 +17,13 @@ import Process from "./service/Process";
 import { hasHeroArt } from "./service/HeroArt";
 import { Compliance, PhotoBanner, Questions, Tech } from "./service/Tail";
 import { darkBg, ease, h2, section } from "./service/styles";
-import WorkGrid from "./WorkGrid";
+import WorkCarousel from "./WorkCarousel";
 import ScrollReveal from "./ScrollReveal";
 import { featureIcon } from "../lib/featureIcons";
-import { projects } from "../lib/projects";
 import { sectionOrder, serviceDesign, type SectionId } from "../lib/serviceDesigns";
 import type { Point } from "../lib/servicePages";
 import type { ServicePhotos } from "../lib/servicePhotos";
+import { workHeading, type WorkItem } from "../lib/serviceWork";
 import { standardsByName } from "../lib/standards";
 
 /*
@@ -61,7 +62,7 @@ export type ServiceView = {
   /** Technology with what it is used for; without it the stack is shown as tiles */
   tech?: { name: string; use: string }[];
   standards: string[];
-  related: { slug: string; text: string }[];
+  related: WorkItem[];
   faqs?: { q: string; a: string }[];
 };
 
@@ -70,9 +71,6 @@ const pad = "py-20 lg:py-32";
 export default function ServicePageView({ view }: { view: ServiceView }) {
   const design = serviceDesign(view.slug);
   const order = sectionOrder(design, view.main);
-  const related = view.related
-    .map((r) => ({ ...r, project: projects.find((p) => p.slug === r.slug) }))
-    .filter((r): r is typeof r & { project: NonNullable<typeof r.project> } => Boolean(r.project));
   const standards = view.standards.map((name) => standardsByName[name]).filter(Boolean);
   const features = view.features.items;
   // Three or four across, whichever leaves no gap in the last row
@@ -88,7 +86,7 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
     banner: false,
     tech: false,
     standards: standards.length > 0 && { id: "standards", label: "Standards" },
-    work: related.length > 0 && { id: "work", label: "Work" },
+    work: view.related.length > 0 && { id: "work", label: "Work" },
     faqs: Boolean(view.faqs?.length) && { id: "faqs", label: "FAQs" },
   };
   const links = order.map((id) => sectionLinks[id]).filter((l): l is { id: string; label: string } => Boolean(l));
@@ -115,7 +113,7 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
                     <dt className="sr-only">{s.label}</dt>
                     <dd>
                       <span className="block text-[44px] font-semibold leading-none tracking-[-0.03em] text-[#0b5f5c] tabular-nums sm:text-[56px] lg:text-[64px]">
-                        {s.value}
+                        <CountUp value={s.value} />
                       </span>
                       <span className="mt-3 block text-lg text-black/65">{s.label}</span>
                     </dd>
@@ -376,25 +374,15 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
                 </div>
               </section>
             )),
-    work: related.length > 0 && (
-              <section id="work" className={`${section} bg-white text-black`}>
-                <div className={`container-x ${pad}`}>
-                  <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-12">
-                    <h2 className={h2}>Related work</h2>
-                    <Link
-                      href="/portfolio"
-                      className="group/all inline-flex shrink-0 items-center gap-2 text-base font-medium text-[#0d7a76] underline-offset-[6px] hover:underline"
-                    >
-                      View all projects
-                      <ArrowUpRight size={18} aria-hidden="true" className="transition-transform duration-300 group-hover/all:-translate-y-0.5 group-hover/all:translate-x-0.5" />
-                    </Link>
-                  </div>
-                  <WorkGrid items={related} />
-                </div>
-              </section>
-            ),
+    work: view.related.length > 0 && (
+      <section id="work" className={`${section} bg-white text-black`}>
+        <div className={`container-x ${pad}`}>
+          <WorkCarousel heading={workHeading(view.slug)} items={view.related} />
+        </div>
+      </section>
+    ),
     faqs: view.faqs && view.faqs.length > 0 && (design.faqs !== "side" ? (
-        <Questions faqs={view.faqs} variant={design.faqs} />
+        <Questions faqs={view.faqs} variant={design.faqs} photo={view.photos?.detail ?? view.banner.image} />
       ) : (<section id="faqs" className={`${section} bg-white text-black`}>
                 <div className={`container-x grid gap-10 border-t border-black/10 lg:grid-cols-12 lg:gap-16 ${pad}`}>
                   <h2 className={`lg:col-span-4 ${h2}`}>Frequently asked questions</h2>

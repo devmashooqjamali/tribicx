@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CountUp from "../CountUp";
 import type { ServiceView } from "../ServicePageView";
 import { darkBg, h2, pad, section } from "./styles";
 
@@ -15,7 +16,7 @@ function Facts({ view, dark = false, className = "" }: { view: ServiceView; dark
           <div key={s.label} className={`flex flex-col-reverse justify-end border-t pt-5 ${line}`}>
             <dt className={`mt-2 text-base ${dark ? "text-white/70" : "text-black/65"}`}>{s.label}</dt>
             <dd className={`text-[40px] font-semibold leading-none tracking-[-0.03em] tabular-nums lg:text-[52px] ${dark ? "text-accent" : "text-[#0b5f5c]"}`}>
-              {s.value}
+              <CountUp value={s.value} />
             </dd>
           </div>
         ))}

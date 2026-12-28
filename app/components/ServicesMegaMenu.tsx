@@ -14,8 +14,8 @@ const services = [...serviceMenu].reverse();
 const HOVER_DELAY = 140;
 
 /*
-  Desktop Services dropdown. Clicking, focusing or resting the pointer on a service
-  on the left swaps the panel beside it: the service name, its sub-services as a ruled grid,
+  Desktop Services dropdown. A click on a service on the left opens its page. Focusing it
+  or resting the pointer on it swaps the panel beside it: the service name, its sub-services as a ruled grid,
   and the stack it is built with along the bottom.
   Over dark heroes it is frosted glass, like the navbar pill; on pages with
   the light navbar it is a plain white sheet.
@@ -123,12 +123,10 @@ export default function ServicesMegaMenu({ open, top, theme = "dark", onPointerE
               <Link
                 key={item.title}
                 href={item.href}
-                // A click opens the service in the panel; Ctrl or Cmd click still opens its page in a new tab
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                  e.preventDefault();
+                // Resting the pointer shows the service in the panel; a click opens its page
+                onClick={() => {
                   cancelHover();
-                  setActive(i);
+                  onNavigate();
                 }}
                 onPointerEnter={() => hoverService(i)}
                 onPointerLeave={cancelHover}

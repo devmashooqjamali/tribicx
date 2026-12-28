@@ -9,6 +9,7 @@ import { infoRoute } from "../../lib/infoRoute";
 import { projects } from "../../lib/projects";
 import { serviceMenu } from "../../lib/serviceMenu";
 import { findServicePage, servicePages, type ServicePage } from "../../lib/servicePages";
+import { workFor } from "../../lib/serviceWork";
 import { steps } from "../../lib/sitePages";
 import { subServiceHref } from "../../lib/subServicePages";
 
@@ -75,7 +76,7 @@ function toView(page: ServicePage): ServiceView {
     features: landing?.features ?? { heading: "What you get", items: page.benefits },
     process: copy?.process ?? { heading: "How we work", text: steps.build.text, items: steps.build.items },
     standards: landing?.standards ?? [],
-    related: page.related,
+    related: workFor(page.slug),
     faqs: serviceDetails[page.slug]?.faqs,
   };
 }

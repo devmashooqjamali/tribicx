@@ -42,7 +42,7 @@ export const serviceMenu: MenuService[] = [
       { name: "App Modernization & Refactoring", text: "Speed, UI, and stability upgrades" },
       { name: "Push, Chat & Offline Sync", text: "Real-time messaging and background queues" },
     ],
-    stack: ["React Native", "Flutter", "Swift", "Kotlin", "Expo", "Firebase", "Node.js", "PostgreSQL"],
+    stack: ["React Native", "Flutter", "Expo", "Firebase", "Node.js", "PostgreSQL"],
   },
   {
     title: "SaaS Development",

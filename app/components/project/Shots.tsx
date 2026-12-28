@@ -42,7 +42,7 @@ export function MockupMarquee({ srcs }: { srcs: string[] }) {
     { direction: "marquee-right", half: fillRow([...srcs].reverse()) },
   ];
   return (
-    <div aria-hidden="true" className="marquee-pause space-y-5 overflow-hidden md:space-y-8">
+    <div aria-hidden="true" className="space-y-5 overflow-hidden md:space-y-8">
       {rows.map(({ direction, half }) => (
         // The space is padding on each picture, not a gap, so that moving by 50% loops without a jump.
         // 7.5s per picture keeps the speed about the same however many pictures there are.

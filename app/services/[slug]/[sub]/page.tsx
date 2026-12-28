@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import ServicePageView from "../../../components/ServicePageView";
 import { serviceLanding } from "../../../lib/details/landing";
 import { servicePhotos } from "../../../lib/servicePhotos";
+import { workFor } from "../../../lib/serviceWork";
 import { findSubServicePage, subServiceHref, subServicePages } from "../../../lib/subServicePages";
 
 // The whole page depends on the slugs in the address, so there is no shared shell to show first.
@@ -54,7 +55,7 @@ export default async function SubServiceRoute({ params }: Props) {
         process: { heading: "How we deliver", items: page.process },
         tech: page.tech,
         standards: landing?.standards ?? [],
-        related: page.related ?? [],
+        related: workFor(slug, page.related),
         faqs: page.faqs,
       }}
     />

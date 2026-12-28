@@ -1,12 +1,14 @@
 import Image from "next/image";
 import {
-  Bold, Boxes, Calendar, Check, ChartColumn, CreditCard, FileText, GripVertical, Heart, ImageIcon, Italic, LayoutTemplate,
-  Link2, MapPin, MessageCircle, Play, Receipt, Send, Settings, ShoppingBag, Truck, Type, Users, Wallet,
+  Bold, Boxes, Calendar, Check, Cloud, GitBranch, ListChecks, Server, ChartColumn, CreditCard, FileText, GripVertical, Heart, ImageIcon,
+  Italic, LayoutTemplate, Link2, MessageCircle, Play, Receipt, Send, Settings, ShoppingBag, Truck,
+  Type, Users, Wallet,
 } from "lucide-react";
 
 /*
   The lower half of a service's hero: a drawing, in code, of the kind of thing we
   build. It shows example content, not client data or results, so keep figures out.
+  The mobile hero is the exception: it shows real screens from portfolio projects.
 */
 
 const photo = (name: string) => `/assets/img/services/photos/${name}.webp`;
@@ -50,48 +52,34 @@ function Website() {
   );
 }
 
-/* ---------- Mobile: five screens side by side, the middle one highest ---------- */
+/* ---------- Mobile: real screens from apps in the portfolio, the middle one highest ---------- */
+const appScreens = [
+  { file: "tradedge", place: "mt-28 hidden lg:block" },
+  { file: "pet-ai-coach", place: "mt-14 hidden sm:block" },
+  { file: "kajnow", place: "" },
+  { file: "gorun-fitness", place: "mt-14 hidden md:block" },
+  { file: "kajnow-job", place: "mt-28 hidden xl:block" },
+];
+
 function Phones() {
-  const phone = `h-[600px] w-[236px] shrink-0 overflow-hidden rounded-t-[40px] border-[9px] border-b-0 border-[#23403f] bg-white p-5 text-black lg:w-[256px] ${lift}`;
-  const title = "text-xl font-semibold tracking-tight";
   return (
-    <div className="flex h-[440px] justify-center gap-5 overflow-hidden px-5 lg:h-[530px] lg:gap-7">
-      <div className={`${phone} mt-28 hidden lg:block`}>
-        <b className={title}>Bookings</b>
-        {["Morning class", "Studio visit", "Follow-up call"].map((t) => (
-          <p key={t} className="mt-4 rounded-2xl bg-[#e6f1f0] p-4 text-sm font-medium">{t}<i className={`mt-3 h-1.5 w-2/3 ${bar}`} /></p>
-        ))}
-      </div>
-      <div className={`${phone} mt-14 hidden sm:block`}>
-        <b className={title}>Messages</b>
-        <div className="mt-5 grid gap-3 text-[15px]">
-          <span className="w-4/5 rounded-2xl bg-[#e6f1f0] p-3.5">Is my order on the way?</span>
-          <span className="w-4/5 justify-self-end rounded-2xl bg-[#0d7a76] p-3.5 text-white">Yes, it left the shop just now.</span>
-          <span className="w-3/5 rounded-2xl bg-[#e6f1f0] p-3.5">Thank you!</span>
-          <span className="mt-3 flex items-center justify-between rounded-full border border-black/15 px-4 py-2.5 text-sm text-black/65">Message <Send size={16} /></span>
+    <div className="flex h-[440px] justify-center gap-5 overflow-hidden px-5 lg:h-[510px] lg:gap-7">
+      {appScreens.map(({ file, place }) => (
+        <div
+          key={file}
+          className={`h-[600px] w-[236px] shrink-0 overflow-hidden rounded-t-[40px] border-[8px] border-b-0 border-[#0a1414] bg-[#0a1414] ring-1 ring-white/25 lg:w-[256px] ${lift} ${place}`}
+        >
+          <Image
+            src={`/assets/img/services/app-screens/${file}.webp`}
+            alt=""
+            width={520}
+            height={1126}
+            loading="eager"
+            sizes="256px"
+            className="h-auto w-full rounded-t-[32px]"
+          />
         </div>
-      </div>
-      <div className={`${phone} !p-0`}>
-        <div className="relative h-full bg-[#cfe7e5] bg-[linear-gradient(24deg,transparent_47%,#fff_47%,#fff_53%,transparent_53%),linear-gradient(110deg,transparent_47%,#fff_47%,#fff_53%,transparent_53%)] bg-[length:150px_150px]">
-          <MapPin size={56} strokeWidth={1.5} className="absolute left-1/2 top-[120px] -translate-x-1/2 fill-[#0d7a76] text-white" />
-          <div className="absolute inset-x-3 top-[230px] rounded-3xl bg-white p-5 shadow-lg">
-            <b className={title}>Nearly there</b>
-            <p className="mt-1.5 text-sm text-black/65">Your driver is around the corner.</p>
-            <span className="mt-4 block rounded-xl bg-[#061a1a] py-3 text-center text-sm font-medium text-white">Call driver</span>
-          </div>
-        </div>
-      </div>
-      <div className={`${phone} mt-14 hidden md:block`}>
-        <b className={title}>Checkout</b>
-        <div className="mt-5 flex h-[120px] flex-col justify-between rounded-2xl bg-[#0b5f5c] p-4 text-sm text-white"><CreditCard size={24} /> Saved card</div>
-        {["Order total", "Delivery"].map((t) => <p key={t} className="mt-5 flex items-center justify-between text-sm">{t}<i className={`h-2 w-12 ${bar}`} /></p>)}
-        <span className="mt-6 block rounded-xl bg-[#0d7a76] py-3 text-center text-sm font-medium text-white">Pay now</span>
-      </div>
-      <div className={`${phone} mt-28 hidden xl:block`}>
-        <b className={title}>Profile</b>
-        <div className="mt-5 flex items-center gap-3"><i className="h-14 w-14 rounded-full bg-[#0d7a76]" /><span className="text-sm font-medium">Welcome back</span></div>
-        {["Notifications", "Payment", "Language"].map((t) => <p key={t} className="border-b border-black/10 py-4 text-sm">{t}</p>)}
-      </div>
+      ))}
     </div>
   );
 }
@@ -309,15 +297,59 @@ function Feed() {
   );
 }
 
+/* ---------- DevOps: one release going through its stages, with the log under it ---------- */
+const stages = [
+  { Icon: GitBranch, name: "Commit", note: "Merged to main" },
+  { Icon: Boxes, name: "Build", note: "Image created" },
+  { Icon: ListChecks, name: "Test", note: "All checks passed" },
+  { Icon: Server, name: "Staging", note: "Approved by the team" },
+  { Icon: Cloud, name: "Production", note: "Rolling out" },
+];
+const log = ["pull image from registry", "run database migrations", "start new containers", "health check passed", "shift traffic to new version"];
+
+function Release() {
+  return (
+    <div className="container-x">
+      <div className={`mx-auto max-w-[1240px] overflow-hidden rounded-t-[24px] border border-b-0 border-white/15 bg-[#071f1f] text-left text-white ${lift}`}>
+        <div className="flex items-center justify-between gap-4 border-b border-white/12 px-6 py-5 lg:px-10">
+          <b className="text-lg font-semibold">Release to production</b>
+          <span className="flex items-center gap-2 text-sm text-accent"><i className="h-2 w-2 rounded-full bg-accent" /> Live</span>
+        </div>
+        <div className="grid gap-5 px-6 py-8 sm:grid-cols-5 sm:gap-0 lg:px-10 lg:py-11">
+          {stages.map(({ Icon, name, note }, i) => {
+            const last = i === stages.length - 1;
+            return (
+              <div key={name} className="relative flex items-center gap-4 sm:block">
+                {!last && <i className="absolute left-14 right-3 top-[22px] hidden h-0.5 bg-[#0d7a76] sm:block" />}
+                <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${last ? "bg-accent text-[#041111]" : "bg-[#0d7a76]"}`}><Icon size={20} /></span>
+                <span>
+                  <b className="block font-semibold sm:mt-5 lg:text-xl">{name}</b>
+                  <span className="mt-1 block pr-2 text-sm text-white/70">{note}</span>
+                </span>
+              </div>
+            );
+          })}
+        </div>
+        <div className="hidden border-t border-white/12 bg-[#041111] px-6 pb-8 pt-7 font-mono text-[15px] leading-[2.1] text-white/75 sm:block lg:px-10">
+          {log.map((l) => (
+            <span key={l} className="flex items-center gap-3"><Check size={16} className="text-accent" /> {l}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const art: Record<string, { label: string; Art: () => React.ReactNode }> = {
   "web-development": { label: "Example website shown on a desktop and a phone", Art: Website },
-  "mobile-app-development": { label: "Example app screens: bookings, messages, delivery tracking, checkout and profile", Art: Phones },
+  "mobile-app-development": { label: "Screens from apps we built: TradEdge, Pet AI Coach, KajNow and GoRun Fitness", Art: Phones },
   "saas-development": { label: "Example admin page listing customer accounts, plans and status", Art: Dashboard },
   "crm-solutions": { label: "Example sales pipeline with deals in five stages", Art: Pipeline },
   "erp-systems": { label: "Example of one purchase order updating every department", Art: OrderMap },
   "ai-machine-learning": { label: "Example conversation with an assistant that answers from company documents", Art: Assistant },
   "cms-development": { label: "Example page editor with blocks, preview and publish settings", Art: Editor },
   "graphic-design": { label: "Example brand sheet with typeface, colors, photo style and logo grid", Art: BrandSheet },
+  "devops-consulting": { label: "Example release passing through commit, build, test, staging and production", Art: Release },
   "social-media-marketing": { label: "Example social posts: reels, carousels and stories", Art: Feed },
 };
 

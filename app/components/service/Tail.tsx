@@ -10,7 +10,27 @@ import { darkBg, h2, pad, section } from "./styles";
   questions and the photo banner. The original layouts are in ServicePageView.
 */
 
-export function Tech({ stack, variant }: { stack: string[]; variant: "wall" | "marquee" | "grid" }) {
+export function Tech({ stack, variant }: { stack: string[]; variant: "wall" | "marquee" | "grid" | "sentence" }) {
+  // The stack read as one line of text
+  if (variant === "sentence") {
+    return (
+      <section className="bg-[#e6f1f0] text-black">
+        <div className="container-x py-16 lg:py-24">
+          <h2 className="max-w-[26em] text-balance text-[28px] font-medium leading-[1.3] tracking-[-0.02em] sm:text-[36px] lg:text-[46px]">
+            We work with{" "}
+            {stack.map((t, i) => (
+              <span key={t}>
+                {i > 0 && (i === stack.length - 1 ? " and " : ", ")}
+                <span className="font-semibold text-[#0b5f5c]">{t}</span>
+              </span>
+            ))}
+            .
+          </h2>
+        </div>
+      </section>
+    );
+  }
+
   if (variant === "wall") {
     return (
       <section className="text-white" style={{ background: darkBg }}>
@@ -66,9 +86,36 @@ export function Tech({ stack, variant }: { stack: string[]; variant: "wall" | "m
 
 type Standard = (typeof standardsByName)[string];
 
-export function Compliance({ items, variant }: { items: Standard[]; variant: "list" | "dark" }) {
+export function Compliance({ items, variant }: { items: Standard[]; variant: "list" | "dark" | "panel" }) {
   const dark = variant === "dark";
   const text = "Security and compliance are planned in from the first sprint. Where a formal audit or certification is needed, we prepare your product and documentation for it.";
+
+  // One solid teal sheet: the text on the left, the standards in two columns
+  if (variant === "panel") {
+    return (
+      <section id="standards" className={`${section} bg-[#f4f8f8]`}>
+        <div className={`container-x ${pad}`}>
+          <div className="grid gap-12 rounded-[28px] bg-[#0b625f] px-6 py-12 text-white sm:px-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:p-16">
+            <div>
+              <h2 className={h2}>Compliance planned from day one</h2>
+              <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-white/90">{text}</p>
+            </div>
+            <ul className="grid gap-x-12 gap-y-9 sm:grid-cols-2">
+              {items.map((s) => (
+                <li key={s.name}>
+                  <h3 className="flex items-center gap-3 text-[22px] font-semibold leading-tight">
+                    <s.icon size={24} strokeWidth={1.6} aria-hidden="true" className="shrink-0 text-accent" />
+                    {s.name}
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-white/90">{s.how}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="standards" className={`${section} ${dark ? "text-white" : "bg-white text-black"}`} style={dark ? { background: darkBg } : undefined}>
@@ -104,7 +151,39 @@ export function Compliance({ items, variant }: { items: Standard[]; variant: "li
   );
 }
 
-export function Questions({ faqs, variant }: { faqs: { q: string; a: string }[]; variant: "centered" | "open" }) {
+type Faq = { q: string; a: string };
+
+export function Questions({ faqs, variant, photo }: { faqs: Faq[]; variant: "centered" | "open" | "photo" | "dark"; photo: string }) {
+  // Questions beside a photo, or on dark with the heading above
+  if (variant === "photo" || variant === "dark") {
+    const dark = variant === "dark";
+    return (
+      <section id="faqs" className={`${section} ${dark ? "text-white" : "bg-[#f4f8f8] text-black"}`} style={dark ? { background: darkBg } : undefined}>
+        <div className={`container-x grid gap-10 ${pad} ${dark ? "" : "lg:grid-cols-[1fr_1.4fr] lg:gap-20"}`}>
+          {!dark && (
+            <div className="relative min-h-[260px] overflow-hidden rounded-[28px] lg:min-h-[520px]">
+              <Image src={photo} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            </div>
+          )}
+          <div className={dark ? "" : "self-center"}>
+            <h2 className={`max-w-[16ch] ${h2}`}>{dark ? "Good questions to ask us" : "What clients ask before we start"}</h2>
+            <div className={`mt-10 border-b lg:mt-14 ${dark ? "border-white/20" : "border-black/12"}`}>
+              {faqs.map((f) => (
+                <details key={f.q} className={`group border-t ${dark ? "border-white/20 py-7 lg:py-9" : "border-black/12 py-6"}`}>
+                  <summary className={`flex cursor-pointer list-none items-center justify-between gap-6 font-semibold leading-tight [&::-webkit-details-marker]:hidden ${dark ? "text-[22px] tracking-[-0.015em] lg:text-[32px]" : "text-xl"}`}>
+                    {f.q}
+                    <Plus size={dark ? 30 : 22} aria-hidden="true" className={`shrink-0 transition-[rotate] duration-300 group-open:rotate-45 ${dark ? "text-accent" : "text-[#0d7a76]"}`} />
+                  </summary>
+                  <p className={`mt-4 max-w-[65ch] leading-relaxed ${dark ? "text-lg text-white/80" : "text-base text-black/70"}`}>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (variant === "open") {
     return (
       <section id="faqs" className={`${section} bg-white text-black`}>

@@ -1,7 +1,11 @@
 import type { ServiceView } from "../ServicePageView";
+import StairSteps from "./StairSteps";
 import { darkBg, h2, pad, section } from "./styles";
 
-type Props = { view: ServiceView; variant: "row" | "list" | "stairs" };
+type Props = { view: ServiceView; variant: "row" | "list" | "stairs" | "stack" };
+
+/** Backgrounds of the stacked cards, from light to dark */
+const stackColors = ["bg-[#e6f1f0] text-black", "bg-[#bfe0dd] text-black", "bg-[#0d7a76] text-white", "bg-[#061a1a] text-white"];
 
 export default function Process({ view, variant }: Props) {
   const { heading, text, items } = view.process;
@@ -31,26 +35,45 @@ export default function Process({ view, variant }: Props) {
     );
   }
 
-  // Each step sits lower than the one before it
+  // Cards that pile up while the heading stays: each one stops a little below the one before
+  if (variant === "stack") {
+    return (
+      <section id="process" className={`${section} bg-white text-black`}>
+        <div className={`container-x grid gap-12 lg:grid-cols-12 lg:gap-16 ${pad}`}>
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <h2 className={`max-w-[14ch] ${h2}`}>{heading}</h2>
+              <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-black/70">{intro}</p>
+            </div>
+          </div>
+          <ol data-no-reveal className="grid gap-5 lg:col-span-7">
+            {items.map((step, i) => (
+              <li
+                key={step.title}
+                style={{ top: 112 + i * 24 }}
+                className={`flex min-h-[240px] flex-col justify-between gap-10 rounded-[28px] p-8 lg:sticky lg:min-h-[320px] lg:p-11 ${stackColors[Math.min(i, stackColors.length - 1)]}`}
+              >
+                <span className="text-lg font-semibold">Step {i + 1}</span>
+                <div>
+                  <h3 className="text-[28px] font-semibold leading-tight tracking-[-0.02em] lg:text-[40px]">{step.title}</h3>
+                  <p className="mt-3 max-w-[48ch] text-lg leading-relaxed">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    );
+  }
+
+  // Cards that come in as stairs and line up on scroll
   if (variant === "stairs") {
     return (
       <section id="process" className={`${section} text-white`} style={{ background: darkBg }}>
         <div className={`container-x ${pad}`}>
           <h2 className={`max-w-[16ch] ${h2}`}>{heading}</h2>
           <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-white/85">{intro}</p>
-          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none lg:gap-5">
-            {items.map((step, i) => (
-              <li key={step.title} className={["", "lg:mt-14", "lg:mt-28", "lg:mt-42"][i % 4]}>
-                <div className="flex h-full flex-col justify-between gap-10 rounded-[22px] border border-white/15 bg-white/[0.05] p-7 lg:h-[290px] lg:p-8">
-                  <span className="text-lg font-semibold text-accent">Step {i + 1}</span>
-                  <div>
-                    <h3 className="text-[25px] font-semibold leading-tight tracking-[-0.015em]">{step.title}</h3>
-                    <p className="mt-3 text-base leading-relaxed text-white/75">{step.text}</p>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <StairSteps items={items} />
         </div>
       </section>
     );

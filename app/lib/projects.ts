@@ -117,6 +117,27 @@ export const projects: Project[] = [
   },
  
   {
+    slug: "global-select",
+    title: "Global Select",
+    categories: ["Web & Apps"],
+    kind: "Marketplace",
+    platform: "website",
+    tags: ["E-commerce", "Italy"],
+    image: img("global-select/devices.webp"),
+    gallery: mockups("global-select", "devices", "home", "collection", "monitor", "laptop-tablet-phone", "reviews", "sections"),
+    headline: "Online Marketplace for Everyday Deals",
+    summary: "An online store for the Italian market with offers, product categories, and simple shopping from start to finish.",
+    details: {
+      overviewMore: "The home page brings the best offers, weekly deals and new arrivals together, so shoppers see something useful right away. Main categories run from fashion to electronics, and filters for category, brand and price help people reach the right product on any device.",
+      solutionPoints: [
+        "Home page with the best offers, weekly deals and new arrivals",
+        "Collection pages with filters for category, brand and price",
+        "Main categories from fashion to electronics in one place",
+        "Layouts that work on laptop, tablet and phone",
+      ],
+    },
+  },
+  {
     slug: "i-have-the-power",
     title: "I Have The Power",
     categories: ["Web & Apps"],

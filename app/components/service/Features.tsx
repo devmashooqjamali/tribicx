@@ -1,8 +1,9 @@
+import Image from "next/image";
 import { featureIcon } from "../../lib/featureIcons";
 import type { ServiceView } from "../ServicePageView";
 import { darkBg, h2, pad, section } from "./styles";
 
-type Props = { view: ServiceView; variant: "ruled" | "dark" | "columns" };
+type Props = { view: ServiceView; variant: "ruled" | "dark" | "columns" | "around" };
 
 export default function Features({ view, variant }: Props) {
   const { heading, intro, items } = view.features;
@@ -12,6 +13,39 @@ export default function Features({ view, variant }: Props) {
     const Icon = f.icon ?? featureIcon(f.title);
     return <Icon size={size} strokeWidth={1.6} aria-hidden="true" />;
   };
+
+  // The photo stands in the middle with half of the features on each side
+  if (variant === "around") {
+    const half = Math.ceil(items.length / 2);
+    const side = (list: typeof items, className: string) => (
+      <ul className={`grid content-between gap-y-10 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-1 ${className}`}>
+        {list.map((f) => (
+          <li key={f.title}>
+            <span className="text-[#0d7a76]">{icon(f, 28)}</span>
+            <h3 className="mt-4 text-xl font-semibold leading-tight">{f.title}</h3>
+            <p className={`mt-2 max-w-[34ch] text-base leading-relaxed ${muted}`}>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    );
+    return (
+      <section id="features" className={`${section} bg-white text-black`}>
+        <div className={`container-x ${pad}`}>
+          <div className="mx-auto max-w-[860px] text-center">
+            <h2 className={h2}>{heading}</h2>
+            {intro && <p className={`mx-auto mt-6 max-w-[58ch] text-lg leading-relaxed ${muted}`}>{intro}</p>}
+          </div>
+          <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[1fr_1.35fr_1fr] lg:gap-14">
+            {side(items.slice(0, half), "")}
+            <div className="relative order-first min-h-[300px] overflow-hidden rounded-[28px] lg:order-none lg:min-h-[640px]">
+              <Image src={view.photos?.detail ?? view.banner.image} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+            </div>
+            {side(items.slice(half), "")}
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   if (variant === "columns") {
     return (

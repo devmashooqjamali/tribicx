@@ -1,11 +1,20 @@
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import type { ServiceView } from "../ServicePageView";
 import { darkBg, h2, pad, section } from "./styles";
 
-type Props = { view: ServiceView; variant: "cards" | "columns" | "split" };
+type Props = { view: ServiceView; variant: "cards" | "columns" | "split" | "compare" };
 
-export default function Challenges({ view, variant }: Props) {
+/** The first sentence states the problem; the rest is what we do about it */
+function problemAndAnswer(text: string) {
+  const end = text.search(/\.\s/);
+  return end < 0 ? [text, ""] : [text.slice(0, end + 1), text.slice(end + 1).trim()];
+}
+
+export default function Challenges({ view, variant: chosen }: Props) {
   const { heading, intro, items } = view.challenges;
+  // Sub-service pages state only the problem, so there is nothing to put beside it
+  const variant = chosen === "compare" && !items.every((c) => problemAndAnswer(c.text)[1]) ? "cards" : chosen;
 
   if (variant === "cards") {
     return (
@@ -43,6 +52,39 @@ export default function Challenges({ view, variant }: Props) {
                 <p className="mt-4 text-base leading-relaxed text-white/75">{c.text}</p>
               </li>
             ))}
+          </ul>
+        </div>
+      </section>
+    );
+  }
+
+  // Each problem on the left, joined by an arrow to our answer on the right
+  if (variant === "compare") {
+    return (
+      <section id="challenges" className={`${section} bg-[#f4f8f8] text-black`}>
+        <div className={`container-x ${pad}`}>
+          <h2 className={`max-w-[18ch] ${h2}`}>{heading}</h2>
+          {intro && <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-black/70">{intro}</p>}
+          <ul className="mt-12 grid gap-5 lg:mt-16">
+            {items.map((c) => {
+              const [problem, answer] = problemAndAnswer(c.text);
+              return (
+                <li key={c.title} className="relative grid overflow-hidden rounded-[24px] lg:grid-cols-2">
+                  <div className="bg-white p-8 lg:p-11 lg:pr-16">
+                    <h3 className="text-balance text-2xl font-semibold leading-tight tracking-[-0.015em] lg:text-[30px]">{c.title}</h3>
+                    <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-black/70">{problem}</p>
+                  </div>
+                  {answer && (
+                    <div className="relative flex items-center p-8 text-white lg:p-11 lg:pl-16" style={{ background: darkBg }}>
+                      <span aria-hidden="true" className="absolute -top-6 left-8 grid h-12 w-12 place-items-center rounded-full bg-accent text-[#041111] lg:-left-6 lg:top-1/2 lg:-translate-y-1/2">
+                        <ArrowRight size={22} className="rotate-90 lg:rotate-0" />
+                      </span>
+                      <p className="max-w-[46ch] pt-4 text-lg leading-relaxed text-white/90 lg:pt-0 lg:text-xl">{answer}</p>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

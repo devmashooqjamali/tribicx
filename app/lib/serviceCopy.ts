@@ -133,6 +133,21 @@ export const serviceCopy: Record<string, ServiceCopy> = {
       ],
     },
   },
+  "devops-consulting": {
+    overview: "Release often, without the late nights",
+    challenges: "Where infrastructure lets teams down",
+    offer: "The parts of a setup you can trust",
+    process: {
+      heading: "Your setup, made repeatable",
+      text: "We start with what you already run and improve it in steps, so your product stays online while the setup changes.",
+      items: [
+        { title: "Review the Setup", text: "We look at your hosting, releases and backups and list what to fix first." },
+        { title: "Write It as Code", text: "Servers and settings move into Terraform, so any environment can be rebuilt." },
+        { title: "Automate Releases", text: "A pipeline tests, builds and deploys every change the same way." },
+        { title: "Watch & Improve", text: "Monitoring and alerts go live, backups are tested and costs are reviewed." },
+      ],
+    },
+  },
   "social-media-marketing": {
     overview: "Every post has a reason to be there",
     challenges: "Why channels stop growing",
