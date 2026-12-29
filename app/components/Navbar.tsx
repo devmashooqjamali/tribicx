@@ -16,7 +16,7 @@ type MenuId = "services" | "industries" | "company";
 const navLinks: { label: string; href: string; menu?: MenuId; also?: string[] }[] = [
   { label: "Services", href: "/services", menu: "services" },
   { label: "Work", href: "/portfolio" },
-  { label: "Industries", href: industriesMenu.href, menu: "industries" },
+  { label: "Industries", href: industriesMenu.href, menu: "industries", also: ["/industries"] },
   { label: "Company", href: companyMenu.href, menu: "company", also: ["/company", "/saas-product"] },
   { label: "Contact", href: "/contact" },
 ];

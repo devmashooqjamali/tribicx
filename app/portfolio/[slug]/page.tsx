@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = await findProject(params);
   if (!project) notFound();
 
-  const { title, kind, platform, image, headline, summary } = project;
+  const { title, kind, platform, image, wideCrop, headline, summary } = project;
   const details = getDetails(project);
   const mockups = getMockups(project);
   // The main picture opens the page, the second one sits next to the overview and all of them run in the moving rows
@@ -70,7 +70,8 @@ export default async function ProjectPage({ params }: Props) {
             alt={`${title} mockup`}
             preload
             sizes="(min-width: 1440px) 1320px, 100vw"
-            className={crop && isTall(image) ? "aspect-video" : ""}
+            className={wideCrop || (crop && isTall(image)) ? "aspect-video" : ""}
+            style={wideCrop ? { objectPosition: `50% ${wideCrop}` } : undefined}
           />
         </div>
 

@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   // Graphic Design and Social Media Marketing used to share /services/digital-marketing
   async redirects() {
     return [
+      // The list of industries lives under Resources; each industry has its own page below /industries
+      { source: "/industries", destination: "/resources/industries", permanent: false },
       {
         source: "/services/digital-marketing/:sub(brand-identity-guidelines|ui-ux-product-mockups|ad-creatives-carousels|print-pitch-materials)",
         destination: "/services/graphic-design/:sub",

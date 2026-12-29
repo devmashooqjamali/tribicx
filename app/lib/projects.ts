@@ -23,6 +23,11 @@ export type Project = {
    */
   fit?: "cover" | "contain" | "browser";
   stage?: string;
+  /**
+   * Shows the main picture in a lower 16:9 frame at the top of the detail page, for 4:3 scenes that would
+   * be taller than the screen. The value is the vertical position of the crop: 0% keeps the top, 100% the bottom.
+   */
+  wideCrop?: string;
   /** More pictures for the detail page. Until there are some, the main image is repeated. */
   gallery?: string[];
   /** Big heading and first lines of the detail page */
@@ -138,6 +143,50 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "noire",
+    title: "Noiré",
+    categories: ["Web & Apps"],
+    kind: "Online Store",
+    platform: "website",
+    tags: ["Jewellery", "E-commerce"],
+    image: img("noire/devices.webp"),
+    wideCrop: "50%",
+    gallery: mockups("noire", "devices", "home", "product", "trending", "reviews"),
+    headline: "Online Store for a Fine Jewellery Brand",
+    summary: "An elegant online store for a jewellery brand, with a black and gold look and simple shopping on desktop, tablet and phone.",
+    details: {
+      overviewMore: "The home page opens with the brand and its latest creations, then leads shoppers to trending pieces and customer reviews. Each product page keeps large photos, price, sizes and a size guide together, so choosing a ring and adding it to the cart takes only a few steps.",
+      solutionPoints: [
+        "Home page with the latest creations and trending jewellery",
+        "Product pages with large photos, sizes and a size guide",
+        "Collection page with filters by type of jewellery",
+        "Customer reviews and a black and gold style across every page",
+      ],
+    },
+  },
+  {
+    slug: "hazine",
+    title: "Hazine",
+    categories: ["Web & Apps"],
+    kind: "Online Store",
+    platform: "website",
+    tags: ["Handbags", "E-commerce"],
+    image: img("hazine/home.webp"),
+    wideCrop: "75%",
+    gallery: mockups("hazine", "home", "devices", "trending", "collection"),
+    headline: "Online Store for Premium Handbags",
+    summary: "A bold online store for women's handbags, with a black and orange look and easy shopping on laptop, tablet and phone.",
+    details: {
+      overviewMore: "The home page puts the bags first, with a product slider next to the main message. New arrivals, trending sale items and the full collection each have their own space, and product pages keep photos, colors, quantity and the buy button close together.",
+      solutionPoints: [
+        "Home page with a product slider and a clear Shop Now button",
+        "New arrivals, trending sale and collection sections",
+        "Product pages with photos, color choices and quick buying",
+        "One black and orange style on laptop, tablet and phone",
+      ],
+    },
+  },
+  {
     slug: "i-have-the-power",
     title: "I Have The Power",
     categories: ["Web & Apps"],
@@ -179,26 +228,28 @@ export const projects: Project[] = [
       ],
     },
   },
-  // {
-  //   slug: "impress",
-  //   title: "Impress Engineering",
-  //   categories: ["Custom Software & CRM"],
-  //   kind: "Management System",
-  //   platform: "software",
-  //   tags: ["Store & purchase", "Dispatch", "Accounts"],
-  //   image: img("impress.webp"),
-  //   headline: "Motorcycle Parts Management System",
-  //   summary: "One web system that runs store, purchase, dispatch, sales and accounts for a motorcycle parts business, with a quality check on every incoming part.",
-  //   details: {
-  //     overviewMore: "Accounts, cities and other core records are entered once and used across the whole system. Every incoming part is checked against its purchase order, and quality reports can be viewed by date, vendor, item or remaining balance, so the team always knows what has arrived, what passed and what is still pending.",
-  //     solutionPoints: [
-  //       "Master entries for accounts, cities and other core records",
-  //       "Inward and quality control against purchase orders",
-  //       "QC reports by date, vendor, item and PO balance",
-  //       "Secure login with a system administrator account",
-  //     ],
-  //   },
-  // },
+  {
+    slug: "impress",
+    title: "Impress Engineering",
+    categories: ["Custom Software & CRM"],
+    kind: "Management System",
+    platform: "software",
+    tags: ["Store & purchase", "Dispatch", "Accounts"],
+    image: img("impress/devices.webp"),
+    wideCrop: "57%",
+    gallery: mockups("impress", "devices", "purchase-report", "desktops", "quality-control"),
+    headline: "Motorcycle Parts Management System",
+    summary: "One web system that runs store, purchase, dispatch, sales and accounts for a motorcycle parts business, with a quality check on every incoming part.",
+    details: {
+      overviewMore: "Accounts, cities and other core records are entered once and used across the whole system. Every incoming part is checked against its purchase order, and quality reports can be viewed by date, vendor, item or remaining balance, so the team always knows what has arrived, what passed and what is still pending.",
+      solutionPoints: [
+        "Master entries for accounts, cities and other core records",
+        "Inward and quality control against purchase orders",
+        "QC reports by date, vendor, item and PO balance",
+        "Secure login with a system administrator account",
+      ],
+    },
+  },
   {
     slug: "lunar-solar",
     title: "Lunar Solar",
@@ -325,29 +376,28 @@ export const projects: Project[] = [
       ],
     },
   },
-  // {
-  //   slug: "house-of-play",
-  //   title: "House of Play",
-  //   categories: ["Custom Software & CRM"],
-  //   kind: "Admin Platform",
-  //   platform: "software",
-  //   tags: ["Products & suppliers", "Reports"],
-  //   image: img("house-of-play.webp"),
-  //   fit: "contain",
-  //   stage: "#f7f7f7",
-  //   gallery: [img("house-of-play.webp"), img("house-of-play-wide.webp")],
-  //   headline: "Product and Supplier Management System",
-  //   summary: "An admin platform that keeps the pricing, data and media of a large play equipment catalog organized, and shows the team exactly what is still missing.",
-  //   details: {
-  //     overviewMore: "Each product keeps its cost, markup and sell price together with its specs, CAD files and visuals. A completeness report points out what is missing, bulk CSV import and export saves time on a large catalog, and roles and reports keep suppliers and users organized.",
-  //     solutionPoints: [
-  //       "Product management with cost, markup and sell price",
-  //       "Data completeness report for missing thumbnails, specs, CAD files and visuals",
-  //       "Bulk CSV import and export for a large catalog",
-  //       "Supplier and user management with roles and reports",
-  //     ],
-  //   },
-  // },
+  {
+    slug: "house-of-play",
+    title: "House of Play",
+    categories: ["Custom Software & CRM"],
+    kind: "Admin Platform",
+    platform: "software",
+    tags: ["Products & suppliers", "Reports"],
+    image: img("house-of-play/laptop-phone.webp"),
+    wideCrop: "50%",
+    gallery: mockups("house-of-play", "laptop-phone", "devices", "reports", "tablet", "user-management"),
+    headline: "Product and Supplier Management System",
+    summary: "An admin platform that keeps the pricing, data and media of a large play equipment catalog organized, and shows the team exactly what is still missing.",
+    details: {
+      overviewMore: "Each product keeps its cost, markup and sell price together with its specs, CAD files and visuals. A completeness report points out what is missing, bulk CSV import and export saves time on a large catalog, and roles and reports keep suppliers and users organized.",
+      solutionPoints: [
+        "Product management with cost, markup and sell price",
+        "Data completeness report for missing thumbnails, specs, CAD files and visuals",
+        "Bulk CSV import and export for a large catalog",
+        "Supplier and user management with roles and reports",
+      ],
+    },
+  },
   // {
   //   slug: "cars245",
   //   title: "Cars245",

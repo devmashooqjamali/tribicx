@@ -1,0 +1,118 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { industries, industryHref, type Industry } from "../../lib/industries";
+import { projects } from "../../lib/projects";
+import { servicePages } from "../../lib/servicePages";
+import ButtonArrow from "../ButtonArrow";
+import { ease, h2, pad } from "../service/styles";
+
+/* Small pieces shared by the industry pages. The sections that give each page its own look are in its own file. */
+
+export const h1 = "text-balance text-[42px] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-[56px] lg:text-[64px] xl:text-[76px]";
+export const wrap = `container-x ${pad}`;
+export const h3 = "text-[22px] font-semibold leading-tight tracking-[-0.015em] lg:text-2xl";
+
+/** The two buttons of a hero. `light` is for a light background. */
+export function Actions({ light = false, className = "" }: { light?: boolean; className?: string }) {
+  const button = "inline-flex h-[52px] items-center gap-2 rounded-lg px-6 text-[15px] font-medium";
+  return (
+    <div className={`rise rise-3 flex flex-wrap gap-3.5 ${className}`}>
+      <Link href="/contact#contact-form" className={`btn-gradient text-white ${button}`}>
+        Start Your Project <ButtonArrow />
+      </Link>
+      <Link
+        href="/schedule-meeting"
+        className={`btn-outline border ${light ? "border-black/50 text-black hover:text-white" : "border-white/70 text-white"} ${button}`}
+      >
+        Book a Strategy Call <ButtonArrow />
+      </Link>
+    </div>
+  );
+}
+
+type PhotoProps = { name: string; alt?: string; sizes: string; className?: string; imageClass?: string; preload?: boolean };
+
+/** A photo from public/assets/img/industries that fills its box; className gives the box its size */
+export function Photo({ name, alt = "", sizes, className = "", imageClass = "", preload }: PhotoProps) {
+  return (
+    <div className={`relative overflow-hidden ${className}`}>
+      <Image src={`/assets/img/industries/${name}.webp`} alt={alt} fill sizes={sizes} preload={preload} className={`object-cover ${imageClass}`} />
+    </div>
+  );
+}
+
+/** The industry's projects that exist in projects.ts, with the reason they are shown */
+export const workOf = (industry: Industry) =>
+  industry.work.items.flatMap(({ slug, why }) => {
+    const project = projects.find((p) => p.slug === slug);
+    return project ? [{ project, why }] : [];
+  });
+
+/** Projects with pictures: three in a row, or one large with two beside it */
+export function Work({ industry, layout = "row", dark = false }: { industry: Industry; layout?: "row" | "feature"; dark?: boolean }) {
+  const feature = layout === "feature";
+  return (
+    <section className={dark ? "bg-[#041111] text-white" : "bg-white text-black"}>
+      <div className={wrap}>
+        <h2 className={`max-w-[820px] ${h2}`}>{industry.work.heading}</h2>
+        <ul className={`mt-12 grid gap-x-6 gap-y-12 lg:mt-16 ${feature ? "lg:grid-cols-[1.9fr_1fr]" : "lg:grid-cols-3"}`}>
+          {workOf(industry).map(({ project, why }, i) => {
+            const large = feature && i === 0;
+            return (
+              <li key={project.slug} className={large ? "lg:row-span-2" : ""}>
+                <Link href={`/portfolio/${project.slug}`} className="group flex h-full flex-col rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d7a76]">
+                  <div className={`relative overflow-hidden rounded-[22px] bg-[#e9ecef] ${large ? "aspect-[4/3] lg:aspect-auto lg:flex-1" : "aspect-[4/3]"}`}>
+                    <Image
+                      src={project.image}
+                      alt=""
+                      fill
+                      sizes={large ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"}
+                      className={`object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none ${ease}`}
+                    />
+                  </div>
+                  <div className="mt-5 flex items-start justify-between gap-6">
+                    <div>
+                      <h3 className={`${h3} transition-colors ${dark ? "group-hover:text-accent" : "group-hover:text-[#0d7a76]"}`}>{project.title}</h3>
+                      <p className={`mt-2 max-w-[46ch] text-base leading-relaxed ${dark ? "text-white/70" : "text-black/70"}`}>{why}</p>
+                    </div>
+                    <ArrowUpRight size={22} aria-hidden="true" className="mt-1 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Links to the services this industry needs most, and to the other industries */
+export function MoreLinks({ industry }: { industry: Industry }) {
+  const services = industry.services.flatMap((slug) => servicePages.find((p) => p.slug === slug) ?? []);
+  const others = industries.filter((i) => i.slug !== industry.slug);
+  const link = "inline-block py-1.5 underline-offset-[6px] transition-colors hover:text-[#0d7a76] hover:underline";
+  return (
+    <section className="bg-[#f4f8f8] text-black">
+      <div className="container-x grid gap-12 py-16 lg:grid-cols-2 lg:gap-20 lg:py-20">
+        <nav aria-labelledby="related-services">
+          <h2 id="related-services" className="text-lg font-medium text-[#0d7a76]">Services for {industry.title}</h2>
+          <ul className="mt-5 text-2xl font-semibold leading-tight tracking-[-0.02em] lg:text-[28px]">
+            {services.map((s) => (
+              <li key={s.slug}><Link href={`/services/${s.slug}`} className={link}>{s.label}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-labelledby="other-industries">
+          <h2 id="other-industries" className="text-lg font-medium text-[#0d7a76]">Other industries</h2>
+          <ul className="mt-5 grid gap-x-8 text-lg sm:grid-cols-2">
+            {others.map((i) => (
+              <li key={i.slug}><Link href={industryHref(i.slug)} className={link}>{i.title}</Link></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
+  );
+}

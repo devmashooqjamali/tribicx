@@ -10,6 +10,8 @@ export type Block =
   | { type: "intro"; heading: string; paragraphs: string[]; points?: string[] }
   | { type: "cards"; heading: string; text?: string; items: Item[] }
   | { type: "steps"; heading: string; text?: string; items: Item[] }
+  /** Projects from projects.ts by slug, each with the industry it was built for */
+  | { type: "work"; heading: string; text?: string; items: { industry: string; slug: string }[] }
   | { type: "chips"; heading: string; text?: string; groups: { title: string; items: string[] }[] }
   | { type: "faqs"; heading: string; items: { q: string; a: string }[] }
   | { type: "legal"; updated: string; sections: { heading: string; paragraphs: string[] }[] };
@@ -348,6 +350,29 @@ export const sitePages: InfoPage[] = [
           { title: "Travel & Hospitality", text: "Booking engines and guest apps for hotels and travel brands." },
           { title: "Fitness & Wellness", text: "Workout, nutrition and coaching apps that keep users motivated." },
           { title: "Startups & SaaS", text: "MVPs and SaaS products built to scale with your growth." },
+        ],
+      },
+      {
+        type: "work",
+        heading: "Products We Have Built Across Industries",
+        text: "A few of our projects, each shaped around the people who use it and the way their industry works.",
+        items: [
+          { industry: "Ecommerce & Retail", slug: "noire" },
+          { industry: "Fintech", slug: "tradedge" },
+          { industry: "Fitness & Wellness", slug: "gorun-fitness" },
+          { industry: "Real Estate", slug: "acefc" },
+          { industry: "Automotive Parts", slug: "impress" },
+        ],
+      },
+      {
+        type: "steps",
+        heading: "How We Learn Your Industry",
+        text: "You know your business best. We take the time to understand it before we design or build anything.",
+        items: [
+          { title: "Listen to Your Team", text: "We talk to the people who do the work every day and note where time is lost." },
+          { title: "Map Users and Rules", text: "We write down who uses the product, what each of them needs, and which privacy or payment rules apply." },
+          { title: "Test the Idea Early", text: "You click through a prototype and share it with real users before development starts." },
+          { title: "Build Around Your Workflow", text: "We connect the tools you already use and show you working progress at every stage." },
         ],
       },
     ],

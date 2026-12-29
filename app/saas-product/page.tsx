@@ -3,47 +3,31 @@ import CallToAction from "../components/CallToAction";
 import Faq from "../components/Faq";
 import Footer from "../components/Footer";
 import ScrollReveal from "../components/ScrollReveal";
-import ServiceHero from "../components/ServiceHero";
-import ClientStories from "../components/saas/ClientStories";
-import SaasFeatures from "../components/saas/SaasFeatures";
-import SaasProducts from "../components/saas/SaasProducts";
-import SaasScale from "../components/saas/SaasScale";
-import SaasVideo from "../components/saas/SaasVideo";
-import { companyLinks } from "../lib/navMenus";
+import Saas from "../components/company/Saas";
+import { CompanyNav } from "../components/company/parts";
 
 export const metadata: Metadata = {
   title: "SaaS Product | Tribicx",
   description: "Tribicx designs, builds and launches SaaS products that are ready to scale.",
 };
 
+const faqs = [
+  { q: "Can you build a SaaS product from scratch?", a: "Yes. One team covers the plan, design, development, billing and cloud setup, and stays with you after launch." },
+  { q: "How long does the first version take?", a: "Most first versions take 8 to 12 weeks. Larger products are delivered in phases." },
+  { q: "Do I own the code?", a: "Yes. Once the project is paid for, you own all source code, designs and assets." },
+];
+
 export default function SaasProductPage() {
   return (
     <>
       <main>
-        <ServiceHero
-          title="SaaS Products That Drive Growth"
-          intro="We design and develop scalable SaaS solutions that help businesses enhance user experience, and accelerate growth in the digital world."
-          linksLabel="Company pages"
-          links={companyLinks("/saas-product")}
-          design={{ tone: "rise", links: "row" }}
-          actions={[
-            { label: "Schedule a Meeting", href: "/schedule-meeting" },
-            { label: "View Our Work", href: "/portfolio" },
-          ]}
-        />
         <ScrollReveal auto>
-          <SaasVideo />
-          <SaasFeatures />
-          <SaasScale />
-          <ClientStories />
-          <SaasProducts />
-          {/* CallToAction has no top padding of its own */}
-          <div className="bg-white pt-12 lg:pt-16">
-            <CallToAction />
-          </div>
-          <Faq />
+          <Saas />
+          <Faq items={faqs} heading="SaaS Questions" />
+          <CallToAction />
         </ScrollReveal>
       </main>
+      <CompanyNav current="/saas-product" />
       <Footer />
     </>
   );

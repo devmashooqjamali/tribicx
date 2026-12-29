@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import type { Project } from "../../lib/projects";
 import mockupSizes from "../../lib/mockup-sizes.json";
@@ -8,7 +9,7 @@ const sizeOf = (src: string) => (mockupSizes as Record<string, number[]>)[src] ?
 /** All pictures of a project, the main one first */
 export const getMockups = ({ image, gallery }: Project) => (gallery?.length ? gallery : [image]);
 
-type MockupProps = { src: string; alt: string; sizes: string; preload?: boolean; className?: string };
+type MockupProps = { src: string; alt: string; sizes: string; preload?: boolean; className?: string; style?: CSSProperties };
 
 /** True for pictures that are square or taller than wide */
 export const isTall = (src: string) => {
@@ -17,7 +18,7 @@ export const isTall = (src: string) => {
 };
 
 /** A picture in its own shape, unless className gives it a fixed one (aspect-*), which it then fills without stretching */
-export function Mockup({ src, alt, sizes, preload, className = "" }: MockupProps) {
+export function Mockup({ src, alt, sizes, preload, className = "", style }: MockupProps) {
   const [width, height] = sizeOf(src);
   return (
     <Image
@@ -27,6 +28,7 @@ export function Mockup({ src, alt, sizes, preload, className = "" }: MockupProps
       height={height}
       sizes={sizes}
       preload={preload}
+      style={style}
       className={`block h-auto w-full rounded-2xl object-cover bg-[#e9ecef] md:rounded-3xl ${className}`}
     />
   );

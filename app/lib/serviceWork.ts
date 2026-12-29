@@ -7,15 +7,15 @@ import { findServicePage } from "./servicePages";
   A project that is not in projects.ts is left out.
 */
 const serviceWork: Record<string, string[]> = {
-  "web-development": ["lunar-solar", "heiston", "acefc", "velin", "global-select", "i-have-the-power", "sunraysia-supplements", "click-to-integrate", "why-not"],
+  "web-development": ["lunar-solar", "heiston", "acefc", "velin", "global-select", "noire", "hazine", "i-have-the-power", "sunraysia-supplements", "click-to-integrate", "why-not"],
   "mobile-app-development": ["tradedge", "kajnow", "gorun-fitness", "pet-ai-coach", "why-not", "samarth-path", "click-to-integrate"],
   "saas-development": ["click-to-integrate", "kajnow", "tradedge", "why-not", "samarth-path", "mapalu"],
-  "crm-solutions": ["mapalu", "click-to-integrate", "kajnow", "samarth-path", "why-not"],
-  "erp-systems": ["mapalu", "click-to-integrate", "kajnow", "samarth-path"],
+  "crm-solutions": ["mapalu", "impress", "house-of-play", "click-to-integrate", "kajnow", "samarth-path", "why-not"],
+  "erp-systems": ["mapalu", "impress", "house-of-play", "click-to-integrate", "kajnow", "samarth-path"],
   "ai-machine-learning": ["pet-ai-coach", "gorun-fitness", "mapalu", "click-to-integrate", "samarth-path"],
   "cms-development": ["heiston", "sunraysia-supplements", "velin", "acefc", "i-have-the-power"],
-  "graphic-design": ["velin", "global-select", "sunraysia-supplements", "i-have-the-power", "gorun-fitness", "acefc"],
-  "ecommerce-development": ["heiston", "global-select", "sunraysia-supplements", "velin", "click-to-integrate"],
+  "graphic-design": ["velin", "global-select", "noire", "hazine", "sunraysia-supplements", "i-have-the-power", "gorun-fitness", "acefc"],
+  "ecommerce-development": ["heiston", "global-select", "noire", "hazine", "sunraysia-supplements", "velin", "click-to-integrate"],
   "devops-consulting": ["click-to-integrate", "kajnow", "tradedge", "why-not", "mapalu"],
   "social-media-marketing": ["sunraysia-supplements", "global-select", "velin", "heiston", "gorun-fitness", "i-have-the-power"],
   "blockchain-development": ["tradedge", "click-to-integrate", "kajnow", "why-not"],

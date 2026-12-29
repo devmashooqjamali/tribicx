@@ -20,7 +20,7 @@ import {
 /*
   The Industries and Company dropdowns in the navbar.
   Industries follow the list on the Industries page (app/lib/sitePages.ts, resources/industries);
-  there is no page per industry yet, so each one opens that page.
+  each one opens its own page (app/lib/industries.ts).
 */
 
 export type NavMenuItem = { title: string; text: string; href: string; icon: LucideIcon };
@@ -33,15 +33,15 @@ export const industriesMenu: NavMenu = {
   label: "Industries",
   href: industriesHref,
   items: [
-    { icon: HeartPulse, title: "Healthcare", text: "Patient apps, bookings and secure portals.", href: industriesHref },
-    { icon: ShoppingBag, title: "Ecommerce & Retail", text: "Online stores, marketplaces and loyalty apps.", href: industriesHref },
-    { icon: Landmark, title: "Fintech", text: "Payments, wallets and secure dashboards.", href: industriesHref },
-    { icon: GraduationCap, title: "Education", text: "Learning platforms and student portals.", href: industriesHref },
-    { icon: Building2, title: "Real Estate", text: "Listing sites, CRMs and virtual tours.", href: industriesHref },
-    { icon: Truck, title: "Logistics", text: "Tracking, fleet and delivery systems.", href: industriesHref },
-    { icon: Plane, title: "Travel & Hospitality", text: "Booking engines and guest apps.", href: industriesHref },
-    { icon: Dumbbell, title: "Fitness & Wellness", text: "Workout, nutrition and coaching apps.", href: industriesHref },
-    { icon: Rocket, title: "Startups & SaaS", text: "MVPs and SaaS products built to scale.", href: industriesHref },
+    { icon: HeartPulse, title: "Healthcare", text: "Patient apps, bookings and secure portals.", href: "/industries/healthcare" },
+    { icon: ShoppingBag, title: "Ecommerce & Retail", text: "Online stores, marketplaces and loyalty apps.", href: "/industries/ecommerce-retail" },
+    { icon: Landmark, title: "Fintech", text: "Payments, wallets and secure dashboards.", href: "/industries/fintech" },
+    { icon: GraduationCap, title: "Education", text: "Learning platforms and student portals.", href: "/industries/education" },
+    { icon: Building2, title: "Real Estate", text: "Listing sites, CRMs and virtual tours.", href: "/industries/real-estate" },
+    { icon: Truck, title: "Logistics", text: "Tracking, fleet and delivery systems.", href: "/industries/logistics" },
+    { icon: Plane, title: "Travel & Hospitality", text: "Booking engines and guest apps.", href: "/industries/travel-hospitality" },
+    { icon: Dumbbell, title: "Fitness & Wellness", text: "Workout, nutrition and coaching apps.", href: "/industries/fitness-wellness" },
+    { icon: Rocket, title: "Startups & SaaS", text: "MVPs and SaaS products built to scale.", href: "/industries/startups-saas" },
   ],
   footer: { label: "View all industries", href: industriesHref },
 };

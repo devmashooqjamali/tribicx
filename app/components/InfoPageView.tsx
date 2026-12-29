@@ -1,6 +1,9 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import CallToAction from "./CallToAction";
 import Faq from "./Faq";
 import Footer from "./Footer";
+import IndustryWork from "./IndustryWork";
 import StepsSection from "./StepsSection";
 import ScrollReveal from "./ScrollReveal";
 import ServiceHero, { type HeroLink } from "./ServiceHero";
@@ -60,12 +63,29 @@ function BlockView({ block }: { block: Block }) {
             {block.text && <p className="mt-6 max-w-[60ch] text-lg leading-relaxed text-black/70">{block.text}</p>}
             <ul className={`mt-12 grid gap-px overflow-hidden rounded-[24px] border border-black/10 bg-black/10 lg:mt-16 ${columns}`}>
               {block.items.map((item) => {
-                const Icon = industriesMenu.items.find(({ title }) => title === item.title)?.icon;
-                return (
-                  <li key={item.title} className={`bg-white p-8 lg:p-10 ${fillsTablet}`}>
-                    {Icon && <Icon size={30} strokeWidth={1.5} aria-hidden="true" className="mb-8 text-[#0d7a76]" />}
+                // An industry has an icon and its own page; other cards are plain text
+                const industry = industriesMenu.items.find(({ title }) => title === item.title);
+                const card = (
+                  <>
+                    {industry && (
+                      <span className="mb-8 flex items-center justify-between text-[#0d7a76]">
+                        <industry.icon size={30} strokeWidth={1.5} aria-hidden="true" />
+                        <ArrowUpRight size={22} aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
+                    )}
                     <h3 className="text-2xl font-semibold leading-tight tracking-[-0.015em]">{item.title}</h3>
                     <p className="mt-3 max-w-[44ch] text-base leading-relaxed text-black/70">{item.text}</p>
+                  </>
+                );
+                return (
+                  <li key={item.title} className={`bg-white ${fillsTablet}`}>
+                    {industry ? (
+                      <Link href={industry.href} className="group block h-full p-8 transition-colors duration-300 hover:bg-[#eef6f5] focus-visible:-outline-offset-2 focus-visible:outline-[#0d7a76] lg:p-10">
+                        {card}
+                      </Link>
+                    ) : (
+                      <div className="p-8 lg:p-10">{card}</div>
+                    )}
                   </li>
                 );
               })}
@@ -77,6 +97,9 @@ function BlockView({ block }: { block: Block }) {
 
     case "steps":
       return <StepsSection heading={block.heading} text={block.text} items={block.items} />;
+
+    case "work":
+      return <IndustryWork heading={block.heading} text={block.text} items={block.items} />;
 
     case "chips":
       return (
