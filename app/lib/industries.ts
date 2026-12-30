@@ -1,8 +1,7 @@
 /*
-  The nine industry pages at /industries/<slug>. This file holds what every page has:
-  its name, description, related projects, services and questions. The design and the
-  text of each page are in app/components/industries/, one file per industry.
-  Photos are in public/assets/img/industries/, all from Pexels (free to use, no attribution needed).
+  The nine industry pages at /industries/<slug>. This file holds the name, description,
+  problems we solve, related projects, services and questions of each page. The opening text,
+  systems, code and standards are in industrySystems.ts.
 */
 
 export type Industry = {
@@ -56,7 +55,6 @@ export const industries: Industry[] = [
         { problem: "Every new offer has to wait for a developer", work: "We build pages, banners and collections your team can edit. Our designers can prepare the campaign around them." },
       ],
     },
-    // The projects are the pictures at the top of the page
     work: {
       heading: "Stores We Have Built",
       items: [

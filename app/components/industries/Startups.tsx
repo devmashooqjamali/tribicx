@@ -1,12 +1,9 @@
 import type { CSSProperties } from "react";
 import { Check, Clock, X } from "lucide-react";
-import type { Industry } from "../../lib/industries";
-import Navbar from "../Navbar";
 import { h2 } from "../service/styles";
-import Contribution from "./Contribution";
-import { Actions, h1, h3, Photo, Work, wrap } from "./parts";
+import { wrap } from "./parts";
 
-/* Startups: a planning wall. A 12-week plan under the title, then what to build now, later and not at all. */
+/* Startups: a 12-week plan, then what to build now, later and not at all. */
 
 // Start and end in weeks, out of 12
 const plan = [
@@ -23,36 +20,17 @@ const scope = [
   { icon: X, title: "Skip for now", text: "What slows you down", items: ["Features no user asked for", "Settings for every case", "Scaling for millions on day one", "A redesign before launch"], tone: "bg-white text-black", line: "border-black/15" },
 ];
 
-const stages = [
-  { title: "Idea", text: "We test the idea with a clickable prototype before you spend on code." },
-  { title: "MVP", text: "We build a real product with the core features, ready for your first users." },
-  { title: "First customers", text: "We read the feedback and analytics with you and release improvements every two weeks." },
-  { title: "Growth", text: "We add billing, teams and integrations, and prepare the infrastructure for the load." },
-];
-
-export default function Startups({ industry }: { industry: Industry }) {
-  const heights = ["lg:pt-52", "lg:pt-36", "lg:pt-20", "lg:pt-6"];
+export default function Startups() {
   return (
     <>
-      <section
-        data-no-reveal
-        className="overflow-hidden text-black [&>header]:bg-transparent"
-        style={{ background: "radial-gradient(rgba(6,26,26,0.16) 1.2px, transparent 1.2px) 0 0 / 26px 26px, #f3f5ee" }}
-      >
-        <Navbar theme="light" />
-        <div className="container-x pb-16 pt-8 lg:pb-24 lg:pt-14">
-          <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-16">
-            <h1 className={`rise ${h1}`}>From idea to first users in 12 weeks</h1>
-            <div>
-              <p className="rise rise-2 max-w-[46ch] text-lg leading-relaxed text-black/75">
-                Tribicx helps founders cut an idea down to what matters, build it well and launch it. Most MVPs take 8 to 12 weeks.
-              </p>
-              <Actions light className="mt-8" />
-            </div>
+      {/* The plan */}
+      <section className="text-black" style={{ background: "radial-gradient(rgba(6,26,26,0.16) 1.2px, transparent 1.2px) 0 0 / 26px 26px, #f3f5ee" }}>
+        <div className={wrap}>
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
+            <h2 className={h2}>From idea to first users in 12 weeks</h2>
+            <p className="max-w-[52ch] text-lg leading-relaxed text-black/70">Most MVPs take 8 to 12 weeks. This is how the weeks are usually shared out.</p>
           </div>
-
-          {/* The plan */}
-          <div className="rise rise-4 mt-14 rounded-[28px] border border-black/12 bg-white p-5 shadow-[0_40px_80px_-50px_rgba(6,26,26,0.5)] sm:p-8 lg:mt-20">
+          <div className="mt-12 rounded-[28px] border border-black/12 bg-white p-5 shadow-[0_40px_80px_-50px_rgba(6,26,26,0.5)] sm:p-8 lg:mt-16">
             <div aria-hidden="true" className="flex justify-between border-b border-black/12 pb-3 text-base text-black/65">
               <span>Week 1</span><span>Week 4</span><span>Week 8</span><span>Week 12</span>
             </div>
@@ -74,10 +52,8 @@ export default function Startups({ industry }: { industry: Industry }) {
         </div>
       </section>
 
-      <Contribution industry={industry} layout="cards" dark className="bg-[#061a1a]" />
-
       {/* Scope */}
-      <section className="bg-[#eef4f3] text-black">
+      <section className="bg-white text-black">
         <div className={wrap}>
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
             <h2 className={h2}>The hardest part is what you leave out</h2>
@@ -99,38 +75,6 @@ export default function Startups({ industry }: { industry: Industry }) {
           </div>
         </div>
       </section>
-
-      {/* Stages, as stairs */}
-      <section className="bg-[#061a1a] text-white">
-        <div className={wrap}>
-          <h2 className={`max-w-[20ch] ${h2}`}>One team for every stage</h2>
-          <ol className="mt-12 grid gap-8 lg:mt-4 lg:grid-cols-4 lg:gap-0">
-            {stages.map((s, i) => (
-              <li key={s.title} className={heights[i]}>
-                <div className="h-full border-t-2 border-accent pt-6 lg:border-l-2 lg:border-l-white/15 lg:px-7 lg:pb-4">
-                  <h3 className={`${h3} text-accent`}>{s.title}</h3>
-                  <p className="mt-3 text-lg leading-relaxed text-white/75">{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* What founders keep */}
-      <section className="bg-white text-black">
-        <div className={`${wrap} grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
-          <div>
-            <h2 className={h2}>Your product, your code, your call</h2>
-            <p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-black/70">
-              You see a working demo every two weeks and decide what comes next. Once the project is paid for, all code, designs and assets belong to you, so you can hire your own team whenever you are ready.
-            </p>
-          </div>
-          <Photo name="startups-team" alt="Team planning around a table, seen from above" sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] rounded-[28px]" />
-        </div>
-      </section>
-
-      <Work industry={industry} layout="feature" />
     </>
   );
 }

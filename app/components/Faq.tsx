@@ -23,11 +23,11 @@ const faqs = [
 ];
 
 /** Questions and answers. Without `items` it shows the general marketing questions. `heading` replaces the standard title and text. */
-export default function Faq({ items = faqs, heading }: { items?: { q: string; a: string }[]; heading?: string }) {
+export default function Faq({ items = faqs, heading, id = "faq" }: { items?: { q: string; a: string }[]; heading?: string; id?: string }) {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="bg-white text-black">
+    <section id={id} className="bg-white text-black">
       <div className="container-x grid gap-10 py-12 lg:grid-cols-[1fr_1.55fr] lg:gap-12 lg:py-16">
         {/* Left: heading */}
         <div>

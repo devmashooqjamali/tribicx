@@ -31,10 +31,10 @@ export function Actions({ light = false, className = "" }: { light?: boolean; cl
   );
 }
 
-type PhotoProps = { name: string; alt?: string; sizes: string; className?: string; imageClass?: string; preload?: boolean };
+type PhotoProps = { name: string; alt: string; sizes: string; className?: string; imageClass?: string; preload?: boolean };
 
 /** A photo from public/assets/img/industries that fills its box; className gives the box its size */
-export function Photo({ name, alt = "", sizes, className = "", imageClass = "", preload }: PhotoProps) {
+export function Photo({ name, alt, sizes, className = "", imageClass = "", preload }: PhotoProps) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
       <Image src={`/assets/img/industries/${name}.webp`} alt={alt} fill sizes={sizes} preload={preload} className={`object-cover ${imageClass}`} />
@@ -55,7 +55,7 @@ export function Work({ industry, layout = "row", dark = false }: { industry: Ind
   const work = workOf(industry);
   if (!industry.work || !work.length) return null;
   const single = work.length === 1;
-  const columns = single ? "" : feature ? "lg:grid-cols-[1.9fr_1fr]" : work.length === 2 ? "sm:grid-cols-2" : "lg:grid-cols-3";
+  const columns = single ? "" : feature ? "lg:grid-cols-[1.9fr_1fr]" : work.length === 3 ? "lg:grid-cols-3" : "sm:grid-cols-2";
   return (
     <section className={dark ? "bg-[#041111] text-white" : "bg-white text-black"}>
       <div className={wrap}>

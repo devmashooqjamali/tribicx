@@ -126,7 +126,7 @@ function BlockView({ block }: { block: Block }) {
       );
 
     case "faqs":
-      return <Faq items={block.items} heading={block.heading} />;
+      return <Faq items={block.items} heading={block.heading} id={sectionId(block.heading)} />;
 
     case "legal":
       return (
@@ -156,8 +156,16 @@ function BlockView({ block }: { block: Block }) {
                       {p}
                     </p>
                   ))}
+                  {s.points && (
+                    <ul className="mt-4 list-disc space-y-2 pl-6 text-lg leading-relaxed text-black/75 marker:text-[#0d7a76]">
+                      {s.points.map((p) => <li key={p}>{p}</li>)}
+                    </ul>
+                  )}
                 </section>
               ))}
+              <Link href="/contact#contact-form" className="mt-8 inline-flex items-center gap-2 text-lg font-medium text-[#0d7a76] underline underline-offset-[6px]">
+                Go to the contact page <ArrowUpRight size={20} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
