@@ -150,7 +150,7 @@ export default function ServicesStack() {
                 <div
                   aria-hidden="true"
                   className={`pointer-events-none absolute bottom-0 right-0 -z-10 hidden h-[300px] w-[360px] transition-[opacity,translate,scale] duration-[850ms] will-change-transform md:block lg:h-[340px] lg:w-[408px] short:h-[230px] short:w-[276px] ${EASE} ${
-                    open ? "translate-y-0 scale-100 opacity-40 delay-100 lg:opacity-100" : "translate-y-10 scale-95 opacity-0"
+                    open ? "translate-y-0 scale-100 opacity-20 delay-100 lg:opacity-100" : "translate-y-10 scale-95 opacity-0"
                   }`}
                 >
                   <card.Graphic />
@@ -188,7 +188,7 @@ export default function ServicesStack() {
                           ))}
                           <Link
                             href="/services"
-                            className="group ml-1 inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
+                            className="group ml-1 inline-flex items-center gap-1 py-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline"
                           >
                             Explore service
                             <ArrowUpRight

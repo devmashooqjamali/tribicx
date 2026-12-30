@@ -3,16 +3,17 @@ import Link from "next/link";
 import type { Industry } from "../../lib/industries";
 import Navbar from "../Navbar";
 import { ease, h2 } from "../service/styles";
+import Contribution from "./Contribution";
 import { Actions, h1, h3, Photo, workOf, wrap } from "./parts";
 
 /* Ecommerce: a white shop window. Our stores hang at different heights under the title. */
 
 const path = [
-  { title: "Land", text: "A home page that loads fast and shows the right products first." },
-  { title: "Find", text: "Search, filters and collections that match the way people shop." },
-  { title: "Decide", text: "Clear photos, sizes, reviews and delivery details on one page." },
-  { title: "Pay", text: "A short checkout with the payment methods your customers already use." },
-  { title: "Return", text: "Order updates, loyalty rewards and offers that bring them back." },
+  { title: "Land", text: "We build a home page that loads fast and puts the right products first." },
+  { title: "Find", text: "We plan search, filters and collections around the way your customers shop." },
+  { title: "Decide", text: "We put photos, sizes, reviews and delivery details where people look for them." },
+  { title: "Pay", text: "We keep the checkout short and add the payment methods your customers already use." },
+  { title: "Return", text: "We set up order updates, rewards and offers that give people a reason to come back." },
 ];
 
 const sides = [
@@ -27,9 +28,9 @@ const sides = [
 ];
 
 const platforms = [
-  { name: "Shopify", text: "Quick to launch and simple to run every day." },
-  { name: "WooCommerce", text: "Flexible, and at home next to your content." },
-  { name: "Custom store", text: "For large catalogs, marketplaces and unusual products." },
+  { name: "Shopify", text: "Our choice when you want to launch quickly and run the shop without a technical team." },
+  { name: "WooCommerce", text: "Our choice when content and shop belong together and you want more control." },
+  { name: "Custom store", text: "Our choice for large catalogs, marketplaces and products that do not fit a template." },
 ];
 
 export default function Ecommerce({ industry }: { industry: Industry }) {
@@ -43,7 +44,7 @@ export default function Ecommerce({ industry }: { industry: Industry }) {
             <h1 className={`rise ${h1}`}>Stores people enjoy shopping in</h1>
             <div>
               <p className="rise rise-2 max-w-[46ch] text-lg leading-relaxed text-black/70">
-                Online stores, marketplaces and loyalty apps that are easy to shop on the front and easy to run at the back.
+                Tribicx designs, builds and grows online stores, marketplaces and loyalty apps that are easy to shop in and easy to run.
               </p>
               <Actions light className="mt-8" />
             </div>
@@ -70,6 +71,8 @@ export default function Ecommerce({ industry }: { industry: Industry }) {
           </ul>
         </div>
       </section>
+
+      <Contribution industry={industry} layout="rows" className="bg-[#eef4f3]" />
 
       {/* From visit to order */}
       <section className="bg-[#061a1a] text-white">

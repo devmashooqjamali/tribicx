@@ -5,7 +5,7 @@ import { h2 } from "../service/styles";
 import { h1, h3, wrap } from "../industries/parts";
 import { Buttons, contact, Photo } from "./parts";
 
-/* Referral: sunny and simple. An introduction card in the hero, then a path that winds down to the reward. */
+/* Referral: light and simple. An introduction card in the hero, then a path that winds down to the reward. */
 
 const steps = [
   { title: "Introduce", text: "Tell us about the person or business through our contact form." },
@@ -30,7 +30,7 @@ const faqs = [
 export default function Referral() {
   return (
     <>
-      <section data-no-reveal className="overflow-hidden bg-[#ffd36b] text-black [&>header]:bg-transparent">
+      <section data-no-reveal className="overflow-hidden bg-[#8fd6d1] text-black [&>header]:bg-transparent">
         <Navbar theme="light" />
         <div className="container-x grid items-center gap-14 pb-20 pt-8 lg:min-h-[680px] lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-28">
           <div>
@@ -43,11 +43,11 @@ export default function Referral() {
           {/* Drawn cards: the introduction, and the gift behind it */}
           <div aria-hidden="true" className="rise rise-3 relative mx-auto h-[340px] w-full max-w-[480px] sm:h-[400px]">
             <div className="absolute right-0 top-0 grid h-[72%] w-[72%] rotate-[8deg] place-items-start rounded-[28px] bg-[#0d7a76] p-8 text-white"><Gift size={64} strokeWidth={1.3} className="justify-self-end" /></div>
-            <div className="absolute bottom-0 left-0 w-[88%] -rotate-[4deg] rounded-[28px] bg-white p-7 shadow-[0_40px_70px_-40px_rgba(60,40,0,0.7)] sm:p-9">
+            <div className="absolute bottom-0 left-0 w-[88%] -rotate-[4deg] rounded-[28px] bg-white p-7 shadow-[0_40px_70px_-40px_rgba(4,17,17,0.7)] sm:p-9">
               <span className="text-base text-black/65">Introduction</span>
               <span className="mt-2 block text-[26px] font-semibold leading-tight tracking-[-0.02em] sm:text-[32px]">Hi Tribicx, meet my friend who needs an app.</span>
               <span className="mt-7 flex items-center gap-3 border-t border-dashed border-black/30 pt-5 text-base font-medium">
-                <span className="flex -space-x-2.5"><span className="h-9 w-9 rounded-full border-2 border-white bg-[#ff8a5c]" /><span className="h-9 w-9 rounded-full border-2 border-white bg-[#0d7a76]" /></span>
+                <span className="flex -space-x-2.5"><span className="h-9 w-9 rounded-full border-2 border-white bg-[#3dfafc]" /><span className="h-9 w-9 rounded-full border-2 border-white bg-[#0d7a76]" /></span>
                 Introduced by you
               </span>
             </div>
@@ -61,12 +61,12 @@ export default function Referral() {
           <h2 className={`text-center ${h2}`}>Four steps to your reward</h2>
           <div className="relative mx-auto mt-14 max-w-[1080px] lg:mt-20">
             <svg aria-hidden="true" viewBox="0 0 1080 960" preserveAspectRatio="none" className="absolute inset-0 hidden h-full w-full lg:block" fill="none">
-              <path d="M270 110 C620 110 460 350 810 350 S620 590 270 590 S460 840 810 840" stroke="#e0a100" strokeWidth="4" strokeDasharray="4 16" strokeLinecap="round" />
+              <path d="M270 110 C620 110 460 350 810 350 S620 590 270 590 S460 840 810 840" stroke="#0d7a76" strokeWidth="4" strokeDasharray="4 16" strokeLinecap="round" />
             </svg>
             <ol className="relative grid gap-5 lg:gap-0">
               {steps.map((s, i) => (
                 <li key={s.title} className={`flex lg:h-[240px] lg:items-center ${i % 2 ? "lg:justify-end" : ""}`}>
-                  <div className={`w-full rounded-[26px] p-8 lg:w-[480px] lg:p-10 ${i === 3 ? "bg-[#0d7a76] text-white" : "bg-[#fff3d1]"}`}>
+                  <div className={`w-full rounded-[26px] p-8 lg:w-[480px] lg:p-10 ${i === 3 ? "bg-[#0d7a76] text-white" : "bg-[#e6f2f0]"}`}>
                     <h3 className="text-[28px] font-semibold leading-tight tracking-[-0.025em] lg:text-[34px]">{s.title}</h3>
                     <p className="mt-3 text-lg leading-relaxed">{s.text}</p>
                   </div>
@@ -78,7 +78,7 @@ export default function Referral() {
       </section>
 
       {/* Who */}
-      <section className="bg-[#fff8e6] text-black">
+      <section className="bg-[#f4f8f8] text-black">
         <div className={`${wrap} grid gap-12 lg:grid-cols-2 lg:gap-20`}>
           <Photo name="referral-handshake" alt="Two people shaking hands" sizes="(min-width: 1024px) 50vw, 100vw" className="min-h-[300px] rounded-[28px]" imageClass="object-[60%_50%]" />
           <div>

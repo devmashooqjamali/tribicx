@@ -277,3 +277,6 @@ export const servicePages: ServicePage[] = [
   },
 ];
 export const findServicePage = (slug: string) => servicePages.find((p) => p.slug === slug);
+
+/** The choices of the "Service" field in the contact form */
+export const contactServices = [...servicePages.map((page) => page.label), "Not sure yet"];

@@ -3,6 +3,7 @@ import { Check, Clock, X } from "lucide-react";
 import type { Industry } from "../../lib/industries";
 import Navbar from "../Navbar";
 import { h2 } from "../service/styles";
+import Contribution from "./Contribution";
 import { Actions, h1, h3, Photo, Work, wrap } from "./parts";
 
 /* Startups: a planning wall. A 12-week plan under the title, then what to build now, later and not at all. */
@@ -24,9 +25,9 @@ const scope = [
 
 const stages = [
   { title: "Idea", text: "We test the idea with a clickable prototype before you spend on code." },
-  { title: "MVP", text: "A real product with the core features, ready for your first users." },
-  { title: "First customers", text: "Feedback, analytics and quick releases every two weeks." },
-  { title: "Growth", text: "Billing, teams, integrations and infrastructure that can take the load." },
+  { title: "MVP", text: "We build a real product with the core features, ready for your first users." },
+  { title: "First customers", text: "We read the feedback and analytics with you and release improvements every two weeks." },
+  { title: "Growth", text: "We add billing, teams and integrations, and prepare the infrastructure for the load." },
 ];
 
 export default function Startups({ industry }: { industry: Industry }) {
@@ -44,7 +45,7 @@ export default function Startups({ industry }: { industry: Industry }) {
             <h1 className={`rise ${h1}`}>From idea to first users in 12 weeks</h1>
             <div>
               <p className="rise rise-2 max-w-[46ch] text-lg leading-relaxed text-black/75">
-                We help founders cut an idea down to what matters, build it well and launch it. Most MVPs take 8 to 12 weeks.
+                Tribicx helps founders cut an idea down to what matters, build it well and launch it. Most MVPs take 8 to 12 weeks.
               </p>
               <Actions light className="mt-8" />
             </div>
@@ -72,6 +73,8 @@ export default function Startups({ industry }: { industry: Industry }) {
           </div>
         </div>
       </section>
+
+      <Contribution industry={industry} layout="cards" dark className="bg-[#061a1a]" />
 
       {/* Scope */}
       <section className="bg-[#eef4f3] text-black">

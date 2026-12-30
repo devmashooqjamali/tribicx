@@ -143,7 +143,7 @@ export default function HeroShowcase({ onSlideChange }: HeroShowcaseProps) {
                   aria-selected={selected}
                   aria-label={`Show slide ${idx + 1}: ${slide.title}`}
                   onClick={() => setActive(idx)}
-                  className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+                  className={`relative h-1.5 cursor-pointer rounded-full transition-all after:absolute after:-inset-x-[3px] after:-inset-y-3 after:content-[''] duration-300 ${
                     selected ? "w-7 bg-accent" : "w-1.5 bg-white/25 hover:bg-white/50"
                   }`}
                 />

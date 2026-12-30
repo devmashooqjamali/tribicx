@@ -1,7 +1,8 @@
 import type { Industry } from "../../lib/industries";
 import Navbar from "../Navbar";
 import { h2 } from "../service/styles";
-import { Actions, h1, h3, Photo, Work, wrap } from "./parts";
+import Contribution from "./Contribution";
+import { Actions, h1, h3, Photo, wrap } from "./parts";
 
 /* Education: warm and open. A wide classroom photo, a school week as a timetable, and one platform seen by three people. */
 
@@ -27,7 +28,7 @@ export default function Education({ industry }: { industry: Industry }) {
         <div className="container-x pt-8 text-center lg:pt-12">
           <h1 className={`rise mx-auto max-w-[17ch] ${h1}`}>Learning platforms students come back to</h1>
           <p className="rise rise-2 mx-auto mt-7 max-w-[54ch] text-lg leading-relaxed text-black/70">
-            Course apps, learning platforms and student portals that are clear for students and light work for teachers.
+            Tribicx designs and builds course apps, learning platforms and student portals that are clear for students and light work for teachers.
           </p>
           <Actions light className="mt-10 justify-center" />
         </div>
@@ -43,13 +44,15 @@ export default function Education({ industry }: { industry: Industry }) {
         </div>
       </section>
 
+      <Contribution industry={industry} layout="rows" />
+
       {/* A week */}
       <section className="bg-[#eef5f4] text-black">
         <div className={wrap}>
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
             <h2 className={h2}>A week on your platform</h2>
             <p className="max-w-[52ch] text-lg leading-relaxed text-black/70">
-              Good courses build a habit. We plan the features around what a student does from one day to the next.
+              Good courses build a habit. Before we choose features, we plan what a student will do from one day to the next.
             </p>
           </div>
           <ol className="mt-12 grid gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
@@ -92,13 +95,12 @@ export default function Education({ industry }: { industry: Industry }) {
           <div>
             <h3 className={h3}>Help at any hour</h3>
             <p className="mt-3 text-lg leading-relaxed text-white/90">
-              An assistant can explain a topic again, suggest the next lesson and answer from your own course material. Grades and difficult questions stay with your teachers.
+              We build assistants that explain a topic again, suggest the next lesson and answer from your own course material. Grades and difficult questions stay with your teachers.
             </p>
           </div>
+          <Photo name="education-lesson" alt="Online lesson on a screen, with notes on the desk" sizes="100vw" className="aspect-[4/3] rounded-[28px] sm:aspect-[21/9] lg:col-span-2 lg:mt-8" imageClass="object-[50%_8%]" />
         </div>
       </section>
-
-      <Work industry={industry} layout="feature" />
     </>
   );
 }

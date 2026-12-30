@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { gsap, ScrollTrigger } from "@/app/lib/gsap";
+import ScrollButton from "./ScrollButton";
 
 /**
  * Smooth, eased page scrolling with Lenis (https://lenis.dev) on the whole site.
@@ -12,6 +13,8 @@ import { gsap, ScrollTrigger } from "@/app/lib/gsap";
  * People who ask their system for reduced motion get normal scrolling.
  */
 export default function SmoothScroll() {
+  const lenisRef = useRef<Lenis | null>(null);
+
   useEffect(() => {
     const lenis = new Lenis({
       // Lower is smoother and floatier: each frame moves 9% of the way to the target
@@ -25,6 +28,7 @@ export default function SmoothScroll() {
       stopInertiaOnNavigate: true,
     });
 
+    lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -34,8 +38,12 @@ export default function SmoothScroll() {
     return () => {
       gsap.ticker.remove(tick);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
-  return null;
+  const scrollTo = (target: "top" | "bottom") =>
+    lenisRef.current?.scrollTo(target, { duration: 1.4, immediate: matchMedia("(prefers-reduced-motion: reduce)").matches });
+
+  return <ScrollButton onScroll={scrollTo} />;
 }

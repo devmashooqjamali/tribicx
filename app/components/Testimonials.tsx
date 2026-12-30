@@ -148,25 +148,25 @@ function VideoCard({ item }: { item: VideoTestimonial }) {
 function StoryCard() {
   return (
     <div
-      className={`flex flex-col justify-between border border-[#0d7a76]/20 p-7 text-white ${cardShape}`}
+      className={`flex flex-col justify-between border border-[#0d7a76]/20 p-7 text-white md:p-5 lg:p-7 ${cardShape}`}
       style={{
         background:
           "radial-gradient(ellipse 80% 50% at 50% 0%, rgba(61,250,252,0.22) 0%, rgba(61,250,252,0) 100%)," +
           "linear-gradient(160deg, #0b3a3a 0%, #061a1a 60%, #041010 100%)",
       }}
     >
-      <Quote size={44} className="text-accent" aria-hidden="true" />
+      <Quote size={44} className="text-accent md:h-7 md:w-7 lg:h-11 lg:w-11" aria-hidden="true" />
       <div>
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">More stories soon</p>
-        <p className="mt-4 text-2xl font-medium leading-snug lg:text-[28px]">
+        <p className="mt-4 text-2xl font-medium leading-snug md:mt-3 md:text-lg lg:mt-4 lg:text-[28px]">
           Your success story could be the next one here.
         </p>
-        <p className="mt-4 text-[15px] leading-relaxed text-white/70">
+        <p className="mt-4 text-[15px] leading-relaxed text-white/70 md:mt-3 md:text-sm lg:mt-4 lg:text-[15px]">
           We are collecting more video reviews from the brands we work with.
         </p>
         <Link
           href="/contact#contact-form"
-          className="btn-gradient mt-7 inline-flex items-center gap-2.5 rounded-md px-5 py-3 text-sm font-medium text-white"
+          className="btn-gradient mt-7 inline-flex items-center gap-2.5 rounded-md px-5 md:mt-4 md:px-4 lg:mt-7 lg:px-5 py-3 text-sm font-medium text-white"
         >
           Start Your Project <ArrowUpRight size={16} aria-hidden="true" />
         </Link>

@@ -271,7 +271,7 @@ export default function Agency() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-4 lg:gap-6">
           {cards.map(({ tag, title, text, Art }) => (
             <TiltCard key={title} className="group" style={{ aspectRatio: "4 / 5" }}>
               <article className="absolute inset-0 overflow-hidden rounded-3xl border border-white/10 bg-[#050707]">
@@ -279,10 +279,10 @@ export default function Agency() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
               </article>
               {/* Floats above the card so it shifts against the artwork as the card tilts */}
-              <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7" style={{ transform: "translateZ(30px)" }}>
+              <div className="absolute inset-x-0 bottom-0 p-6 md:p-4 lg:p-6 xl:p-7" style={{ transform: "translateZ(30px)" }}>
                 <p className="text-xs font-semibold tracking-wide text-[#3dfafc]">{tag}</p>
-                <h3 className="mt-3 text-2xl font-medium leading-tight lg:text-[28px]">{title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/60">{text}</p>
+                <h3 className="mt-3 text-2xl font-medium leading-tight md:text-lg lg:text-2xl xl:text-[28px]">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/60 md:mt-2 md:leading-snug lg:mt-3 lg:leading-relaxed">{text}</p>
               </div>
             </TiltCard>
           ))}
@@ -300,13 +300,13 @@ export default function Agency() {
                 <div className="absolute inset-0 bg-gradient-to-b from-black via-black/30 to-black/80" />
               </div>
               <div
-                className="absolute inset-0 flex flex-col justify-between p-7 lg:p-8"
+                className="absolute inset-0 flex flex-col justify-between p-7 md:p-4 lg:p-6 xl:p-8"
                 style={{ transform: "translateZ(30px)" }}
               >
-                <p className="text-3xl font-medium leading-tight lg:text-[34px]">
+                <p className="text-3xl font-medium leading-tight md:text-xl lg:text-[26px] xl:text-[34px]">
                   See how we build products with technical clarity and structural craft.
                 </p>
-                <span className="inline-flex items-center gap-3 font-semibold text-white transition-transform duration-300 group-hover:translate-x-1">
+                <span className="inline-flex items-center gap-3 font-semibold text-white md:text-sm lg:text-base transition-transform duration-300 group-hover:translate-x-1">
                   Explore All Services
                   <span className="grid h-6 w-6 place-items-center rounded-md border border-white/70 transition-colors group-hover:bg-white group-hover:text-black">
                     <ArrowUpRight size={14} />

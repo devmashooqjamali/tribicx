@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { Industry } from "../../lib/industries";
 import Navbar from "../Navbar";
 import { h2 } from "../service/styles";
+import Contribution from "./Contribution";
 import { Actions, h1, h3, Photo, Work, wrap } from "./parts";
 
 /* Fitness: black, loud and physical. Very large type, progress rings and a real app of ours. */
@@ -13,9 +14,9 @@ const rings = [
 ];
 
 const goals = [
-  { title: "Move", color: "bg-accent", text: "Workouts, routes and plans that match the user's level and time." },
-  { title: "Eat", color: "bg-[#3aa9a6]", text: "Meal plans, water and nutrition logs that take seconds to fill in." },
-  { title: "Rest", color: "bg-white", text: "Sleep, breathing and recovery, so progress does not end in burnout." },
+  { title: "Move", color: "bg-accent", text: "We build workouts, routes and plans that match the user's level and time." },
+  { title: "Eat", color: "bg-[#3aa9a6]", text: "We design meal, water and nutrition logs that take seconds to fill in." },
+  { title: "Rest", color: "bg-white", text: "We add sleep, breathing and recovery, so progress does not end in burnout." },
 ];
 
 const loop = [
@@ -36,12 +37,14 @@ export default function Fitness({ industry }: { industry: Industry }) {
           <h1 className={`rise ${h1} max-w-[10ch] text-[60px]! leading-[0.92]! sm:text-[96px]! lg:text-[128px]! xl:text-[150px]!`}>Made to keep moving</h1>
           <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <p className="rise rise-2 max-w-[46ch] text-lg leading-relaxed text-white/90">
-              Workout, nutrition and coaching apps that people still open after the first week.
+              Tribicx designs and builds workout, nutrition and coaching apps that people still want to open after the first week.
             </p>
             <Actions />
           </div>
         </div>
       </section>
+
+      <Contribution industry={industry} layout="rows" />
 
       {/* Rings */}
       <section className="bg-black text-white">
@@ -58,7 +61,7 @@ export default function Fitness({ industry }: { industry: Industry }) {
             })}
           </svg>
           <div>
-            <h2 className={h2}>Health is more than one number</h2>
+            <h2 className={h2}>We design for the whole person</h2>
             <ul className="mt-10">
               {goals.map((g) => (
                 <li key={g.title} className="flex gap-6 border-t border-white/15 py-7">
@@ -98,7 +101,7 @@ export default function Fitness({ industry }: { industry: Industry }) {
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-8 text-white lg:p-12">
               <h2 className="text-balance text-[32px] font-semibold leading-[1.06] tracking-[-0.03em] lg:text-[46px]">For studios, coaches and brands</h2>
-              <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-white/90">Class booking, memberships, video lessons and client plans, with payments built in.</p>
+              <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-white/90">We build class booking, memberships, video lessons and client plans, with payments included.</p>
             </div>
           </div>
           <div className="flex flex-col overflow-hidden rounded-[28px] bg-[#0b2b1c] text-white">

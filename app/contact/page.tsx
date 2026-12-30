@@ -7,7 +7,7 @@ import Footer from "../components/Footer";
 import FormHero from "../components/FormHero";
 import ScrollReveal from "../components/ScrollReveal";
 import StepsSection from "../components/StepsSection";
-import { servicePages } from "../lib/servicePages";
+import { contactServices } from "../lib/servicePages";
 
 export const metadata: Metadata = {
   title: "Contact Us | Tribicx",
@@ -37,7 +37,7 @@ export default function ContactPage() {
           title="Tell us what you want to build"
           intro="Have a project in mind? Share your idea with us and our team will help you plan, design, and build a digital product that moves your business forward."
           formId="contact-form"
-          form={<ContactForm services={[...servicePages.map((p) => p.label), "Not sure yet"]} />}
+          form={<ContactForm services={contactServices} />}
         >
           <div className="mt-10 border-t border-white/20 pt-8 lg:mt-14">
             <p className="text-xl font-medium">Would you rather talk?</p>

@@ -1,9 +1,10 @@
 import { CalendarCheck, Check } from "lucide-react";
-import type { Industry } from "../../lib/industries";
 import { standardsByName } from "../../lib/standards";
+import type { Industry } from "../../lib/industries";
 import Navbar from "../Navbar";
 import { h2, darkBg } from "../service/styles";
-import { Actions, h1, h3, Photo, Work, wrap } from "./parts";
+import Contribution from "./Contribution";
+import { Actions, h1, h3, Photo, wrap } from "./parts";
 
 /* Healthcare: calm and light. A portrait beside the title, then the patient's visit from start to finish. */
 
@@ -16,10 +17,10 @@ const journey = [
 ];
 
 const builds = [
-  { title: "Patient apps", text: "Appointments, reminders, results and messages in one app." },
-  { title: "Booking systems", text: "Calendars for every doctor, room and location, without double bookings." },
-  { title: "Secure portals", text: "Records and documents that only the right people can open." },
-  { title: "AI assistants", text: "Answers to common questions and intake before the visit, with a person always in reach." },
+  { title: "Patient apps", text: "Appointments, reminders, results and messages in one app, designed to be readable at any age." },
+  { title: "Booking systems", text: "We model your doctors, rooms and opening hours, so the system prevents double bookings by itself." },
+  { title: "Secure portals", text: "We plan who may see what before we build, so records open only for the right people." },
+  { title: "AI assistants", text: "We set up answers to common questions and intake before the visit, with a person always in reach." },
 ];
 
 const privacy = ["HIPAA", "GDPR", "OWASP Top 10", "WCAG 2.2"];
@@ -33,7 +34,7 @@ export default function Healthcare({ industry }: { industry: Industry }) {
           <div className="lg:self-center lg:pb-16">
             <h1 className={`rise ${h1}`}>Healthcare software patients can trust</h1>
             <p className="rise rise-2 mt-7 max-w-[50ch] text-lg leading-relaxed text-black/70">
-              We design and build patient apps, booking systems and secure portals that make care easier to reach and easier to manage.
+              Tribicx designs and builds patient apps, booking systems and secure portals for clinics and health startups, so care is easier to reach and lighter to run.
             </p>
             <Actions light className="mt-10" />
           </div>
@@ -57,12 +58,14 @@ export default function Healthcare({ industry }: { industry: Industry }) {
         </div>
       </section>
 
+      <Contribution industry={industry} layout="side" dark className="bg-[#061a1a]" />
+
       {/* The visit */}
       <section className="bg-white text-black">
         <div className={wrap}>
           <h2 className={`max-w-[18ch] ${h2}`}>One smooth path from search to follow-up</h2>
           <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-black/70">
-            Patients leave when a step is confusing. We design the whole visit as one connected experience.
+            Patients give up when a step is confusing. We map the whole visit with you first, then design every screen as part of the same path.
           </p>
           <ol className="mt-12 grid gap-0 lg:mt-20 lg:grid-cols-5">
             {journey.map((s, i) => (
@@ -120,7 +123,11 @@ export default function Healthcare({ industry }: { industry: Industry }) {
         </div>
       </section>
 
-      <Work industry={industry} />
+      <section className="bg-white">
+        <div className={wrap}>
+          <Photo name="healthcare-care" alt="Stethoscope beside a paper heart" sizes="100vw" className="aspect-[4/3] rounded-[28px] sm:aspect-[21/9]" imageClass="object-[50%_67%]" />
+        </div>
+      </section>
     </>
   );
 }

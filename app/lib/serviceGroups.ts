@@ -18,7 +18,7 @@ export const serviceGroups: ServiceGroup[] = [
     summary: "Websites, mobile apps, SaaS and online stores",
     heading: "Build your product",
     text: "From a first MVP to a full platform. We design, develop and launch the product your customers will use.",
-    slugs: ["web-development", "mobile-app-development", "saas-development", "ecommerce-development", "cms-development", "blockchain-development"],
+    slugs: ["web-development", "mobile-app-development", "saas-development", "ecommerce-development", "cms-development"],
   },
   {
     id: "run",

@@ -1,14 +1,15 @@
 import type { Industry } from "../../lib/industries";
 import Navbar from "../Navbar";
 import { h2, ease } from "../service/styles";
+import Contribution from "./Contribution";
 import { Actions, h3, Photo, Work, wrap } from "./parts";
 
 /* Real estate: large property photos. The features are laid out like listings, and the CRM like a board of leads. */
 
 const listings = [
-  { photo: "real-estate-family", title: "Listing websites", text: "Search by area, price and type, with photos that load quickly and an enquiry button that is always in reach.", facts: ["Map search", "Saved homes", "Alerts"] },
-  { photo: "travel-room", title: "Virtual tours", text: "Floor plans, video and 360-degree photos, so buyers arrive at a viewing already interested.", facts: ["360 photos", "Floor plans", "Video"] },
-  { photo: "real-estate-dusk", title: "Owner and tenant portals", text: "Documents, payments and repair requests in one place, instead of long email threads.", facts: ["Documents", "Payments", "Repairs"] },
+  { photo: "real-estate-family", title: "Listing websites", text: "We design search by area, price and type, with photos that load quickly and an enquiry button that is always in reach.", facts: ["Map search", "Saved homes", "Alerts"] },
+  { photo: "travel-room", title: "Virtual tours", text: "We combine floor plans, video and 360-degree photos, so buyers arrive at a viewing already interested.", facts: ["360 photos", "Floor plans", "Video"] },
+  { photo: "real-estate-dusk", title: "Owner and tenant portals", text: "We bring documents, payments and repair requests together, so owners and tenants stop searching through old emails.", facts: ["Documents", "Payments", "Repairs"] },
 ];
 
 const board = [
@@ -29,17 +30,19 @@ export default function RealEstate({ industry }: { industry: Industry }) {
           <div className="rise rounded-[24px] bg-white p-7 text-black sm:p-10 lg:max-w-[860px] lg:rounded-[32px] lg:p-14">
             <h1 className="text-balance text-[38px] font-semibold leading-[1.04] tracking-[-0.04em] sm:text-[52px] lg:text-[64px]">Turn property views into viewings</h1>
             <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-black/70">
-              Listing sites, property CRMs and virtual tours for agencies, developers and landlords.
+              Tribicx builds listing sites, property CRMs and virtual tours for agencies, developers and landlords.
             </p>
             <Actions light className="mt-8" />
           </div>
         </div>
       </section>
 
+      <Contribution industry={industry} layout="rows" dark className="bg-[#061a1a]" />
+
       {/* Listings */}
       <section className="bg-white text-black">
         <div className={wrap}>
-          <h2 className={`max-w-[20ch] ${h2}`}>What we can put on the market for you</h2>
+          <h2 className={`max-w-[20ch] ${h2}`}>What we build for property businesses</h2>
           <div className="mt-12 grid gap-14 lg:mt-20 lg:gap-24">
             {listings.map((l, i) => (
               <article key={l.title} className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
@@ -65,7 +68,7 @@ export default function RealEstate({ industry }: { industry: Industry }) {
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
             <h2 className={h2}>No lead gets lost along the way</h2>
             <p className="max-w-[52ch] text-lg leading-relaxed text-black/70">
-              A CRM made for property moves every enquiry forward and takes care of the small jobs in between.
+              We build the CRM around the way your agency sells. It moves each enquiry forward and takes care of the small jobs in between.
             </p>
           </div>
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
@@ -88,9 +91,9 @@ export default function RealEstate({ industry }: { industry: Industry }) {
         <div className={`${wrap} grid gap-10 lg:grid-cols-3 lg:gap-16`}>
           <h2 className={`${h2} lg:col-span-3 lg:max-w-[20ch]`}>Found by buyers, trusted by sellers</h2>
           {[
-            { title: "Local search", text: "Area pages and clean page structure, so people find you when they search for homes nearby." },
-            { title: "Better photos, faster", text: "Images are resized for each screen, so a gallery stays sharp and still opens quickly." },
-            { title: "Clear numbers", text: "See which listings and channels bring real enquiries, and spend your budget there." },
+            { title: "Local search", text: "We build area pages with a clean structure, so people can find you when they search for homes nearby." },
+            { title: "Better photos, faster", text: "We resize images for each screen, so a gallery stays sharp and still opens quickly." },
+            { title: "Clear numbers", text: "We show you which listings and channels bring real enquiries, so you know where to spend." },
           ].map((m) => (
             <article key={m.title}>
               <h3 className={`${h3} text-accent`}>{m.title}</h3>

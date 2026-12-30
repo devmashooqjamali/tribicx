@@ -179,7 +179,7 @@ function HeroLinks({ label, links, style, light }: { label: string; links: HeroL
   const lines = light ? "border-black/15 hover:border-black/60" : "border-white/15 hover:border-white/60";
   return (
     <nav aria-label={label} className="rise rise-4 mt-12 lg:mt-14">
-      <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-px overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none">
+      <ul className={`-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-px overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:grid ${links.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"} sm:overflow-visible sm:px-0 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none`}>
         {links.map((l, i) => (
           <li key={l.href} className="w-[78%] shrink-0 snap-start sm:w-auto">
             <Link

@@ -19,11 +19,23 @@ const socials = [
 const pageLink = (section: Section) => pagesIn(section).map((p) => ({ label: p.label, href: pageHref(p) }));
 const legal = pageLink("legal");
 
+// Only the main services are listed here; the rest are reached through "All Services".
+const mainServices = [
+  "web-development",
+  "mobile-app-development",
+  "saas-development",
+  "ecommerce-development",
+  "ai-machine-learning",
+  "graphic-design",
+  "social-media-marketing",
+];
+
 const columns = [
   { title: "Services", links: [
       { label: "All Services", href: "/services" },
-      ...servicePages.map((p) => ({ label: p.label, href: `/services/${p.slug}` })),
-      ...pageLink("services"),
+      ...servicePages
+        .filter((p) => mainServices.includes(p.slug))
+        .map((p) => ({ label: p.label, href: `/services/${p.slug}` })),
     ],
   },
   { title: "Process", links: pageLink("process") },
@@ -85,10 +97,10 @@ export default function Footer() {
             {columns.map((col) => (
               <div key={col.title}>
                 <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-accent">{col.title}</h3>
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-3.5 space-y-0">
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      <Link href={link.href} className="text-sm text-white/80 transition-colors hover:text-accent">
+                      <Link href={link.href} className="inline-block py-1.5 text-sm text-white/80 transition-colors hover:text-accent">
                         {link.label}
                       </Link>
                     </li>
@@ -104,7 +116,7 @@ export default function Footer() {
           <p>© 2026 Tribicx all rights reserved.</p>
           <div className="flex gap-8">
             {legal.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-accent">
+              <Link key={l.href} href={l.href} className="py-1.5 hover:text-accent">
                 {l.label}
               </Link>
             ))}

@@ -10,7 +10,7 @@ type Action = { label: string; href: string };
 export const contact = "/contact#contact-form";
 export const meeting: Action = { label: "Book a Strategy Call", href: "/schedule-meeting" };
 
-/** One or two buttons, the first one filled. `light` is for a light background, `solid` makes the first one black for teal and yellow backgrounds. */
+/** One or two buttons, the first one filled. `light` is for a light background, `solid` makes the first one black for teal backgrounds. */
 export function Buttons({ actions, light = false, solid = false, className = "" }: { actions: Action[]; light?: boolean; solid?: boolean; className?: string }) {
   return (
     <div className={`flex flex-wrap gap-3.5 ${className}`}>

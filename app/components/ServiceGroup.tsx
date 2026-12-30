@@ -54,18 +54,18 @@ export default function ServiceGroup({ group, dark = false }: { group: Group; da
                   </Link>
                 </h3>
                 <p className={`mt-2 max-w-[60ch] text-base leading-relaxed ${dark ? "text-white/70" : "text-black/70"}`}>{service.intro}</p>
-                <div className="mt-5 grid gap-x-8 gap-y-2.5 text-[15px] sm:grid-cols-2">
+                <div className="mt-5 grid gap-x-8 gap-y-1 text-[15px] sm:grid-cols-2">
                   {subServices(service.slug).map(({ name, href }) =>
                     href ? (
                       <Link
                         key={name}
                         href={href}
-                        className={`relative z-10 w-fit underline-offset-4 hover:underline ${dark ? "text-white/85 hover:text-accent" : "text-black/80 hover:text-[#0d7a76]"}`}
+                        className={`relative z-10 w-fit py-1 underline-offset-4 hover:underline ${dark ? "text-white/85 hover:text-accent" : "text-black/80 hover:text-[#0d7a76]"}`}
                       >
                         {name}
                       </Link>
                     ) : (
-                      <span key={name} className={dark ? "text-white/85" : "text-black/80"}>
+                      <span key={name} className={`py-1 ${dark ? "text-white/85" : "text-black/80"}`}>
                         {name}
                       </span>
                     ),

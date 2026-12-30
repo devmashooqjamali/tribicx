@@ -1,59 +1,79 @@
 import type { Industry } from "../../lib/industries";
 import Navbar from "../Navbar";
 import { h2 } from "../service/styles";
-import { Actions, h1, Photo, Work, wrap } from "./parts";
+import Contribution from "./Contribution";
+import { Actions, h1, h3, Photo, wrap } from "./parts";
+import { BookingTablet } from "./Tablets";
 
-/* Travel: the view from the window. Features are boarding passes, and the stay is told in three large photos. */
+/* Travel: a traveler with a phone, how we work, what we build, the stay in photos, and a booking calendar on a tablet. */
 
-const passes = [
-  { from: "Search", to: "Booked", title: "Booking engines", text: "Dates, rooms, extras and payment in one short flow on your own website.", seat: "Direct bookings" },
-  { from: "Arrive", to: "Relax", title: "Guest apps", text: "Check-in, room requests, local tips and messages to the front desk.", seat: "Less waiting" },
-  { from: "Dream", to: "Decide", title: "Travel websites", text: "Destinations and tours with large photos, clear prices and several languages.", seat: "More trust" },
-  { from: "Ask", to: "Answered", title: "AI concierge", text: "Quick answers day and night, with a member of staff ready to take over.", seat: "Always open" },
+const approach = [
+  { title: "Start with the booking", text: "We map the shortest path from first search to paid booking, then design around it." },
+  { title: "Show it before we build", text: "You click through search, rooms and checkout as a prototype before development begins." },
+  { title: "Connect what you have", text: "Your property system, channel manager and payment provider stay. We make them work together." },
+  { title: "Be ready for the season", text: "We test speed and payments under load, so the busy weeks are only busy for the right reasons." },
+];
+
+const builds = [
+  { title: "Booking engines", text: "Direct bookings on your own website, in your own brand.", items: ["Dates, rooms and extras", "Rates and offers", "Secure payment"] },
+  { title: "Travel apps", text: "The whole trip in the pocket of your guest.", items: ["Saved trips and documents", "Status alerts", "iOS and Android"] },
+  { title: "Tour software", text: "One system for operators who run groups and departures.", items: ["Packages and dates", "Group lists", "Guide schedules"] },
+  { title: "Agency platforms", text: "Clients, quotes and bookings side by side.", items: ["Client profiles", "Quotes and invoices", "Supplier connections"] },
+  { title: "Guest services", text: "Requests that reach the right team.", items: ["Mobile check-in", "Room requests", "Local tips"] },
+  { title: "AI concierge", text: "Quick answers, with staff ready to take over.", items: ["Several languages", "Trip suggestions", "Handover to a person"] },
 ];
 
 const stay = [
   { photo: "travel-pool", title: "Before the trip", text: "Guests compare rooms, add extras and pay with confidence. A confirmation with everything they need follows right away." },
-  { photo: "travel-room", title: "During the stay", text: "Requests go to the right team, and staff see what is open and what is done on one simple board." },
+  { photo: "travel-checkin", title: "During the stay", text: "Requests go to the right team, and staff see what is open and what is done on one simple board." },
   { photo: "travel-evening", title: "After they leave", text: "A thank-you message, a review request and an offer for the next visit, sent at the right moment." },
 ];
 
 export default function Travel({ industry }: { industry: Industry }) {
   return (
     <>
-      <section data-no-reveal className="relative isolate flex min-h-[680px] flex-col overflow-hidden bg-[#1a2430] text-white lg:min-h-[860px]">
-        <Photo name="travel-sky" sizes="100vw" preload className="absolute! inset-0 -z-10" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0a1420]/80 via-[#0a1420]/45 to-[#0a1420]/65" />
+      <section data-no-reveal className="relative isolate flex min-h-[680px] flex-col overflow-hidden bg-[#041111] text-white lg:min-h-[820px]">
+        <Photo name="travel-traveler" sizes="100vw" preload className="absolute! inset-0 -z-10" imageClass="object-[72%_50%] lg:object-[50%_30%]" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#041111] via-[#041111]/45 to-[#041111]/35 lg:bg-gradient-to-r lg:from-[#041111]/90 lg:via-[#041111]/45 lg:to-transparent" />
         <Navbar theme="transparent" />
-        <div className="container-x my-auto py-16 text-center">
-          <h1 className={`rise mx-auto max-w-[15ch] ${h1} xl:text-[92px]`}>The trip starts on your website</h1>
-          <p className="rise rise-2 mx-auto mt-7 max-w-[50ch] text-lg leading-relaxed text-white/90">
-            Booking engines, guest apps and websites for hotels, tour operators and travel brands.
+        <div className="container-x mt-auto pb-12 pt-80 lg:pb-20 lg:pt-64">
+          <h1 className={`rise max-w-[12ch] ${h1}`}>The trip starts on your website</h1>
+          <p className="rise rise-2 mt-6 max-w-[44ch] text-lg leading-relaxed text-white/90">
+            Tribicx designs and builds booking engines, travel apps and websites for hotels, tour operators and travel brands.
           </p>
-          <Actions className="mt-10 justify-center" />
+          <Actions className="mt-9" />
         </div>
       </section>
 
-      {/* Boarding passes */}
-      <section className="bg-[#eaf1f4] text-black">
+      <Contribution industry={industry} layout="cards" />
+
+      {/* Approach */}
+      <section className="bg-[#041111] text-white">
+        <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.9fr] lg:gap-20`}>
+          <h2 className={h2}>How we approach travel software</h2>
+          <ul className="grid gap-x-10 sm:grid-cols-2">
+            {approach.map((a) => (
+              <li key={a.title} className="border-t border-white/20 py-8 lg:pb-12">
+                <h3 className={h3}>{a.title}</h3>
+                <p className="mt-3 text-lg leading-relaxed text-white/75">{a.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* What we build */}
+      <section className="bg-[#eef3f3] text-black">
         <div className={wrap}>
-          <h2 className={`max-w-[20ch] ${h2}`}>Four ways to a better journey</h2>
-          <ul className="mt-12 grid gap-5 lg:mt-16 xl:grid-cols-2">
-            {passes.map((p) => (
-              <li key={p.title} className="relative grid rounded-[24px] bg-white sm:grid-cols-[1fr_190px]">
-                <div className="p-8 lg:p-9">
-                  <h3 className="text-[28px] font-semibold leading-tight tracking-[-0.02em]">{p.title}</h3>
-                  <p className="mt-3 max-w-[42ch] text-lg leading-relaxed text-black/70">{p.text}</p>
-                  <p className="mt-7 text-lg font-semibold text-[#0d7a76]">{p.seat}</p>
-                </div>
-                {/* The stub, behind the tear line */}
-                <div aria-hidden="true" className="relative flex items-center justify-between gap-4 border-t-2 border-dashed border-black/20 px-8 py-6 sm:flex-col sm:justify-center sm:gap-3 sm:border-l-2 sm:border-t-0 sm:px-4">
-                  <span className="absolute -left-3 -top-3 h-6 w-6 rounded-full bg-[#eaf1f4]" />
-                  <span className="absolute -right-3 -top-3 h-6 w-6 rounded-full bg-[#eaf1f4] sm:-left-3 sm:right-auto sm:-bottom-3 sm:top-auto" />
-                  <span className="text-xl font-semibold">{p.from}</span>
-                  <span className="h-0.5 flex-1 bg-[#0d7a76] sm:h-12 sm:w-0.5 sm:flex-none" />
-                  <span className="text-xl font-semibold">{p.to}</span>
-                </div>
+          <h2 className={`max-w-[20ch] ${h2}`}>What we build for travel and hospitality</h2>
+          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:gap-5 xl:grid-cols-3">
+            {builds.map((b) => (
+              <li key={b.title} className="rounded-[24px] bg-white p-7 lg:p-9">
+                <h3 className="text-[26px] font-semibold leading-tight tracking-[-0.02em]">{b.title}</h3>
+                <p className="mt-3 text-lg leading-relaxed text-black/70">{b.text}</p>
+                <ul className="mt-6 grid gap-3 border-t border-black/12 pt-6 text-lg">
+                  {b.items.map((t) => <li key={t} className="flex items-baseline gap-3"><span aria-hidden="true" className="h-2 w-2 shrink-0 -translate-y-0.5 rounded-full bg-[#0d7a76]" />{t}</li>)}
+                </ul>
               </li>
             ))}
           </ul>
@@ -77,16 +97,17 @@ export default function Travel({ industry }: { industry: Industry }) {
       </section>
 
       {/* Connected */}
-      <section className="bg-[#123240] text-white">
-        <div className={`${wrap} text-center`}>
-          <h2 className={`mx-auto max-w-[22ch] ${h2}`}>Rooms, rates and payments that always agree</h2>
-          <p className="mx-auto mt-7 max-w-[62ch] text-lg leading-relaxed text-white/85 lg:text-[22px] lg:leading-[1.55]">
-            We connect your website with your property system, channel manager and payment provider. A room sold in one place is closed everywhere else, and your team stops copying bookings by hand.
-          </p>
+      <section className="overflow-hidden bg-[#041111] text-white">
+        <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20`}>
+          <BookingTablet className="shadow-[0_50px_90px_-30px_rgba(61,250,252,0.35)]" />
+          <div>
+            <h2 className={h2}>Rooms, rates and payments that always agree</h2>
+            <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-white/80">
+              We connect your website with your property system, channel manager and payment provider. A room sold in one place is closed everywhere else, and your team stops copying bookings by hand.
+            </p>
+          </div>
         </div>
       </section>
-
-      <Work industry={industry} layout="feature" />
     </>
   );
 }

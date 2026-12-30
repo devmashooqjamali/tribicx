@@ -4,6 +4,7 @@ import { standardsByName } from "../../lib/standards";
 import Navbar from "../Navbar";
 import { backgrounds } from "../ServiceHero";
 import { h2 } from "../service/styles";
+import Contribution from "./Contribution";
 import { Actions, h1, h3, Photo, Work, wrap } from "./parts";
 
 /* Fintech: dark all the way, precise, with a drawn account panel and a bento grid. */
@@ -33,7 +34,7 @@ export default function Fintech({ industry }: { industry: Industry }) {
           <div>
             <h1 className={`rise ${h1}`}>Financial products that feel simple and stay secure</h1>
             <p className="rise rise-2 mt-7 max-w-[50ch] text-lg leading-relaxed text-white/75">
-              Payments, wallets, trading tools and dashboards, with security planned from the first sprint.
+              Tribicx designs and builds payment products, wallets, trading tools and dashboards, with security planned from the first sprint.
             </p>
             <Actions className="mt-10" />
           </div>
@@ -63,10 +64,12 @@ export default function Fintech({ industry }: { industry: Industry }) {
         </div>
       </section>
 
+      <Contribution industry={industry} layout="cards" dark className="bg-[#061a1a]" />
+
       {/* Bento */}
       <section className="bg-[#041111] text-white">
         <div className={wrap}>
-          <h2 className={`max-w-[20ch] ${h2}`}>The parts a money product needs</h2>
+          <h2 className={`max-w-[20ch] ${h2}`}>What we build for finance teams</h2>
           <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-4">
             <li className="relative min-h-[380px] overflow-hidden rounded-[24px] md:col-span-2 lg:row-span-2">
               <Photo name="fintech-trading" sizes="(min-width: 768px) 50vw, 100vw" className="absolute! inset-0" />
@@ -74,28 +77,28 @@ export default function Fintech({ industry }: { industry: Industry }) {
               <div className="absolute inset-x-0 bottom-0 p-8 lg:p-10">
                 <ChartCandlestick size={30} strokeWidth={1.6} aria-hidden="true" className="text-accent" />
                 <h3 className="mt-5 text-[28px] font-semibold leading-tight tracking-[-0.02em] lg:text-[36px]">Trading and market tools</h3>
-                <p className="mt-3 max-w-[44ch] text-lg leading-relaxed text-white/85">Live signals, charts and performance history that a trader can read at a glance.</p>
+                <p className="mt-3 max-w-[44ch] text-lg leading-relaxed text-white/85">We turn live signals, charts and performance history into screens a trader can read at a glance.</p>
               </div>
             </li>
             <li className={`${tile} md:col-span-2`}>
               <WalletCards size={28} strokeWidth={1.6} aria-hidden="true" className="text-accent" />
               <h3 className={`mt-6 ${h3}`}>Wallets and payments</h3>
-              <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-white/75">Cards, transfers, escrow and payouts through certified payment providers.</p>
+              <p className="mt-3 max-w-[48ch] text-base leading-relaxed text-white/75">We connect cards, transfers, escrow and payouts through certified payment providers.</p>
             </li>
             <li className={tile}>
               <UserCheck size={28} strokeWidth={1.6} aria-hidden="true" className="text-accent" />
               <h3 className={`mt-6 ${h3}`}>Identity checks</h3>
-              <p className="mt-3 text-base leading-relaxed text-white/75">KYC providers connected to a sign-up people can finish.</p>
+              <p className="mt-3 text-base leading-relaxed text-white/75">We connect your KYC provider to a sign-up people can finish.</p>
             </li>
             <li className={tile}>
               <BellRing size={28} strokeWidth={1.6} aria-hidden="true" className="text-accent" />
               <h3 className={`mt-6 ${h3}`}>Instant alerts</h3>
-              <p className="mt-3 text-base leading-relaxed text-white/75">Customers hear about every payment the moment it happens.</p>
+              <p className="mt-3 text-base leading-relaxed text-white/75">We set up alerts, so customers know about a payment as it happens.</p>
             </li>
             <li className={`${tile} flex flex-col gap-5 md:col-span-2 lg:col-span-4 lg:flex-row lg:items-center lg:gap-10`}>
               <FileCheck size={28} strokeWidth={1.6} aria-hidden="true" className="shrink-0 text-accent" />
               <h3 className={`shrink-0 ${h3}`}>Reports and back office</h3>
-              <p className="text-base leading-relaxed text-white/75">Approvals, limits, commissions and exports for the team that runs the product every day.</p>
+              <p className="text-base leading-relaxed text-white/75">We build approvals, limits, commissions and exports for the team that runs the product every day.</p>
             </li>
           </ul>
         </div>
@@ -104,7 +107,7 @@ export default function Fintech({ industry }: { industry: Industry }) {
       {/* A payment, step by step */}
       <section className="bg-[#061a1a] text-white">
         <div className={wrap}>
-          <h2 className={`max-w-[20ch] ${h2}`}>Every payment, checked at every step</h2>
+          <h2 className={`max-w-[20ch] ${h2}`}>How we protect a payment at every step</h2>
           <div className="mt-12 hidden grid-cols-[0.8fr_1.2fr_1.4fr] gap-10 pb-4 text-base text-white/60 md:grid lg:mt-16">
             <span>Step</span><span>What happens</span><span>What protects it</span>
           </div>

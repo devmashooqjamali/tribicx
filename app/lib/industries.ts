@@ -11,8 +11,10 @@ export type Industry = {
   title: string;
   metaTitle: string;
   description: string;
-  /** Slugs from projects.ts, each with what makes it relevant here */
-  work: { heading: string; items: { slug: string; why: string }[] };
+  /** Our purpose in this industry, and what we do about its everyday problems */
+  contribution: { heading: string; purpose: string; problems: { problem: string; work: string }[] };
+  /** Slugs from projects.ts, each with what makes it relevant here. Only projects built for this industry; leave it out when there are none. */
+  work?: { heading: string; items: { slug: string; why: string }[] };
   /** Slugs from servicePages.ts */
   services: string[];
   faqs: { q: string; a: string }[];
@@ -24,12 +26,13 @@ export const industries: Industry[] = [
     title: "Healthcare",
     metaTitle: "Healthcare App & Software Development",
     description: "Patient apps, booking systems and secure portals for clinics and health startups, built around privacy.",
-    work: {
-      heading: "Projects With Similar Needs",
-      items: [
-        { slug: "pet-ai-coach", why: "Health tracking, personal goals and an AI assistant, built for pet owners." },
-        { slug: "kajnow", why: "Booking and appointment management for customers, providers and admins." },
-        { slug: "samarth-path", why: "Daily guidance for users, with one admin panel for the team behind it." },
+    contribution: {
+      heading: "Less admin, more time for patients",
+      purpose: "Clinics lose hours to phone calls, paper forms and systems that do not talk to each other. We work in healthcare to give that time back. One Tribicx team takes care of the design, the build, the connections and the launch.",
+      problems: [
+        { problem: "The phone rings all day for appointments", work: "We design a booking flow patients can finish on their own, and connect it to the real calendars of your doctors and rooms." },
+        { problem: "The same details are typed in again and again", work: "We link forms, records and billing, so information is entered once and reaches the person who needs it." },
+        { problem: "Staff answer the same questions every morning", work: "We build an AI assistant that answers from your approved information and passes anything medical to your team." },
       ],
     },
     services: ["mobile-app-development", "web-development", "ai-machine-learning", "crm-solutions"],
@@ -44,6 +47,15 @@ export const industries: Industry[] = [
     title: "Ecommerce & Retail",
     metaTitle: "Ecommerce & Retail Development",
     description: "Online stores, marketplaces and loyalty apps that are easy to shop and easy to run.",
+    contribution: {
+      heading: "What we bring to your store",
+      purpose: "A store has to win the customer and then stay manageable on the busiest day of the year. We plan for both. Brand, shop, stock and marketing are handled by one Tribicx team, so nothing falls between two suppliers.",
+      problems: [
+        { problem: "Visitors look around, then leave", work: "We find the step where they stop and redesign it, whether that is the search, the product page or the checkout." },
+        { problem: "Orders, stock and accounts sit in separate tools", work: "We connect them, so one sale updates everything and your team stops copying numbers by hand." },
+        { problem: "Every new offer has to wait for a developer", work: "We build pages, banners and collections your team can edit. Our designers can prepare the campaign around them." },
+      ],
+    },
     // The projects are the pictures at the top of the page
     work: {
       heading: "Stores We Have Built",
@@ -66,12 +78,19 @@ export const industries: Industry[] = [
     title: "Fintech",
     metaTitle: "Fintech App & Software Development",
     description: "Payments, wallets, trading tools and financial dashboards with security planned in from the first sprint.",
+    contribution: {
+      heading: "Our job is to earn trust for you",
+      purpose: "People hand over their money when a product is clear and behaves the same way every time. We help you get there with plain design, careful engineering and records that still make sense a year later.",
+      problems: [
+        { problem: "New customers give up during identity checks", work: "We cut the sign-up to the steps your rules require, explain why each one is needed and let people continue where they left off." },
+        { problem: "Payments and records do not match", work: "We design the ledger before the screens, so every movement of money is written once and can be traced." },
+        { problem: "The team reviews everything by hand", work: "We build a back office with limits and approvals, and use AI to flag unusual activity for a person to check." },
+      ],
+    },
     work: {
-      heading: "Money, Signals and Savings",
+      heading: "A Trading App We Built",
       items: [
         { slug: "tradedge", why: "Real-time trading signals, performance tracking and instant alerts." },
-        { slug: "click-to-integrate", why: "Escrow payments, wallets and commissions inside a marketplace." },
-        { slug: "lunar-solar", why: "A calculator that turns complex figures into clear savings." },
       ],
     },
     services: ["web-development", "mobile-app-development", "blockchain-development", "devops-consulting"],
@@ -86,12 +105,13 @@ export const industries: Industry[] = [
     title: "Education",
     metaTitle: "Education App & Learning Platform Development",
     description: "Learning platforms, course apps and student portals that keep people coming back to learn.",
-    work: {
-      heading: "Learning and Guidance Products",
-      items: [
-        { slug: "samarth-path", why: "A daily read, a quiz and a video, each at its own time of day." },
-        { slug: "i-have-the-power", why: "Coaching, programs and events for people and for companies." },
-        { slug: "pet-ai-coach", why: "An AI coach that answers by text or voice and follows personal goals." },
+    contribution: {
+      heading: "We build so teachers can teach",
+      purpose: "Good teaching should not depend on who is best with software. Our purpose is a platform that stays out of the way: students find their next step, teachers publish by themselves, and you can see whether people are learning.",
+      problems: [
+        { problem: "Students start strong and stop after two weeks", work: "We plan short lessons, reminders and visible progress around the time your students really have." },
+        { problem: "Every new course needs technical help", work: "We build an editor that works like the tools teachers already use, so a lesson can go live the same day." },
+        { problem: "Nobody notices who is falling behind", work: "We turn progress data into a short list of students who need attention, so a teacher can step in early." },
       ],
     },
     services: ["web-development", "mobile-app-development", "ai-machine-learning", "cms-development"],
@@ -106,12 +126,19 @@ export const industries: Industry[] = [
     title: "Real Estate",
     metaTitle: "Real Estate Website & CRM Development",
     description: "Listing sites, property CRMs and virtual tours that turn views into viewings.",
+    contribution: {
+      heading: "We help the right buyer reach the right agent",
+      purpose: "Buyers compare many homes in one evening and remember the agency that made it easy. We build the website, the tours and the CRM as one system, so interest on a screen becomes a conversation with your team.",
+      problems: [
+        { problem: "Listings get views but few enquiries", work: "We redesign the listing page around what buyers ask first: price, location, floor plan and a quick way to book a viewing." },
+        { problem: "Enquiries wait until the office opens", work: "We add an AI assistant that replies at once, asks about budget and area, and leaves the agent a clear summary." },
+        { problem: "Leads live in each agent's phone", work: "We build a CRM your agents can use between viewings, so every contact and follow-up belongs to the agency." },
+      ],
+    },
     work: {
-      heading: "From Property to Planning",
+      heading: "A Property Website We Built",
       items: [
         { slug: "acefc", why: "Property sourcing and finance explained to investors, partners and councils." },
-        { slug: "lunar-solar", why: "Free estimates and survey bookings for homeowners." },
-        { slug: "mapalu", why: "Customers, tasks, roles and reports in one admin panel." },
       ],
     },
     services: ["web-development", "crm-solutions", "ai-machine-learning", "social-media-marketing"],
@@ -126,12 +153,13 @@ export const industries: Industry[] = [
     title: "Logistics",
     metaTitle: "Logistics Software Development",
     description: "Tracking, fleet, warehouse and delivery systems that keep the whole team on the same page.",
-    work: {
-      heading: "Systems That Keep Goods Moving",
-      items: [
-        { slug: "impress", why: "Store, purchase, dispatch and quality control for motorcycle parts." },
-        { slug: "mapalu", why: "Stock, suppliers and purchase orders with live order states." },
-        { slug: "house-of-play", why: "A large product catalog with suppliers, imports and reports." },
+    contribution: {
+      heading: "We close the gaps between people",
+      purpose: "Many delays start with missing information. We look at how your planners, warehouse and drivers work today, find where details get lost and build the system that carries them through to the customer.",
+      problems: [
+        { problem: "Customers keep calling to ask where their order is", work: "We build tracking pages and automatic messages, so they have the answer before they pick up the phone." },
+        { problem: "Planning depends on one person and one spreadsheet", work: "We turn that knowledge into a shared planning board, with route suggestions your dispatcher can accept or change." },
+        { problem: "Delivery notes come back as paper and photos", work: "We use AI to read them, match them to the right order and show your team only the ones that need a decision." },
       ],
     },
     services: ["erp-systems", "mobile-app-development", "ai-machine-learning", "devops-consulting"],
@@ -146,12 +174,13 @@ export const industries: Industry[] = [
     title: "Travel & Hospitality",
     metaTitle: "Travel & Hospitality App Development",
     description: "Booking engines, guest apps and websites for hotels and travel brands.",
-    work: {
-      heading: "Bookings, Plans and Discovery",
-      items: [
-        { slug: "kajnow", why: "Discover, book and follow a service from one mobile app." },
-        { slug: "why-not", why: "Live plans in your city, with matching and chat." },
-        { slug: "global-select", why: "Offers and simple shopping for the Italian market." },
+    contribution: {
+      heading: "Our part in your guest's trip",
+      purpose: "Booking sites bring guests, and they take a commission for it. We help you build a direct route of your own: a website that sells the place, a booking that takes minutes and service that begins before arrival.",
+      problems: [
+        { problem: "Guests find you, then book somewhere else", work: "We show real rooms, real dates and the full price on your own website, and make paying there the easy choice." },
+        { problem: "Rooms and rates are updated by hand", work: "We connect your website to your property system and channel manager, so a change is made once." },
+        { problem: "Questions arrive at midnight, in many languages", work: "We build an AI concierge that answers from your own information and calls your staff when a person is needed." },
       ],
     },
     services: ["web-development", "mobile-app-development", "graphic-design", "social-media-marketing"],
@@ -166,12 +195,20 @@ export const industries: Industry[] = [
     title: "Fitness & Wellness",
     metaTitle: "Fitness & Wellness App Development",
     description: "Workout, nutrition and coaching apps that keep users motivated after the first week.",
+    contribution: {
+      heading: "We build for the week motivation fades",
+      purpose: "Starting is easy with any app. Our purpose is to help people continue. We bring together product design, mobile development and AI, and we judge a feature by whether it gives someone a reason to train again.",
+      problems: [
+        { problem: "People download the app and forget it", work: "We design the first week with care: a quick start, a small win and reminders that respect the user's day." },
+        { problem: "Everyone receives the same plan", work: "We use goals, level and logged workouts to adjust each plan, and a coach can always change it." },
+        { problem: "Coaches run their clients through chat and spreadsheets", work: "We give them one place for plans, progress, messages and payments, so they can look after more people well." },
+      ],
+    },
     work: {
       heading: "Built for People Who Train",
       items: [
         { slug: "gorun-fitness", why: "Running plans, live routes, communities and a built-in chatbot." },
         { slug: "sunraysia-supplements", why: "A supplement store where customers shop by goal." },
-        { slug: "i-have-the-power", why: "Coaching, programs and events for a personal growth brand." },
       ],
     },
     services: ["mobile-app-development", "ai-machine-learning", "ecommerce-development", "graphic-design"],
@@ -186,6 +223,15 @@ export const industries: Industry[] = [
     title: "Startups & SaaS",
     metaTitle: "MVP & SaaS Development for Startups",
     description: "MVPs and SaaS products for founders: a focused first version, built to grow.",
+    contribution: {
+      heading: "A product partner from the first call",
+      purpose: "You know your market. We bring product thinking, design, engineering and AI in one team, and we will tell you when a feature can wait. Our purpose is to get your idea in front of real users while you still have budget to learn from them.",
+      problems: [
+        { problem: "You have the idea but no technical team", work: "We take on the product side, from the first prototype to hosting, and explain each decision in plain language." },
+        { problem: "The budget allows one good attempt", work: "We agree on the smallest version that can prove the idea, with scope, price and timeline in writing before we start." },
+        { problem: "Investors and users want to see something real", work: "You get a working demo every two weeks, which you can show, test and change your mind about." },
+      ],
+    },
     work: {
       heading: "New Ideas, Built and Shipped",
       items: [
