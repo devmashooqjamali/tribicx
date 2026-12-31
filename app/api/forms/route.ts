@@ -1,4 +1,5 @@
 import { checkFile, checkForm, fieldNames, FILE_MAX_BYTES, fileField, TRAP_FIELD, type FormKind, type FormValues } from "../../lib/formRules";
+import { formEnvReport } from "../../lib/formEnv";
 import { contactServices } from "../../lib/servicePages";
 
 // Receives the contact, meeting and career forms and emails them to the team through Resend.
@@ -141,7 +142,7 @@ export async function POST(request: Request) {
   const key = process.env.RESEND_API_KEY;
   const to = (process.env.CONTACT_TO_EMAIL ?? "").split(",").map((address) => address.trim()).filter(Boolean);
   if (!key || to.length === 0) {
-    console.error("Form not sent: set RESEND_API_KEY and CONTACT_TO_EMAIL.");
+    console.error(`Form not sent: email settings are missing.\n${formEnvReport().text}`);
     return Response.json({ message: SEND_FAILED }, { status: 503 });
   }
 
