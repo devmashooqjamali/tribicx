@@ -25,9 +25,10 @@ const faqs = [
   { q: "Do you sign an NDA?", a: "Yes. We are happy to sign an NDA before you share any details about your idea." },
   { q: "How much does a project cost?", a: "It depends on scope. After a short call we send a clear estimate. We offer fixed cost projects and dedicated team options." },
 ];
-  const key = process.env.RESEND_API_KEY?.trim();
-console.log("Resend API Key:", key ? "Available" : "Not Available");
+
 export default function ScheduleMeetingPage() {
+    const key = process.env.RESEND_API_KEY?.trim();
+console.log("Resend API Key:", key ? "Available" : "Not Available");
   return (
     <>
       <main>
