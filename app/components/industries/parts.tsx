@@ -42,6 +42,29 @@ export function Photo({ name, alt, sizes, className = "", imageClass = "", prelo
   );
 }
 
+/** More room above the text of a section with a Backdrop, so the photo can be seen */
+export const backdropPad = "pt-60! lg:pt-[340px]!";
+
+/** Backdrops of the shared sections that should not be cut in the middle (Tailwind object-position) */
+const positions: Record<string, string> = {
+  "healthcare/standards": "object-[50%_90%]",
+  "education/builds": "object-[50%_75%]",
+  "education/standards": "object-[50%_35%]",
+  "real-estate/problems": "object-[50%_60%]",
+  "real-estate/standards": "object-[50%_25%]",
+  "travel-hospitality/problems": "object-[50%_85%]",
+};
+
+/** A photo behind the top of a dark section. It fades into the section's own colour, so the text stays easy to read. The section needs "relative isolate". */
+export function Backdrop({ name, imageClass = positions[name], shade = "bg-gradient-to-b from-[#041111]/35 to-[#041111]/80 to-45%" }: { name: string; imageClass?: string; shade?: string }) {
+  return (
+    <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[520px] lg:h-[800px]" style={{ maskImage: "linear-gradient(to bottom, #000 30%, transparent)" }}>
+      <Photo name={name} alt="" sizes="100vw" className="h-full" imageClass={imageClass} />
+      <div className={`absolute inset-0 ${shade}`} />
+    </div>
+  );
+}
+
 /** The industry's projects that exist in projects.ts, with the reason they are shown */
 export const workOf = (industry: Industry) =>
   (industry.work?.items ?? []).flatMap(({ slug, why }) => {

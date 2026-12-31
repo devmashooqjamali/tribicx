@@ -31,7 +31,7 @@ export type IndustrySystem = {
 export const industrySystems: Record<string, IndustrySystem> = {
   healthcare: {
     hero: { title: "Healthcare software development", text: "Tribicx builds the software clinics and health startups run on: booking systems, patient apps, telemedicine and secure records.", layout: "cover", photo: "healthcare-screens", alt: "Specialist pointing at a scan on a hospital computer", position: "object-[40%_50%]" },
-    sections: ["problems-side", "showcase-dark", "workflow", "builds-list", "standards", "approach"],
+    sections: ["problems-side", "showcase-dark", "builds-list", "workflow", "approach", "standards"],
     phone: { app: "Patient app", label: "Next visit", value: "Tue, 10:30", note: "Dr. Reed, video call", rows: [["Lab results", "Ready"], ["Intake form", "Done"], ["Prescription", "2 refills"]], button: "Join video visit" },
     buildsHeading: "Healthcare systems we build",
     builds: [

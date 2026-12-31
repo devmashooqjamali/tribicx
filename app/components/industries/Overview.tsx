@@ -6,7 +6,7 @@ import { projects } from "../../lib/projects";
 import { standardsByName } from "../../lib/standards";
 import Navbar from "../Navbar";
 import { darkBg, ease, h2 } from "../service/styles";
-import { Actions, h1, h3, Photo, wrap } from "./parts";
+import { Actions, Backdrop, backdropPad, h1, h3, Photo, wrap } from "./parts";
 import { Dashboard, Phone } from "./screens";
 
 /* The sections of the industry pages. Which ones a page uses, their look and their order are set in industrySystems.ts. */
@@ -93,7 +93,7 @@ export function Hero({ system }: { system: IndustrySystem }) {
 }
 
 /** Six systems, each with a link to the service behind it: as cards, as cards on black, or as a list */
-export function Builds({ system, look }: { system: IndustrySystem; look: "cards" | "list" | "dark" }) {
+export function Builds({ industry, system, look }: Props & { look: "cards" | "list" | "dark" }) {
   const dark = look === "dark";
   const list = look === "list";
   const mark = dark ? "text-accent" : "text-[#0d7a76]";
@@ -101,8 +101,9 @@ export function Builds({ system, look }: { system: IndustrySystem; look: "cards"
     ? "gap-5 border-t border-black/15 py-8 lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-10 lg:py-10"
     : `flex-col rounded-[22px] p-7 lg:p-9 ${dark ? "bg-[#0d2b29]" : "bg-white"}`;
   return (
-    <section className={dark ? "bg-[#041111] text-white" : list ? "bg-white text-black" : "bg-[#eef3f3] text-black"}>
-      <div className={wrap}>
+    <section className={dark ? "relative isolate bg-[#041111] text-white" : list ? "bg-white text-black" : "bg-[#eef3f3] text-black"}>
+      {dark && <Backdrop name={`${industry.slug}/builds`} />}
+      <div className={`${wrap} ${dark ? backdropPad : ""}`}>
         <h2 className={`max-w-[20ch] ${h2}`}>{system.buildsHeading}</h2>
         <ul className={`mt-12 grid lg:mt-16 ${list ? "gap-x-16 xl:grid-cols-2" : "gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-3"}`}>
           {system.builds.map((b) => (
@@ -168,11 +169,12 @@ export function Showcase({ industry, system, dark }: Props & { dark: boolean }) 
   );
 }
 
-export function Standards({ system }: { system: IndustrySystem }) {
+export function Standards({ industry, system }: Props) {
   const { heading, text, names } = system.standards;
   return (
-    <section className="text-white" style={{ background: darkBg }}>
-      <div className={wrap}>
+    <section className="relative isolate text-white" style={{ background: darkBg }}>
+      <Backdrop name={`${industry.slug}/standards`} />
+      <div className={`${wrap} ${backdropPad}`}>
         <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
           <h2 className={h2}>{heading}</h2>
           <p className="max-w-[56ch] text-lg leading-relaxed text-white/80">{text} They are not certifications we hold. When you need a formal audit, we prepare the product for it.</p>

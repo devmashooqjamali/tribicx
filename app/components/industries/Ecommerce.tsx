@@ -1,5 +1,5 @@
 import { h2 } from "../service/styles";
-import { h3, wrap } from "./parts";
+import { Backdrop, backdropPad, h3, wrap } from "./parts";
 
 /* Ecommerce: four kinds of business, each with a drawn screen of its system, then the platform for it. */
 
@@ -102,8 +102,9 @@ const platforms = [
 export default function Ecommerce() {
   return (
     <>
-      <section className="bg-[#061a1a] text-white">
-        <div className={wrap}>
+      <section className="relative isolate bg-[#061a1a] text-white">
+        <Backdrop name="ecommerce-retail/workflow" />
+        <div className={`${wrap} ${backdropPad}`}>
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
             <h2 className={h2}>Software that fits the way you sell</h2>
             <p className="max-w-[52ch] text-lg leading-relaxed text-white/80">
@@ -126,8 +127,9 @@ export default function Ecommerce() {
         </div>
       </section>
 
-      <section className="bg-[#0d7a76] text-white">
-        <div className={wrap}>
+      <section className="relative isolate bg-[#0b5f5c] text-white">
+        <Backdrop name="ecommerce-retail/platforms" shade="bg-[#0b5f5c]/45" />
+        <div className={`${wrap} ${backdropPad}`}>
           <h2 className={`max-w-[20ch] ${h2}`}>The right platform for your store</h2>
           <ul className="mt-12 grid gap-10 md:grid-cols-3 lg:mt-16 lg:gap-16">
             {platforms.map((p) => (

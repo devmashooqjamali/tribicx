@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { Industry } from "../../lib/industries";
 import { h2 } from "../service/styles";
-import { h3, wrap } from "./parts";
+import { Backdrop, backdropPad, h3, wrap } from "./parts";
 
 type Props = { industry: Industry; layout: "rows" | "cards" | "side"; dark?: boolean; className?: string };
 
@@ -15,7 +15,8 @@ export default function Contribution({ industry, layout, dark = false, className
   const intro = <p className={`max-w-[56ch] text-lg leading-relaxed ${soft}`}>{purpose}</p>;
 
   return (
-    <section className={`${className} ${dark ? "text-white" : "text-black"}`}>
+    <section className={`${className} ${dark ? "relative isolate text-white" : "text-black"}`}>
+      {dark && <Backdrop name={`${industry.slug}/problems`} />}
       {layout === "side" ? (
         <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-24`}>
           <div className="lg:sticky lg:top-16 lg:self-start">
@@ -32,7 +33,7 @@ export default function Contribution({ industry, layout, dark = false, className
           </ul>
         </div>
       ) : (
-        <div className={wrap}>
+        <div className={`${wrap} ${dark ? backdropPad : ""}`}>
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
             {title}
             {intro}

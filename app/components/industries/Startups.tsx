@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Check, Clock, X } from "lucide-react";
 import { h2 } from "../service/styles";
-import { wrap } from "./parts";
+import { Backdrop, backdropPad, wrap } from "./parts";
 
 /* Startups: a 12-week plan, then what to build now, later and not at all. */
 
@@ -24,13 +24,14 @@ export default function Startups() {
   return (
     <>
       {/* The plan */}
-      <section className="text-black" style={{ background: "radial-gradient(rgba(6,26,26,0.16) 1.2px, transparent 1.2px) 0 0 / 26px 26px, #f3f5ee" }}>
-        <div className={wrap}>
+      <section className="relative isolate bg-[#061a1a] text-white">
+        <Backdrop name="startups-saas/workflow" imageClass="object-[50%_35%]" />
+        <div className={`${wrap} ${backdropPad}`}>
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
             <h2 className={h2}>From idea to first users in 12 weeks</h2>
-            <p className="max-w-[52ch] text-lg leading-relaxed text-black/70">Most MVPs take 8 to 12 weeks. This is how the weeks are usually shared out.</p>
+            <p className="max-w-[52ch] text-lg leading-relaxed text-white/80">Most MVPs take 8 to 12 weeks. This is how the weeks are usually shared out.</p>
           </div>
-          <div className="mt-12 rounded-[28px] border border-black/12 bg-white p-5 shadow-[0_40px_80px_-50px_rgba(6,26,26,0.5)] sm:p-8 lg:mt-16">
+          <div className="mt-12 rounded-[28px] bg-white p-5 text-black shadow-[0_40px_80px_-50px_rgba(6,26,26,0.5)] sm:p-8 lg:mt-16">
             <div aria-hidden="true" className="flex justify-between border-b border-black/12 pb-3 text-base text-black/65">
               <span>Week 1</span><span>Week 4</span><span>Week 8</span><span>Week 12</span>
             </div>

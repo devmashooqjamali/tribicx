@@ -1,7 +1,7 @@
 import { h2 } from "../service/styles";
-import { h3, wrap } from "./parts";
+import { Backdrop, h3, wrap } from "./parts";
 
-/* Travel: what the software does before, during and after a stay. */
+/* Travel: what the software does before, during and after a stay, under the wing of a plane. */
 
 const stay = [
   { when: "Before the trip", steps: [["Compare and book", "Guests see real rooms, real dates and the full price, then pay on your website."], ["Confirmation", "Everything they need arrives by email and in the app."]] },
@@ -11,8 +11,9 @@ const stay = [
 
 export default function Travel() {
   return (
-    <section className="bg-[#0d7a76] text-white">
-      <div className={wrap}>
+    <section className="relative isolate overflow-hidden bg-[#042524] text-white">
+      <Backdrop name="travel-plane" imageClass="object-[50%_52%]" shade="bg-[#042524]/25" />
+      <div className={`${wrap} pt-72! lg:pt-[420px]!`}>
         <h2 className={`max-w-[22ch] ${h2}`}>One system for the whole stay</h2>
         <div className="mt-12 lg:mt-16">
           {stay.map((s) => (

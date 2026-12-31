@@ -1,6 +1,6 @@
 import { ShieldCheck } from "lucide-react";
 import { h2 } from "../service/styles";
-import { h3, wrap } from "./parts";
+import { Backdrop, backdropPad, h3, wrap } from "./parts";
 
 /* Fintech: one payment, step by step, and what protects it. */
 
@@ -14,8 +14,9 @@ const flow = [
 
 export default function Fintech() {
   return (
-    <section className="bg-[#061a1a] text-white">
-      <div className={wrap}>
+    <section className="relative isolate bg-[#061a1a] text-white">
+      <Backdrop name="fintech/workflow" imageClass="object-[50%_45%]" />
+      <div className={`${wrap} ${backdropPad}`}>
         <h2 className={`max-w-[20ch] ${h2}`}>How we protect a payment at every step</h2>
         <div className="mt-12 hidden grid-cols-[0.8fr_1.2fr_1.4fr] gap-10 pb-4 text-base text-white/60 md:grid lg:mt-16">
           <span>Step</span><span>What happens</span><span>What protects it</span>
