@@ -6,7 +6,10 @@ const variables = [
   { name: "CONTACT_FROM_EMAIL", required: false, help: "sender on a domain verified in Resend; without it Resend's test sender is used, which only delivers to the Resend account's own address" },
 ];
 
-const isSet = (name: string) => Boolean(process.env[name]?.trim());
+/** A setting without spaces or quotes around it. Vercel keeps quotes that were pasted with the value; .env files drop them. */
+export const readSetting = (name: string) => (process.env[name] ?? "").trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+
+const isSet = (name: string) => readSetting(name) !== "";
 
 /** A report for the server log: what is set, what is missing, and where to set it */
 export function formEnvReport() {

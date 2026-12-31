@@ -10,7 +10,7 @@ import {
   type FormValues,
 } from "../../lib/formRules";
 
-import { formEnvReport } from "../../lib/formEnv";
+import { formEnvReport, readSetting } from "../../lib/formEnv";
 import { contactServices } from "../../lib/servicePages";
 import { randomUUID } from "node:crypto";
 
@@ -467,15 +467,15 @@ export async function POST(request: Request) {
   // 7. ENVIRONMENT VARIABLES
   // ==========================================
 
-  const key = process.env.RESEND_API_KEY?.trim();
+  const key = readSetting("RESEND_API_KEY");
 
-  const to = (process.env.CONTACT_TO_EMAIL ?? "")
+  const to = readSetting("CONTACT_TO_EMAIL")
     .split(",")
     .map((address) => address.trim())
     .filter(Boolean);
 
   const from =
-    process.env.CONTACT_FROM_EMAIL?.trim() ||
+    readSetting("CONTACT_FROM_EMAIL") ||
     TEST_SENDER;
 
   const fromAddress =
@@ -509,7 +509,7 @@ export async function POST(request: Request) {
       resendKeyFormatValid: Boolean(key?.startsWith("re_")),
       recipientCount: to.length,
       senderConfigured: Boolean(
-        process.env.CONTACT_FROM_EMAIL,
+        readSetting("CONTACT_FROM_EMAIL"),
       ),
       formEnvReport: formEnvReport().text,
     });
