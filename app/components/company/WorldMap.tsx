@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin, MapPinned } from "lucide-react";
 import shapes from "../../lib/worldShapes.json";
 import { h2 } from "../service/styles";
 import { h3, wrap } from "../industries/parts";
@@ -65,7 +65,12 @@ export default function WorldMap() {
               return <path key={c.name} d={`M${hx} ${hy} Q${round((x + hx) / 2)} ${round(Math.min(y, hy) - bend)} ${x} ${y}`} fill="none" stroke="#041111" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="3 4" strokeLinecap="round" />;
             })}
             {countries.map((c) => {
-              const [x, y] = place(c.at);
+              const [x, tip] = place(c.at);
+              // The pin stands on the place; its label is level with the middle of the pin
+              const y = tip - 8;
+              const atHome = c.at === home;
+              const Pin = atHome ? MapPinned : MapPin;
+              const size = atHome ? 24 : 19;
               const text = c.mapLabel ?? c.label ?? c.name;
               const w = text.length * 6.6 + 20;
               const left = c.tag ? x + c.tag[0] - w / 2 : c.side === "left" ? x - w - 10 : c.side === "right" ? x + 10 : x - w / 2;
@@ -73,8 +78,8 @@ export default function WorldMap() {
               return (
                 <g key={c.name}>
                   {c.tag && <line x1={x} y1={y} x2={x + c.tag[0]} y2={middle} stroke="#041111" strokeWidth="1.2" className="max-md:hidden" />}
-                  {!c.open && <circle cx={x} cy={y} r="7" fill="#3dfafc" fillOpacity="0.45" className="origin-center animate-ping [animation-duration:2.4s] [transform-box:fill-box] motion-reduce:animate-none" />}
-                  <circle cx={x} cy={y} r="4.5" fill={c.open ? "#fff" : "#3dfafc"} stroke="#041111" strokeWidth="1.6" />
+                  {!c.open && <circle cx={x} cy={tip} r="6" fill="#3dfafc" fillOpacity="0.45" className="origin-center animate-ping [animation-duration:2.4s] [transform-box:fill-box] motion-reduce:animate-none" />}
+                  <Pin x={x - size / 2} y={tip - size * (atHome ? 0.75 : 0.92)} width={size} height={size} fill={c.open ? "#fff" : "#3dfafc"} stroke="#041111" strokeWidth="1.8" aria-hidden="true" />
                   <g className="max-md:hidden">
                     <rect x={left} y={middle - 11} width={w} height="22" rx="11" fill="#041111" />
                     <text x={left + w / 2} y={middle + 4} fontSize="11.5" fontWeight="600" fill="#fff" textAnchor="middle" fontFamily="inherit">{text}</text>

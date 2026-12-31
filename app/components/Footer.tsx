@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BadgeCheck } from "lucide-react";
 import { siFacebook, siInstagram, siX } from "simple-icons";
 import { servicePages } from "../lib/servicePages";
 import { pageHref, pagesIn, type Section } from "../lib/sitePages";
@@ -113,7 +114,10 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col gap-4 border-t border-white/20 pt-8 text-sm text-white/80 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Tribicx all rights reserved.</p>
+          <p className="flex items-start gap-2">
+            <BadgeCheck size={18} aria-hidden="true" className="mt-px shrink-0 text-accent" />
+            Registered with the Pakistan Software Export Board (PSEB)
+          </p>
           <div className="flex gap-8">
             {legal.map((l) => (
               <Link key={l.href} href={l.href} className="py-1.5 hover:text-accent">
