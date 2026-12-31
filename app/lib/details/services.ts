@@ -99,13 +99,4 @@ export const serviceDetails: Record<string, { overview: string; faqs: { q: strin
       { q: "Which payment methods can we offer?", a: "Cards, PayPal, Apple Pay, Google Pay and local options, depending on your country and platform." },
     ],
   },
-  "blockchain-development": {
-    overview:
-      "Blockchain adds transparency and ownership, but mistakes on-chain are permanent. We design, test and review smart contracts and dApps carefully, and build Web3 experiences that ordinary users can follow.",
-    faqs: [
-      { q: "Which blockchains do you work with?", a: "Ethereum, Polygon and other EVM-compatible networks." },
-      { q: "Do you audit smart contracts?", a: "We test and review every contract and prepare it for an independent third-party audit, which we recommend before launch." },
-      { q: "Do we really need a blockchain?", a: "Not always. We look at your goals first and tell you honestly if a regular database would serve you better." },
-    ],
-  },
 };

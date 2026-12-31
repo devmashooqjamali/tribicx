@@ -120,13 +120,6 @@ const designs: Record<string, ServiceDesign> = {
     overview: "split", challenges: "columns", offer: "bento", features: "ruled", process: "row",
     tech: "marquee", standards: "panel", faqs: "open",
   },
-  "blockchain-development": {
-    hero: { tone: "grid", links: "row" },
-    order: ["challenges", "overview", "offer", "features", "process", "tech", "standards", "work", "faqs"],
-    stats: true,
-    overview: "panel", challenges: "photo", offer: "quad", features: "dark", process: "list",
-    tech: "wall", standards: "cards", faqs: "side",
-  },
 };
 
 /*

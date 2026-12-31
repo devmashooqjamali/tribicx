@@ -12,7 +12,7 @@ const stay = [
 export default function Travel() {
   return (
     <section className="relative isolate overflow-hidden bg-[#042524] text-white">
-      <Backdrop name="travel-plane" imageClass="object-[50%_52%]" shade="bg-[#042524]/25" />
+      <Backdrop name="industries/travel-plane" imageClass="object-[50%_52%]" shade="bg-[#042524]/25" />
       <div className={`${wrap} pt-72! lg:pt-[420px]!`}>
         <h2 className={`max-w-[22ch] ${h2}`}>One system for the whole stay</h2>
         <div className="mt-12 lg:mt-16">

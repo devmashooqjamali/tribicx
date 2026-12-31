@@ -33,11 +33,11 @@ export function Actions({ light = false, className = "" }: { light?: boolean; cl
 
 type PhotoProps = { name: string; alt: string; sizes: string; className?: string; imageClass?: string; preload?: boolean };
 
-/** A photo from public/assets/img/industries that fills its box; className gives the box its size */
+/** A photo from public/assets/img (name without .webp) that fills its box; className gives the box its size */
 export function Photo({ name, alt, sizes, className = "", imageClass = "", preload }: PhotoProps) {
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      <Image src={`/assets/img/industries/${name}.webp`} alt={alt} fill sizes={sizes} preload={preload} className={`object-cover ${imageClass}`} />
+      <Image src={`/assets/img/${name}.webp`} alt={alt} fill sizes={sizes} preload={preload} className={`object-cover ${imageClass}`} />
     </div>
   );
 }
@@ -47,12 +47,9 @@ export const backdropPad = "pt-60! lg:pt-[340px]!";
 
 /** Backdrops of the shared sections that should not be cut in the middle (Tailwind object-position) */
 const positions: Record<string, string> = {
-  "healthcare/standards": "object-[50%_90%]",
-  "education/builds": "object-[50%_75%]",
-  "education/standards": "object-[50%_35%]",
-  "real-estate/problems": "object-[50%_60%]",
-  "real-estate/standards": "object-[50%_25%]",
-  "travel-hospitality/problems": "object-[50%_85%]",
+  "industries/healthcare/standards": "object-[50%_90%]",
+  "industries/education/standards": "object-[50%_35%]",
+  "industries/real-estate/standards": "object-[50%_25%]",
 };
 
 /** A photo behind the top of a dark section. It fades into the section's own colour, so the text stays easy to read. The section needs "relative isolate". */
@@ -67,31 +64,32 @@ export function Backdrop({ name, imageClass = positions[name], shade = "bg-gradi
 
 /** The industry's projects that exist in projects.ts, with the reason they are shown */
 export const workOf = (industry: Industry) =>
-  (industry.work?.items ?? []).flatMap(({ slug, why }) => {
+  (industry.work?.items ?? []).flatMap(({ slug, why, mockup }) => {
     const project = projects.find((p) => p.slug === slug);
-    return project ? [{ project, why }] : [];
+    return project ? [{ project, why, image: mockup ? `/assets/img/portfolio/${mockup}` : project.image }] : [];
   });
 
-/** Projects with pictures: one beside its text, two side by side, three in a row, or one large with two beside it. Nothing when the industry has none. */
+/** Projects with pictures: one beside its text, two or four in pairs beside the heading, three in a row, or one large with two beside it. Nothing when the industry has none. */
 export function Work({ industry, layout = "row", dark = false }: { industry: Industry; layout?: "row" | "feature"; dark?: boolean }) {
   const feature = layout === "feature";
   const work = workOf(industry);
   if (!industry.work || !work.length) return null;
   const single = work.length === 1;
+  const pairs = !single && !feature && work.length % 2 === 0;
   const columns = single ? "" : feature ? "lg:grid-cols-[1.9fr_1fr]" : work.length === 3 ? "lg:grid-cols-3" : "sm:grid-cols-2";
   return (
     <section className={dark ? "bg-[#041111] text-white" : "bg-white text-black"}>
-      <div className={wrap}>
+      <div className={`${wrap} ${pairs ? "grid lg:grid-cols-[1fr_2.2fr] lg:gap-16" : ""}`}>
         <h2 className={`max-w-[820px] ${h2}`}>{industry.work.heading}</h2>
-        <ul className={`mt-12 grid gap-x-6 gap-y-12 lg:mt-16 ${columns}`}>
-          {work.map(({ project, why }, i) => {
+        <ul className={`mt-12 grid gap-x-6 ${pairs ? "gap-y-10 lg:mt-0" : "gap-y-12 lg:mt-16"} ${columns}`}>
+          {work.map(({ project, why, image }, i) => {
             const large = feature && i === 0;
             return (
               <li key={project.slug} className={large ? "lg:row-span-2" : ""}>
                 <Link href={`/portfolio/${project.slug}`} className={`group flex h-full flex-col rounded-[22px] ${single ? "lg:flex-row lg:items-center lg:gap-16" : ""} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0d7a76]`}>
                   <div className={`relative overflow-hidden rounded-[22px] bg-[#e9ecef] ${single ? "aspect-[4/3] lg:w-[60%] lg:shrink-0" : large ? "aspect-[4/3] lg:aspect-auto lg:flex-1" : "aspect-[4/3]"}`}>
                     <Image
-                      src={project.image}
+                      src={image}
                       alt=""
                       fill
                       sizes={single || large ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"}

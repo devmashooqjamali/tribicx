@@ -57,15 +57,9 @@ export default async function IndustryPage({ params }: Props) {
   if (!industry || !Workflow || !system) notFound();
 
   const sections: Record<Section, ReactNode> = {
-    "builds-cards": <Builds industry={industry} system={system} look="cards" />,
-    "builds-list": <Builds industry={industry} system={system} look="list" />,
-    "builds-dark": <Builds industry={industry} system={system} look="dark" />,
-    "showcase-dark": <Showcase industry={industry} system={system} dark />,
-    "showcase-light": <Showcase industry={industry} system={system} dark={false} />,
-    "problems-rows": <Contribution industry={industry} layout="rows" />,
-    "problems-cards": <Contribution industry={industry} layout="cards" />,
-    "problems-side": <Contribution industry={industry} layout="side" />,
-    "problems-dark": <Contribution industry={industry} layout="cards" dark className="bg-[#061a1a]" />,
+    problems: <Contribution industry={industry} />,
+    showcase: <Showcase industry={industry} system={system} />,
+    builds: <Builds system={system} />,
     workflow: <Workflow />,
     approach: <Approach industry={industry} />,
     standards: <Standards industry={industry} system={system} />,

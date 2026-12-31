@@ -14,7 +14,7 @@ const journey = [
 export default function Healthcare() {
   return (
     <section className="relative isolate bg-[#061a1a] text-white">
-      <Backdrop name="healthcare/workflow" imageClass="object-[50%_25%]" />
+      <Backdrop name="industries/healthcare/workflow" imageClass="object-[50%_25%]" />
       <div className={`${wrap} ${backdropPad}`}>
         <h2 className={`max-w-[18ch] ${h2}`}>One smooth path from search to follow-up</h2>
         <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-white/80">

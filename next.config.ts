@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
         destination: "/services/graphic-design/:sub",
         permanent: true,
       },
+      // This service is no longer offered
+      { source: "/services/blockchain-development/:path*", destination: "/services", permanent: false },
       { source: "/services/digital-marketing/:sub", destination: "/services/social-media-marketing/:sub", permanent: true },
       { source: "/services/digital-marketing", destination: "/services/social-media-marketing", permanent: true },
     ];

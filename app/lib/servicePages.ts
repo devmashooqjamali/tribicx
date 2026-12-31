@@ -256,25 +256,6 @@ export const servicePages: ServicePage[] = [
       { slug: "sunraysia-supplements", text: "Supplement store with shop-by-goal and bold branding." },
     ],
   },
-  {
-    slug: "blockchain-development",
-    label: "Blockchain Development",
-    heading: "Secure Blockchain Solutions",
-    intro: "Smart contracts, decentralised apps and Web3 integrations, built and tested with security first.",
-    image: img.coding,
-    challenges: [
-      { title: "Permanent mistakes", text: "Bugs in deployed contracts cannot be undone." },
-      { title: "Confusing Web3", text: "Wallets and gas fees turn users away." },
-      { title: "Wrong fit", text: "Blockchain used where it adds nothing." },
-    ],
-    benefits: [
-      { title: "Smart contracts", text: "Written, tested and ready for audit." },
-      { title: "dApps", text: "Front ends that make on-chain features simple." },
-      { title: "Wallets", text: "Easy connection and onboarding." },
-      { title: "Honest advice", text: "Blockchain only where it helps." },
-    ],
-    related: [],
-  },
 ];
 export const findServicePage = (slug: string) => servicePages.find((p) => p.slug === slug);
 

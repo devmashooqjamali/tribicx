@@ -13,7 +13,7 @@ const loop = [
 export default function Fitness() {
   return (
     <section className="relative isolate bg-[#061a1a] text-white">
-      <Backdrop name="fitness-wellness/workflow" imageClass="object-[50%_60%]" />
+      <Backdrop name="industries/fitness-wellness/workflow" imageClass="object-[50%_60%]" />
       <div className={`${wrap} ${backdropPad}`}>
         <h2 className={`max-w-[18ch] ${h2}`}>Designed for day&nbsp;90, not only day&nbsp;one</h2>
         <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4 lg:gap-8">

@@ -18,11 +18,10 @@ const serviceWork: Record<string, string[]> = {
   "ecommerce-development": ["heiston", "global-select", "noire", "hazine", "sunraysia-supplements", "velin", "click-to-integrate"],
   "devops-consulting": ["click-to-integrate", "kajnow", "tradedge", "why-not", "mapalu"],
   "social-media-marketing": ["sunraysia-supplements", "global-select", "velin", "heiston", "gorun-fitness", "i-have-the-power"],
-  "blockchain-development": ["tradedge", "click-to-integrate", "kajnow", "why-not"],
 };
 
 /** Services without a project of exactly that kind yet: their pages say "Selected work" instead of "Related work" */
-const general = ["devops-consulting", "social-media-marketing", "blockchain-development"];
+const general = ["devops-consulting", "social-media-marketing"];
 export const workHeading = (service: string) => (general.includes(service) ? "Selected work" : "Related work");
 
 type WorkPick = { slug: string; text: string };

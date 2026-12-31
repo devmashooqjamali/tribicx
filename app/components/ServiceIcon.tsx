@@ -1,4 +1,4 @@
-import { Blocks, Bot, Boxes, Globe, Layers, Megaphone, PanelsTopLeft, PenTool, Server, ShoppingBag, Smartphone, Users, type LucideProps } from "lucide-react";
+import { Bot, Boxes, Globe, Layers, Megaphone, PanelsTopLeft, PenTool, Server, ShoppingBag, Smartphone, Users, type LucideProps } from "lucide-react";
 
 /* One icon per service, by the name used in the menu and on service pages */
 const icons = {
@@ -14,7 +14,6 @@ const icons = {
   "DevOps Consulting": Server,
   "Social Media Marketing": Megaphone,
   "Ecommerce Development": ShoppingBag,
-  "Blockchain Development": Blocks,
 } as const;
 
 export default function ServiceIcon({ name, ...props }: { name: string } & LucideProps) {

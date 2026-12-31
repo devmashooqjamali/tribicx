@@ -1,31 +1,45 @@
-import { Compass, Laptop, MessagesSquare, Sprout } from "lucide-react";
-import Navbar from "../Navbar";
-import { h2 } from "../service/styles";
-import { h3, wrap } from "../industries/parts";
+import { projects } from "../../lib/projects";
 import CareerForm from "../CareerForm";
+import Faq from "../Faq";
+import { Journey, Offers, PageHero, SideList } from "../PageSections";
+import { darkBg, h2 } from "../service/styles";
+import { h3, wrap } from "../industries/parts";
 import { Buttons, Photo } from "./parts";
 
-/* Careers: people first. A row of tall photos under the title, the teams as large lines, and an open invitation. */
+/* Careers: what it is like here, the teams, how to join, and the form. */
+
+const facts = [
+  { value: "4 teams", label: "Engineering, design, marketing, projects" },
+  { value: String(projects.length), label: "Projects in our portfolio" },
+  { value: "Remote", label: "Friendly way of working" },
+  { value: "Karachi", label: "Where the team is based" },
+];
 
 const strip = [
-  { name: "careers-lounge", alt: "Two people talking in a relaxed office", position: "object-[30%_50%]", size: "h-[220px] sm:h-[300px] lg:h-[400px]" },
-  { name: "careers-developer", alt: "Developer working on code", position: "object-[90%_50%]", size: "h-[260px] sm:h-[360px] lg:h-[500px]" },
-  { name: "careers-planning", alt: "Team sketching ideas on paper", position: "", size: "h-[220px] sm:h-[320px] lg:h-[440px]" },
-  { name: "careers-walk", alt: "Three colleagues walking and laughing", position: "object-[45%_50%]", size: "h-[260px] sm:h-[380px] lg:h-[540px]" },
+  { name: "about-office", alt: "Developers at their desks in a bright office", position: "" },
+  { name: "careers-planning", alt: "Team sketching ideas on paper", position: "" },
+  { name: "careers-walk", alt: "Three colleagues walking and laughing", position: "object-[45%_50%]" },
 ];
 
 const reasons = [
-  { icon: Laptop, title: "Remote-friendly", text: "Good work matters more than the chair you do it from." },
-  { icon: Sprout, title: "Room to learn", text: "A learning and growth budget, and teammates who share what they know." },
-  { icon: Compass, title: "Modern tools", text: "Next.js, React Native, Figma and AI tools, used on real projects." },
-  { icon: MessagesSquare, title: "Friendly team", text: "Clear communication, honest feedback and no fear of questions." },
+  { title: "Remote-friendly", text: "Good work matters more than the chair you do it from." },
+  { title: "Room to learn", text: "A learning and growth budget, and teammates who share what they know." },
+  { title: "Modern tools", text: "Next.js, React Native, Figma and AI tools, used on real projects." },
+  { title: "Friendly team", text: "Clear communication, honest feedback and no fear of questions." },
 ];
 
 const teams = [
-  { name: "Engineering", text: "Frontend, backend, mobile and DevOps engineers who care about how it runs." },
-  { name: "Design", text: "UI/UX and product designers who sweat the details." },
-  { name: "Marketing", text: "SEO, ads, content and social media specialists." },
-  { name: "Project Management", text: "Organised people who keep projects and clients on track." },
+  { title: "Engineering", text: "People who care about how it runs.", items: ["Frontend and backend", "Mobile apps", "DevOps"] },
+  { title: "Design", text: "Designers who sweat the details.", items: ["UI/UX design", "Product design", "Brand and graphics"] },
+  { title: "Marketing", text: "Specialists who bring people in.", items: ["SEO and content", "Paid ads", "Social media"] },
+  { title: "Project management", text: "Organised people who keep clients on track.", items: ["Planning and scope", "Client communication", "Sprints and demos"] },
+];
+
+const joining = [
+  { title: "Send your CV", text: "Use the form below. Add links to work you are proud of." },
+  { title: "We talk", text: "A relaxed call about you, your work and what you want to do next." },
+  { title: "Show your skills", text: "We go through your past work or a small task together." },
+  { title: "Start", text: "You meet the team and begin with a real project and someone to ask." },
 ];
 
 const apply = [
@@ -34,70 +48,56 @@ const apply = [
   { title: "A few lines about you", text: "What you like to work on, and what you want to learn next." },
 ];
 
+const faqs = [
+  { q: "Can I apply when no role is listed?", a: "Yes. Send your CV anyway. When something fits, we get in touch." },
+  { q: "Can I work remotely?", a: "We are remote-friendly. Tell us in your message how you prefer to work." },
+  { q: "Which file types can I send?", a: "PDF or Word, up to 4 MB. You can also add a link to your portfolio, GitHub or LinkedIn." },
+];
+
 export default function Careers() {
   return (
     <>
-      <section data-no-reveal className="overflow-hidden bg-[#d6ebe8] text-black [&>header]:bg-transparent">
-        <Navbar theme="light" />
-        <div className="container-x pt-8 text-center lg:pt-14">
-          <h1 className="rise mx-auto max-w-[14ch] text-balance text-[44px] font-semibold leading-none tracking-[-0.045em] sm:text-[68px] lg:text-[92px]">Build your career with Tribicx</h1>
-          <p className="rise rise-2 mx-auto mt-7 max-w-[52ch] text-lg leading-relaxed text-black/75">
-            Join a team of designers, developers and marketers who love building products that matter.
-          </p>
-          <Buttons light className="rise rise-3 mt-9 justify-center" actions={[{ label: "Send Your CV", href: "#apply" }]} />
-        </div>
-        <div className="rise rise-4 mt-12 grid grid-cols-2 items-end gap-3 px-3 lg:mt-6 lg:grid-cols-4 lg:gap-5 lg:px-5">
-          {strip.map((p, i) => (
-            <Photo key={p.name} name={p.name} alt={p.alt} preload={i < 2} sizes="(min-width: 1024px) 25vw, 50vw" className={`rounded-t-[24px] lg:rounded-t-[36px] ${i > 1 ? "max-lg:rounded-b-none" : "max-lg:rounded-b-[24px]"} ${p.size}`} imageClass={p.position} />
-          ))}
-        </div>
-      </section>
+      <PageHero
+        title="Build your career with Tribicx"
+        text="Join a team of designers, developers and marketers who love building products that matter."
+        photo="company/careers-developer"
+        alt="Developer working on code at two monitors"
+        position="object-[80%_50%]"
+        facts={facts}
+      >
+        <Buttons className="rise rise-3 mt-9" actions={[{ label: "Send Your CV", href: "#apply" }]} />
+      </PageHero>
+      <SideList heading="A place to do your best work" text="We are a small team, so your work is seen and your opinion counts. This is what you can expect from us." items={reasons} />
+      <Offers heading="Teams we hire for" items={teams} />
+      <Journey heading="How you join us" text="No puzzles and no trick questions. We want to know how you think and what you like to build." photo="company/careers-lounge" imageClass="object-[50%_40%]" items={joining} />
 
-      {/* Reasons */}
+      {/* Photos of the working day */}
       <section className="bg-white text-black">
-        <div className={wrap}>
-          <h2 className={`max-w-[18ch] ${h2}`}>A place to do your best work</h2>
-          <ul className="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-            {reasons.map((r) => (
-              <li key={r.title}>
-                <span className="grid h-20 w-20 place-items-center rounded-full bg-[#d6ebe8] text-[#0d7a76]"><r.icon size={32} strokeWidth={1.6} aria-hidden="true" /></span>
-                <h3 className={`mt-7 ${h3}`}>{r.title}</h3>
-                <p className="mt-3 text-lg leading-relaxed text-black/70">{r.text}</p>
-              </li>
+        <div className="container-x pt-20 lg:pt-28">
+          <h2 className={`max-w-[18ch] ${h2}`}>Good people make long days short</h2>
+          <div className="mt-12 grid grid-cols-2 gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-5">
+            {strip.map((p, i) => (
+              <Photo key={p.name} name={p.name} alt={p.alt} sizes="(min-width: 1024px) 33vw, 50vw" className={`h-[240px] rounded-[28px] sm:h-[340px] lg:h-[460px] ${i === 0 ? "max-lg:col-span-2" : ""}`} imageClass={p.position} />
             ))}
-          </ul>
+          </div>
         </div>
       </section>
-
-      {/* Teams */}
-      <section className="bg-[#041111] text-white">
-        <div className={wrap}>
-          <h2 className="text-xl font-medium text-[#3dfafc] lg:text-2xl">Teams we hire for</h2>
-          <ul className="mt-8 lg:mt-12">
-            {teams.map((t) => (
-              <li key={t.name} className="group grid gap-3 border-t border-white/20 py-8 last:border-b lg:grid-cols-[1.6fr_1fr] lg:items-center lg:gap-16 lg:py-10">
-                <h3 className="text-[36px] font-semibold leading-none tracking-[-0.04em] transition-colors duration-300 group-hover:text-[#3dfafc] sm:text-[52px] lg:text-[76px]">{t.name}</h3>
-                <p className="max-w-[40ch] text-lg leading-relaxed text-white/80">{t.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Faq items={faqs} heading="Career Questions" />
 
       {/* Apply */}
-      <section id="apply" className="bg-[#0d7a76] text-white">
+      <section id="apply" className="scroll-mt-10 text-white" style={{ background: darkBg }}>
         <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20`}>
           <div>
             <h2 className={h2}>No open role today? Write to us anyway</h2>
-            <p className="mt-6 max-w-[46ch] text-lg leading-relaxed">
+            <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-white/80">
               We do not have open positions listed right now, but we are always happy to hear from talented people. When something fits, we get in touch.
             </p>
             <h3 className={`mt-12 ${h3}`}>What to send</h3>
             <ol className="mt-5">
               {apply.map((a) => (
-                <li key={a.title} className="border-t border-white/30 py-5">
+                <li key={a.title} className="border-t border-white/20 py-5">
                   <p className="text-lg font-semibold">{a.title}</p>
-                  <p className="mt-1 text-lg">{a.text}</p>
+                  <p className="mt-1 text-lg text-white/75">{a.text}</p>
                 </li>
               ))}
             </ol>

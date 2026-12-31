@@ -41,10 +41,6 @@ import {
   Repeat,
   Search,
   ShieldCheck,
-  FileCheck2,
-  Link2,
-  Coins,
-  Image as ImageIcon,
   ShoppingCart,
   Sparkles,
   Target,
@@ -52,7 +48,6 @@ import {
   Type,
   Users,
   Video,
-  Wallet,
   WifiOff,
   Workflow,
   type LucideIcon,
@@ -518,52 +513,5 @@ export const serviceLanding: Record<string, ServiceLanding> = {
     banner: { heading: "Ready to Sell More Online?", button: "Plan Your Store", image: banner.team },
     standards: ["PCI DSS", "GDPR", "WCAG 2.2", "Core Web Vitals", "OWASP Top 10", "CCPA / CPRA"],
     stack: ["Shopify", "WooCommerce", "Next.js", "Stripe", "PayPal", "Klaviyo"],
-  },
-
-  "blockchain-development": {
-    title: "Blockchain Development Services",
-    trust:
-      "We build smart contracts, decentralised apps and Web3 features for products that need transparency and ownership, with careful testing, audit support and a user experience that does not scare people away. We also tell you honestly when a regular database is the better choice.",
-    challengesIntro: "On a blockchain, mistakes are permanent and public. We plan, test and review every contract before it goes live.",
-    challenges: [
-      {
-        title: "Contracts You Cannot Undo",
-        text: "A bug in a deployed contract can lock or lose funds for good. We write contracts with full test coverage, internal review and support for third-party audits.",
-      },
-      {
-        title: "Web3 That Confuses Users",
-        text: "Wallet pop-ups, gas fees and long addresses turn people away. We design simple onboarding, clear transaction steps and helpful error messages.",
-      },
-      {
-        title: "Blockchain Where It Is Not Needed",
-        text: "Not every idea needs a chain. We look at your goals first and recommend blockchain only where it adds real trust or ownership.",
-      },
-    ],
-    servicesIntro: "From a single smart contract to a full dApp, built and tested with security first.",
-    services: [
-      { title: "Smart Contracts", text: "Token, NFT, staking and escrow contracts written and tested to high standards." },
-      { title: "dApp Development", text: "Web and mobile front ends that make on-chain features easy to use." },
-      { title: "Token & NFT Platforms", text: "Minting, marketplaces and loyalty programmes built on-chain." },
-      { title: "Wallet Integration", text: "MetaMask, WalletConnect and embedded wallets with simple onboarding." },
-      { title: "Supply Chain Tracking", text: "Tamper-proof records for goods, documents and certificates." },
-      { title: "Consulting", text: "Honest advice on whether blockchain is the right fit for your idea." },
-    ],
-    features: {
-      heading: "Blockchain Features Built With Care",
-      intro: "What we put into every Web3 build so it is safe to launch and easy to use.",
-      items: [
-        { icon: FileCheck2, title: "Tested Contracts", text: "Unit and integration tests for every contract function." },
-        { icon: ShieldCheck, title: "Audit Support", text: "Code and documentation ready for a third-party audit." },
-        { icon: Wallet, title: "Wallet Connection", text: "MetaMask, WalletConnect and embedded wallets." },
-        { icon: Coins, title: "Tokens", text: "ERC-20 tokens for payments, rewards or governance." },
-        { icon: ImageIcon, title: "NFTs", text: "ERC-721 and ERC-1155 minting and marketplaces." },
-        { icon: Link2, title: "Multi-Chain", text: "Ethereum, Polygon and other EVM networks." },
-        { icon: Gauge, title: "Gas Optimisation", text: "Contracts written to keep transaction fees low." },
-        { icon: LayoutDashboard, title: "Admin Dashboards", text: "Manage contracts, users and on-chain data in one place." },
-      ],
-    },
-    banner: { heading: "Thinking About Web3?", button: "Talk to Our Team", image: banner.desk },
-    standards: ["OWASP Top 10", "ISO 27001", "SOC 2", "GDPR"],
-    stack: ["Solidity", "Ethereum", "Polygon", "Hardhat", "ethers.js", "WalletConnect"],
   },
 };

@@ -5,15 +5,14 @@ import {
   GraduationCap,
   Handshake,
   HeartPulse,
-  Gift,
   Landmark,
-  Layers,
   Plane,
   Rocket,
   ShoppingBag,
   Sparkles,
   Truck,
   Users,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -52,11 +51,10 @@ export const companyMenu: NavMenu = {
   href: "/about",
   items: [
     { icon: Users, title: "About Us", text: "Who we are and how we work.", href: "/about" },
-    { icon: Layers, title: "SaaS Products", text: "Ready-made products we build and run.", href: "/saas-product" },
-    { icon: Briefcase, title: "Careers", text: "Join the team and build with us.", href: "/company/careers" },
-    { icon: Handshake, title: "White Label Partnership", text: "Resell our work under your brand.", href: "/company/white-label-partnership" },
-    { icon: Gift, title: "Referral Program", text: "Refer a client and earn a reward.", href: "/company/referral-program" },
+    { icon: Workflow, title: "Process", text: "The stages from first call to launch.", href: "/process" },
+    { icon: Handshake, title: "White-Label Delivery", text: "Resell our work under your brand.", href: "/company/white-label-partnership" },
     { icon: Sparkles, title: "Startup Accelerator", text: "MVPs and launch support for startups.", href: "/company/startup-accelerator" },
+    { icon: Briefcase, title: "Careers", text: "Join the team and build with us.", href: "/company/careers" },
   ],
   footer: { label: "Contact the team", href: "/contact" },
 };

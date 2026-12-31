@@ -41,7 +41,7 @@ const columns = [
   { title: "Process", links: pageLink("process") },
   {
     title: "Company",
-    links: [{ label: "About Us", href: "/about" }, ...pageLink("company"), { label: "Contact", href: "/contact" }],
+    links: [{ label: "About Us", href: "/about" }, ...pageLink("company"), { label: "SaaS Products", href: "/saas-product" }, { label: "Contact", href: "/contact" }],
   },
   {
     title: "Resources",

@@ -15,7 +15,7 @@ const flow = [
 export default function Fintech() {
   return (
     <section className="relative isolate bg-[#061a1a] text-white">
-      <Backdrop name="fintech/workflow" imageClass="object-[50%_45%]" />
+      <Backdrop name="industries/fintech/workflow" imageClass="object-[50%_45%]" />
       <div className={`${wrap} ${backdropPad}`}>
         <h2 className={`max-w-[20ch] ${h2}`}>How we protect a payment at every step</h2>
         <div className="mt-12 hidden grid-cols-[0.8fr_1.2fr_1.4fr] gap-10 pb-4 text-base text-white/60 md:grid lg:mt-16">

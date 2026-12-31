@@ -103,7 +103,7 @@ export default function Ecommerce() {
   return (
     <>
       <section className="relative isolate bg-[#061a1a] text-white">
-        <Backdrop name="ecommerce-retail/workflow" />
+        <Backdrop name="industries/ecommerce-retail/workflow" />
         <div className={`${wrap} ${backdropPad}`}>
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
             <h2 className={h2}>Software that fits the way you sell</h2>
@@ -128,7 +128,7 @@ export default function Ecommerce() {
       </section>
 
       <section className="relative isolate bg-[#0b5f5c] text-white">
-        <Backdrop name="ecommerce-retail/platforms" shade="bg-[#0b5f5c]/45" />
+        <Backdrop name="industries/ecommerce-retail/platforms" shade="bg-[#0b5f5c]/45" />
         <div className={`${wrap} ${backdropPad}`}>
           <h2 className={`max-w-[20ch] ${h2}`}>The right platform for your store</h2>
           <ul className="mt-12 grid gap-10 md:grid-cols-3 lg:mt-16 lg:gap-16">

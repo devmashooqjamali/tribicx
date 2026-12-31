@@ -21,7 +21,6 @@ const list: [slug: string, alt: string, heroId: number, detailId: number][] = [
   ["devops-consulting", "Network cables plugged into a server rack", 1148820, 1181354],
   ["social-media-marketing", "Person scrolling a social feed on a phone", 4549408, 3184418],
   ["ecommerce-development", "Laptop showing an online shop with parcels and a cart", 6214476, 4968391],
-  ["blockchain-development", "Crypto coins on a trading chart", 8370752, 6771900],
 ];
 
 export const servicePhotos: Record<string, ServicePhotos> = Object.fromEntries(

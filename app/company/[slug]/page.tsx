@@ -21,7 +21,7 @@ export const generateMetadata = route.generateMetadata;
 /** `cta` adds the general call to action to pages that do not end in their own */
 const designs: Record<string, { Design: ComponentType; cta?: boolean }> = {
   careers: { Design: Careers },
-  "white-label-partnership": { Design: WhiteLabel },
+  "white-label-partnership": { Design: WhiteLabel, cta: true },
   "referral-program": { Design: Referral },
   "startup-accelerator": { Design: Accelerator, cta: true },
 };

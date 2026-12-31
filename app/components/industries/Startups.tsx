@@ -25,7 +25,7 @@ export default function Startups() {
     <>
       {/* The plan */}
       <section className="relative isolate bg-[#061a1a] text-white">
-        <Backdrop name="startups-saas/workflow" imageClass="object-[50%_35%]" />
+        <Backdrop name="industries/startups-saas/workflow" imageClass="object-[50%_35%]" />
         <div className={`${wrap} ${backdropPad}`}>
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
             <h2 className={h2}>From idea to first users in 12 weeks</h2>

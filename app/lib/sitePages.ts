@@ -291,7 +291,7 @@ export const sitePages: InfoPage[] = [
   {
     section: "company",
     slug: "white-label-partnership",
-    label: "White Label Partnership",
+    label: "White-Label Delivery",
     description: "Agencies can resell Tribicx design and development services under their own brand.",
     hero: {
       title: "Your Brand. Our Team.",
@@ -554,7 +554,7 @@ export const sitePages: InfoPage[] = [
         type: "faqs",
         heading: "Getting Started",
         items: [
-          { q: "What services does Tribicx offer?", a: "Web and mobile app development, SaaS, CRM and ERP systems, AI and automation, ecommerce, CMS, DevOps, blockchain, graphic design and social media marketing." },
+          { q: "What services does Tribicx offer?", a: "Web and mobile app development, SaaS, CRM and ERP systems, AI and automation, ecommerce, CMS, DevOps, graphic design and social media marketing." },
           { q: "Who do you work with?", a: "Mostly startup founders and growing businesses, including clients in the US, UK and Europe. Our team is based in Karachi and works remotely." },
           { q: "How do I start a project?", a: "Send us a message or book a strategy call. We ask about your goals, users and budget, then send a clear estimate in writing." },
           { q: "I only have an idea. Is that enough?", a: "Yes. We help you turn it into a short scope and a clickable prototype before you decide on a full build." },

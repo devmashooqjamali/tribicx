@@ -12,8 +12,8 @@ export type Industry = {
   description: string;
   /** Our purpose in this industry, and what we do about its everyday problems */
   contribution: { heading: string; purpose: string; problems: { problem: string; work: string }[] };
-  /** Slugs from projects.ts, each with what makes it relevant here. Only projects built for this industry; leave it out when there are none. */
-  work?: { heading: string; items: { slug: string; why: string }[] };
+  /** Slugs from projects.ts, each with what makes it relevant here. `mockup` is a file in public/assets/img/portfolio/ that is clearer in a small card than the project's main picture. Only projects built for this industry; leave it out when there are none. */
+  work?: { heading: string; items: { slug: string; why: string; mockup?: string }[] };
   /** Slugs from servicePages.ts */
   services: string[];
   faqs: { q: string; a: string }[];
@@ -58,10 +58,10 @@ export const industries: Industry[] = [
     work: {
       heading: "Stores We Have Built",
       items: [
-        { slug: "noire", why: "Fine jewellery" },
-        { slug: "global-select", why: "Marketplace for Italy" },
-        { slug: "velin", why: "Fashion and bags" },
-        { slug: "sunraysia-supplements", why: "Fitness supplements" },
+        { slug: "noire", why: "Fine jewellery", mockup: "noire/home.webp" },
+        { slug: "global-select", why: "Marketplace for Italy", mockup: "global-select/laptop-tablet-phone.webp" },
+        { slug: "velin", why: "Fashion and bags", mockup: "velin/collection.webp" },
+        { slug: "sunraysia-supplements", why: "Fitness supplements", mockup: "sunraysia/home.webp" },
       ],
     },
     services: ["ecommerce-development", "graphic-design", "social-media-marketing", "cms-development"],
@@ -91,7 +91,7 @@ export const industries: Industry[] = [
         { slug: "tradedge", why: "Real-time trading signals, performance tracking and instant alerts." },
       ],
     },
-    services: ["web-development", "mobile-app-development", "blockchain-development", "devops-consulting"],
+    services: ["web-development", "mobile-app-development", "ai-machine-learning", "devops-consulting"],
     faqs: [
       { q: "Do you store card data?", a: "No. Card details go straight to a certified payment gateway. Your product keeps only a token, which lowers your risk and your PCI DSS scope." },
       { q: "Can you add identity checks?", a: "Yes. We connect identity and KYC providers to your sign-up flow and design the steps so that genuine customers get through quickly." },
@@ -206,7 +206,7 @@ export const industries: Industry[] = [
       heading: "Built for People Who Train",
       items: [
         { slug: "gorun-fitness", why: "Running plans, live routes, communities and a built-in chatbot." },
-        { slug: "sunraysia-supplements", why: "A supplement store where customers shop by goal." },
+        { slug: "sunraysia-supplements", why: "A supplement store where customers shop by goal.", mockup: "sunraysia/home.webp" },
       ],
     },
     services: ["mobile-app-development", "ai-machine-learning", "ecommerce-development", "graphic-design"],
