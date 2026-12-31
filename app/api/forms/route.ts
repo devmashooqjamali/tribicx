@@ -15,12 +15,12 @@ import { contactServices } from "../../lib/servicePages";
 import { randomUUID } from "node:crypto";
 
 // ============================================
-// ROUTE CONFIGURATION
+// CONFIGURATION
 // ============================================
 
-export const runtime = "nodejs";
-
 const TEST_SENDER = "Tribicx Website <onboarding@resend.dev>";
+
+const EMAIL_API = "https://api.resend.com/emails";
 
 const MAX_BODY = 64 * 1024;
 const MAX_BODY_WITH_FILE = FILE_MAX_BYTES + MAX_BODY;
@@ -30,16 +30,18 @@ const WINDOW = 10 * 60 * 1000;
 
 const recent = new Map<string, number[]>();
 
-const EMAIL_API = "https://api.resend.com/emails";
-
-const isValidEmail = (email: string) =>
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
 const SEND_FAILED =
   "Sorry, your message could not be sent. Please try again later.";
 
 // ============================================
-// DEBUG LOGGER
+// EMAIL VALIDATION
+// ============================================
+
+const isValidEmail = (email: string) =>
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+// ============================================
+// LOGGING
 // ============================================
 
 function logInfo(message: string, details: object = {}) {
@@ -55,6 +57,10 @@ function logError(message: string, details: object = {}) {
     timestamp: new Date().toISOString(),
   });
 }
+
+// ============================================
+// RESPONSE HELPER
+// ============================================
 
 function fail(
   message: string,
@@ -93,7 +99,9 @@ function isOverLimit(visitor: string) {
     (time) => now - time < WINDOW,
   );
 
-  if (times.length >= LIMIT) return true;
+  if (times.length >= LIMIT) {
+    return true;
+  }
 
   recent.set(visitor, [...times, now]);
 
@@ -101,7 +109,7 @@ function isOverLimit(visitor: string) {
 }
 
 // ============================================
-// FILE VALIDATION
+// FILE TYPE VALIDATION
 // ============================================
 
 function isPdfOrWord(name: string, file: Buffer) {
@@ -116,13 +124,14 @@ function isPdfOrWord(name: string, file: Buffer) {
     );
   }
 
+  // Legacy DOC
   return file
     .subarray(0, 4)
     .equals(Buffer.from([0xd0, 0xcf, 0x11, 0xe0]));
 }
 
 // ============================================
-// EMAIL HELPERS
+// HTML HELPERS
 // ============================================
 
 const escapeHtml = (text: string) =>
@@ -135,6 +144,10 @@ const escapeHtml = (text: string) =>
 
 const oneLine = (text: string) =>
   text.replace(/[\r\n\t]+/g, " ").trim();
+
+// ============================================
+// BUILD EMAIL
+// ============================================
 
 function buildEmail(kind: FormKind, values: FormValues) {
   const rows: [string, string][] = [
@@ -225,7 +238,7 @@ function buildEmail(kind: FormKind, values: FormValues) {
 }
 
 // ============================================
-// POST REQUEST
+// POST API
 // ============================================
 
 export async function POST(request: Request) {
@@ -280,7 +293,7 @@ export async function POST(request: Request) {
   };
 
   // ==========================================
-  // 3. FORM TYPE & SPAM VALIDATION
+  // 3. FORM TYPE & SPAM CHECK
   // ==========================================
 
   const kind = read("form");
@@ -324,11 +337,14 @@ export async function POST(request: Request) {
   }
 
   // ==========================================
-  // 4. FIELD VALIDATION
+  // 4. FORM FIELD VALIDATION
   // ==========================================
 
   const values = Object.fromEntries(
-    fieldNames[kind].map((field) => [field, read(field)]),
+    fieldNames[kind].map((field) => [
+      field,
+      read(field),
+    ]),
   ) as FormValues;
 
   const yesterday = new Date(
@@ -366,7 +382,7 @@ export async function POST(request: Request) {
   }
 
   // ==========================================
-  // 5. FILE UPLOAD VALIDATION
+  // 5. FILE UPLOAD
   // ==========================================
 
   let attachments:
@@ -452,7 +468,7 @@ export async function POST(request: Request) {
   // ==========================================
 
   const key = process.env.RESEND_API_KEY?.trim();
-console.log("RESEND_API_KEY:", key ? "present" : "missing");
+
   const to = (process.env.CONTACT_TO_EMAIL ?? "")
     .split(",")
     .map((address) => address.trim())
@@ -536,7 +552,7 @@ console.log("RESEND_API_KEY:", key ? "present" : "missing");
   }
 
   // ==========================================
-  // 9. SEND EMAIL THROUGH RESEND
+  // 9. RESEND EMAIL REQUEST
   // ==========================================
 
   try {
@@ -569,7 +585,7 @@ console.log("RESEND_API_KEY:", key ? "present" : "missing");
     });
 
     // ========================================
-    // 10. READ RESEND RESPONSE
+    // 10. RESEND RESPONSE
     // ========================================
 
     const responseText = await response.text();
@@ -632,7 +648,7 @@ console.log("RESEND_API_KEY:", key ? "present" : "missing");
     }
 
     // ========================================
-    // 11. SUCCESS
+    // 11. EMAIL SUCCESS
     // ========================================
 
     logInfo("EMAIL SENT SUCCESSFULLY", {
