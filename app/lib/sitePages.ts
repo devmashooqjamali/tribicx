@@ -272,7 +272,7 @@ export const sitePages: InfoPage[] = [
         heading: "Why Work With Us",
         paragraphs: [
           "At Tribicx you will work on real products for clients around the world, learn from experienced teammates and have room to grow. We value ownership, curiosity and clear communication.",
-          "We do not have open positions listed right now, but we are always happy to hear from talented people. Send your CV and portfolio through our contact page.",
+          "We do not have open positions listed right now, but we are always happy to hear from talented people. Send your CV and portfolio with the form on this page.",
         ],
         points: ["Remote-friendly culture", "Learning and growth budget", "Modern tools and tech stack", "Friendly, supportive team"],
       },
@@ -612,7 +612,7 @@ export const sitePages: InfoPage[] = [
           {
             heading: "About This Policy",
             paragraphs: [
-              "This policy explains what personal information Tribicx collects through this website, why we collect it and the choices you have. It applies to visitors and to people who contact us about a project.",
+              "This policy explains what personal information Tribicx collects through this website, why we collect it and the choices you have. It applies to visitors, to people who contact us about a project and to people who send us their CV.",
             ],
           },
           {
@@ -623,8 +623,9 @@ export const sitePages: InfoPage[] = [
             points: [
               "Your name and email address",
               "Your phone number, if you choose to add it",
-              "The service you are interested in and your message",
+              "The service you are interested in, your message and any file you attach",
               "The date, time and time zone you choose for a meeting",
+              "Your CV, the team you choose and the link you add, when you apply for a job",
             ],
           },
           {
@@ -641,6 +642,7 @@ export const sitePages: InfoPage[] = [
             points: [
               "To answer your message or arrange a meeting",
               "To prepare an estimate or proposal",
+              "To consider you for a role in our team, when you send us your CV",
               "To deliver the services you order",
               "To protect the website from spam and misuse",
             ],

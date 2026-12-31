@@ -3,13 +3,14 @@
 import { ChevronDown } from "lucide-react";
 import { maxLength } from "../lib/formRules";
 import { useFormSubmit } from "../lib/useFormSubmit";
+import FileInput from "./FileInput";
 import { Field, fieldClass, formClass, FormFooter, HiddenFields, inputProps } from "./FormParts";
 
 export default function ContactForm({ services }: { services: string[] }) {
   const { status, errors, message, formProps } = useFormSubmit("contact");
 
   return (
-    <form {...formProps} aria-labelledby="contact-title" className={formClass}>
+    <form {...formProps} encType="multipart/form-data" aria-labelledby="contact-title" className={formClass}>
       <HiddenFields kind="contact" />
       <h2 id="contact-title" className="text-[28px] font-semibold leading-tight tracking-[-0.02em]">
         Contact us
@@ -44,6 +45,9 @@ export default function ContactForm({ services }: { services: string[] }) {
         </Field>
         <Field label="Message" name="message" errors={errors} className="sm:col-span-2">
           <textarea {...inputProps("message", errors)} maxLength={maxLength.message} required className={`${fieldClass} min-h-[150px] resize-y py-3.5`} />
+        </Field>
+        <Field label="Project brief" name="file" errors={errors} optional className="sm:col-span-2">
+          <FileInput name="file" errors={errors} />
         </Field>
       </div>
 

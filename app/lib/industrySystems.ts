@@ -63,7 +63,7 @@ export const industrySystems: Record<string, IndustrySystem> = {
   },
   fintech: {
     hero: { title: "Fintech software development", text: "Tribicx builds payment products, wallets, trading tools and the back office that keeps them under control.", layout: "cover", photo: "fintech-charts", alt: "Two people discussing market charts on a laptop and a tablet", position: "object-[60%_50%]" },
-    sections: ["builds-cards", "showcase-dark", "problems-cards", "workflow", "approach", "standards", "work"],
+    sections: ["builds-cards", "problems-cards", "workflow", "approach", "standards"],
     phone: { app: "Wallet app", label: "Balance", value: "$8,426.30", note: "Updated just now", rows: [["Salary", "+ $3,200"], ["Card payment", "- $48.20"], ["Transfer", "- $150.00"]], button: "Send money" },
     buildsHeading: "Financial systems we build",
     builds: [
@@ -78,7 +78,7 @@ export const industrySystems: Record<string, IndustrySystem> = {
     standards: { heading: "Security planned from the first sprint", text: "These are the standards we design financial products around.", names: ["PCI DSS", "SOC 2", "ISO 27001", "NIST CSF", "GDPR", "OWASP Top 10"] },
   },
   education: {
-    hero: { title: "Education software development", text: "Tribicx builds learning platforms, course apps and student portals that students enjoy and teachers can run themselves.", layout: "stage", photo: "education-laptops", alt: "Teacher helping two students with a lesson on a laptop", position: "object-[50%_35%]" },
+    hero: { title: "Education software development", text: "Tribicx builds learning platforms, course apps and student portals that students enjoy and teachers can run themselves.", layout: "stage", photo: "education-online-class", alt: "Student talking to a teacher in an online class on a laptop", position: "object-[50%_35%]" },
     sections: ["problems-rows", "builds-dark", "workflow", "showcase-light", "standards", "approach"],
     phone: { app: "Student app", label: "Continue learning", value: "Lesson 7", note: "Fractions, 8 minutes left", rows: [["Lesson 6", "Done"], ["Quiz", "9 of 10"], ["Live class", "Thu 16:00"]], button: "Continue" },
     buildsHeading: "Learning systems we build",
@@ -94,7 +94,7 @@ export const industrySystems: Record<string, IndustrySystem> = {
     standards: { heading: "Safe and open for every student", text: "Learning software is used by all kinds of people, often by children. We build with that in mind.", names: ["WCAG 2.2", "GDPR", "OWASP Top 10", "Core Web Vitals", "App Store Guidelines", "Google Play Policies"] },
   },
   "real-estate": {
-    hero: { title: "Real estate software development", text: "Tribicx builds property platforms, agent CRMs and virtual tours that turn a view on the screen into a viewing.", layout: "split", photo: "real-estate-tablet", alt: "Estate agent showing a home to a couple on a tablet", position: "object-[55%_50%]" },
+    hero: { title: "Real estate software development", text: "Tribicx builds property platforms, agent CRMs and virtual tours that turn a view on the screen into a viewing.", layout: "split", photo: "real-estate-laptop", alt: "Adviser showing a client a house design on a laptop", position: "object-[45%_50%]" },
     sections: ["showcase-dark", "builds-list", "workflow", "problems-dark", "approach", "standards", "work"],
     phone: { app: "Property app", label: "Garden Avenue 31", value: "$420,000", note: "3 rooms, 96 m²", rows: [["Virtual tour", "Open"], ["Floor plan", "PDF"], ["Viewing", "Sat 11:00"]], button: "Book a viewing" },
     buildsHeading: "Property systems we build",
@@ -110,7 +110,7 @@ export const industrySystems: Record<string, IndustrySystem> = {
     standards: { heading: "Built to be found and trusted", text: "These are the standards we build property platforms around.", names: ["Core Web Vitals", "WCAG 2.2", "GDPR", "CCPA / CPRA", "OWASP Top 10", "SOC 2"] },
   },
   logistics: {
-    hero: { title: "Logistics software development", text: "Tribicx builds tracking, fleet, warehouse and delivery systems that replace phone calls and spreadsheets with one shared view.", layout: "cover", photo: "logistics-floor", alt: "Two warehouse workers checking a tablet, seen from above", position: "object-[40%_50%]" },
+    hero: { title: "Logistics software development", text: "Tribicx builds tracking, fleet, warehouse and delivery systems that replace phone calls and spreadsheets with one shared view.", layout: "cover", photo: "logistics-scanner", alt: "Warehouse worker scanning stock with a barcode scanner and a tablet", position: "max-lg:h-[440px]! object-[60%_50%]" },
     sections: ["showcase-light", "workflow", "builds-dark", "problems-side", "standards", "approach"],
     phone: { app: "Driver app", label: "Next stop", value: "Mill Street 4", note: "14 minutes away", rows: [["Parcel TX-2042", "Scanned"], ["Signature", "Required"], ["Stops left", "6"]], button: "Start navigation" },
     buildsHeading: "Logistics systems we build",
@@ -126,7 +126,7 @@ export const industrySystems: Record<string, IndustrySystem> = {
     standards: { heading: "Reliable enough for daily operations", text: "When the system stops, trucks stop. These are the standards we build around.", names: ["ISO 27001", "SOC 2", "NIST CSF", "OWASP Top 10", "GDPR", "Google Play Policies"] },
   },
   "travel-hospitality": {
-    hero: { title: "Travel and hospitality software development", text: "Tribicx builds booking engines, hotel systems and guest apps that bring direct bookings and less desk work.", layout: "cover", photo: "travel-traveler", alt: "Traveler checking a phone on the way to the gate", position: "object-[72%_50%] lg:object-[60%_30%]" },
+    hero: { title: "Travel and hospitality software development", text: "Tribicx builds booking engines, hotel systems and guest apps that bring direct bookings and less desk work.", layout: "cover", photo: "travel-booking", alt: "Person choosing a place to stay on a booking site with a map", position: "object-[60%_30%]" },
     sections: ["builds-cards", "workflow", "showcase-light", "problems-dark", "approach", "standards"],
     phone: { app: "Guest app", label: "Your stay", value: "Sea view 102", note: "Wed to Sun, 4 nights", rows: [["Check-in", "Online"], ["Breakfast", "Included"], ["Late checkout", "Add"]], button: "Open room key" },
     buildsHeading: "Travel systems we build",
@@ -142,7 +142,7 @@ export const industrySystems: Record<string, IndustrySystem> = {
     standards: { heading: "Ready for guests from anywhere", text: "Travel products handle payments and personal data from many countries. We build around these standards.", names: ["PCI DSS", "GDPR", "CCPA / CPRA", "WCAG 2.2", "Core Web Vitals", "OWASP Top 10"] },
   },
   "fitness-wellness": {
-    hero: { title: "Fitness and wellness app development", text: "Tribicx builds workout, nutrition and coaching apps, and the systems studios and coaches use to run them.", layout: "split", photo: "fitness-watch", alt: "Man checking his smartwatch and phone after a workout", position: "object-[45%_50%]" },
+    hero: { title: "Fitness and wellness app development", text: "Tribicx builds workout, nutrition and coaching apps, and the systems studios and coaches use to run them.", layout: "split", photo: "fitness-app", alt: "Coach following a boxing session in a training app on a phone", position: "object-[75%_50%]" },
     sections: ["workflow", "builds-list", "showcase-dark", "problems-cards", "standards", "approach", "work"],
     phone: { app: "Training app", label: "Today", value: "Upper body", note: "6 exercises, 35 minutes", rows: [["Warm-up", "Done"], ["Bench press", "3 x 10"], ["Streak", "12 days"]], button: "Start workout" },
     buildsHeading: "Fitness systems we build",
@@ -158,7 +158,7 @@ export const industrySystems: Record<string, IndustrySystem> = {
     standards: { heading: "Careful with personal health data", text: "Activity and body data are personal. We build around these standards and the rules of both app stores.", names: ["GDPR", "CCPA / CPRA", "OWASP Top 10", "WCAG 2.2", "App Store Guidelines", "Google Play Policies"] },
   },
   "startups-saas": {
-    hero: { title: "MVP and SaaS development for startups", text: "Tribicx takes founders from an idea to a working product: design, code, billing, hosting and the first release.", layout: "stage", photo: "startups-pitch", alt: "Founder presenting a startup idea to the team", position: "object-[50%_12%]" },
+    hero: { title: "MVP and SaaS development for startups", text: "Tribicx takes founders from an idea to a working product: design, code, billing, hosting and the first release.", layout: "stage", photo: "startups-dashboard", alt: "Founder showing the team a product dashboard on a screen", position: "object-[50%_35%]" },
     sections: ["workflow", "showcase-dark", "builds-cards", "problems-rows", "standards", "approach", "work"],
     phone: { app: "Your product", label: "New this week", value: "24 sign-ups", note: "Since the last release", rows: [["Trial started", "9"], ["Team invited", "5"], ["Feedback", "7 new"]], button: "Open dashboard" },
     buildsHeading: "What we build for founders",

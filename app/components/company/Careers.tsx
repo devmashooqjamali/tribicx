@@ -2,7 +2,8 @@ import { Compass, Laptop, MessagesSquare, Sprout } from "lucide-react";
 import Navbar from "../Navbar";
 import { h2 } from "../service/styles";
 import { h3, wrap } from "../industries/parts";
-import { Buttons, contact, Photo } from "./parts";
+import CareerForm from "../CareerForm";
+import { Buttons, Photo } from "./parts";
 
 /* Careers: people first. A row of tall photos under the title, the teams as large lines, and an open invitation. */
 
@@ -43,7 +44,7 @@ export default function Careers() {
           <p className="rise rise-2 mx-auto mt-7 max-w-[52ch] text-lg leading-relaxed text-black/75">
             Join a team of designers, developers and marketers who love building products that matter.
           </p>
-          <Buttons light className="rise rise-3 mt-9 justify-center" actions={[{ label: "Send Your CV", href: contact }]} />
+          <Buttons light className="rise rise-3 mt-9 justify-center" actions={[{ label: "Send Your CV", href: "#apply" }]} />
         </div>
         <div className="rise rise-4 mt-12 grid grid-cols-2 items-end gap-3 px-3 lg:mt-6 lg:grid-cols-4 lg:gap-5 lg:px-5">
           {strip.map((p, i) => (
@@ -84,28 +85,24 @@ export default function Careers() {
       </section>
 
       {/* Apply */}
-      <section id="apply" className="bg-white text-black">
-        <div className={wrap}>
-          <div className="grid gap-12 rounded-[32px] bg-[#0d7a76] p-8 text-white sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20 lg:p-20">
-            <div>
-              <h2 className={h2}>No open role today? Write to us anyway</h2>
-              <p className="mt-6 max-w-[46ch] text-lg leading-relaxed">
-                We do not have open positions listed right now, but we are always happy to hear from talented people. When something fits, we get in touch.
-              </p>
-              <Buttons solid className="mt-9" actions={[{ label: "Send Your CV", href: contact }]} />
-            </div>
-            <div>
-              <h3 className={h3}>What to send</h3>
-              <ol className="mt-5">
-                {apply.map((a) => (
-                  <li key={a.title} className="border-t border-white/30 py-5">
-                    <p className="text-lg font-semibold">{a.title}</p>
-                    <p className="mt-1 text-lg">{a.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
+      <section id="apply" className="bg-[#0d7a76] text-white">
+        <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20`}>
+          <div>
+            <h2 className={h2}>No open role today? Write to us anyway</h2>
+            <p className="mt-6 max-w-[46ch] text-lg leading-relaxed">
+              We do not have open positions listed right now, but we are always happy to hear from talented people. When something fits, we get in touch.
+            </p>
+            <h3 className={`mt-12 ${h3}`}>What to send</h3>
+            <ol className="mt-5">
+              {apply.map((a) => (
+                <li key={a.title} className="border-t border-white/30 py-5">
+                  <p className="text-lg font-semibold">{a.title}</p>
+                  <p className="mt-1 text-lg">{a.text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
+          <CareerForm />
         </div>
       </section>
     </>

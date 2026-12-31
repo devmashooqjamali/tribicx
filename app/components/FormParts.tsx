@@ -1,7 +1,7 @@
 import { TRAP_FIELD, type FormErrors, type FormKind } from "../lib/formRules";
 import type { FormStatus } from "../lib/useFormSubmit";
 
-/** Shared look of the contact and meeting forms: a white card on the dark hero */
+/** Shared look of the forms: a white card on a dark or teal background */
 export const formClass = "rounded-[24px] bg-white p-6 text-black sm:p-8 lg:p-10";
 
 /** Shared look of the inputs */

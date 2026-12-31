@@ -1,13 +1,15 @@
-import { checkForm, fieldNames, TRAP_FIELD, type FormKind, type FormValues } from "../../lib/formRules";
+import { checkFile, checkForm, fieldNames, FILE_MAX_BYTES, fileField, TRAP_FIELD, type FormKind, type FormValues } from "../../lib/formRules";
 import { contactServices } from "../../lib/servicePages";
 
-// Receives the contact and meeting forms and emails them to the team through Resend.
+// Receives the contact, meeting and career forms and emails them to the team through Resend.
 // Needs RESEND_API_KEY and CONTACT_TO_EMAIL (several addresses can be separated by commas).
 // CONTACT_FROM_EMAIL must be on a domain verified in Resend. Without it Resend's test sender is used,
 // which only delivers to the address of the Resend account itself.
 
 const TEST_SENDER = "Tribicx Website <onboarding@resend.dev>";
 const MAX_BODY = 64 * 1024;
+// The contact and career forms can also carry a file
+const MAX_BODY_WITH_FILE = FILE_MAX_BYTES + MAX_BODY;
 
 const SEND_FAILED = "Sorry, your message could not be sent. Please try again later.";
 
@@ -27,6 +29,13 @@ function isOverLimit(visitor: string) {
   return false;
 }
 
+/** The first bytes show what a file really is, whatever its name says */
+function isPdfOrWord(name: string, file: Buffer) {
+  if (/\.pdf$/i.test(name)) return file.subarray(0, 1024).includes("%PDF-");
+  if (/\.docx$/i.test(name)) return file.subarray(0, 4).equals(Buffer.from([0x50, 0x4b, 3, 4])) && file.includes("word/");
+  return file.subarray(0, 4).equals(Buffer.from([0xd0, 0xcf, 0x11, 0xe0]));
+}
+
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
@@ -40,6 +49,8 @@ function buildEmail(kind: FormKind, values: FormValues) {
   ];
   if (kind === "contact") {
     rows.push(["Service", values.service]);
+  } else if (kind === "career") {
+    rows.push(["Team", values.team], ["Link", values.link || "Not given"]);
   } else {
     const day = new Date(`${values.date}T00:00:00Z`).toLocaleDateString("en-GB", {
       weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
@@ -47,9 +58,10 @@ function buildEmail(kind: FormKind, values: FormValues) {
     rows.push(["Date", day], ["Time", `${values.time} (${values.timezone || "time zone unknown"})`]);
   }
   rows.push(["Message", values.message || "Not given"]);
+  if (values.file) rows.push([kind === "career" ? "CV" : "File", `${values.file} (attached)`]);
 
-  const title = kind === "contact" ? "New contact message" : "New meeting request";
-  const about = kind === "contact" ? values.service : `${values.date} ${values.time}`;
+  const title = { contact: "New contact message", meeting: "New meeting request", career: "New CV" }[kind];
+  const about = { contact: values.service, meeting: `${values.date} ${values.time}`, career: values.team }[kind];
   const cells = rows
     .map(
       ([label, value]) =>
@@ -70,8 +82,9 @@ function buildEmail(kind: FormKind, values: FormValues) {
 }
 
 export async function POST(request: Request) {
-  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) {
-    return Response.json({ message: "Your message is too long." }, { status: 413 });
+  const length = Number(request.headers.get("content-length") ?? 0);
+  if (length > MAX_BODY_WITH_FILE) {
+    return Response.json({ message: "Your message or file is too large." }, { status: 413 });
   }
 
   let data: FormData;
@@ -87,8 +100,11 @@ export async function POST(request: Request) {
   };
 
   const kind = read("form");
-  if ((kind !== "contact" && kind !== "meeting") || read(TRAP_FIELD)) {
+  if ((kind !== "contact" && kind !== "meeting" && kind !== "career") || read(TRAP_FIELD)) {
     return Response.json({ message: SEND_FAILED }, { status: 400 });
+  }
+  if (!fileField[kind] && length > MAX_BODY) {
+    return Response.json({ message: "Your message is too long." }, { status: 413 });
   }
 
   const values: FormValues = Object.fromEntries(fieldNames[kind].map((field) => [field, read(field)]));
@@ -97,6 +113,25 @@ export async function POST(request: Request) {
   const errors = checkForm(kind, values, yesterday);
   if (kind === "contact" && !errors.service && !contactServices.includes(values.service)) {
     errors.service = "Please choose a service from the list.";
+  }
+  let attachments: { filename: string; content: string }[] | undefined;
+  const upload = fileField[kind];
+  if (upload) {
+    const sent = data.get(upload.name);
+    // The browser sends an empty file when nothing was chosen
+    const file = sent instanceof File && sent.name ? sent : null;
+    const problem = checkFile(file, upload.required);
+    if (problem) {
+      errors[upload.name] = problem;
+    } else if (file) {
+      const content = Buffer.from(await file.arrayBuffer());
+      if (isPdfOrWord(file.name, content)) {
+        values.file = file.name.replace(/[^\p{L}\p{N} ._()-]/gu, "_").slice(-120);
+        attachments = [{ filename: values.file, content: content.toString("base64") }];
+      } else {
+        errors[upload.name] = "This file could not be read. Please upload a PDF or Word file.";
+      }
+    }
   }
   if (Object.keys(errors).length > 0) return Response.json({ errors }, { status: 422 });
 
@@ -127,8 +162,9 @@ export async function POST(request: Request) {
         to,
         reply_to: values.email,
         ...buildEmail(kind, values),
+        attachments,
       }),
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.timeout(attachments ? 30_000 : 10_000),
     });
     if (!response.ok) {
       // Resend explains the reason (for example an unverified domain); it belongs in the log, not on the page

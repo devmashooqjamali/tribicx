@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { checkForm, toDateValue, type FormErrors, type FormKind, type FormValues } from "./formRules";
+import { checkFile, checkForm, fileField, toDateValue, type FormErrors, type FormKind, type FormValues } from "./formRules";
 
 export type FormStatus = "idle" | "sending" | "sent" | "error";
 
@@ -36,6 +36,12 @@ export function useFormSubmit(kind: FormKind) {
     const found = checkForm(kind, values, toDateValue(new Date()));
     if (kind === "meeting" && !found.date && !found.time && new Date(`${values.date}T${values.time}`) < new Date()) {
       found.time = "This time has already passed. Please choose a later one.";
+    }
+    const upload = fileField[kind];
+    if (upload) {
+      const file = data.get(upload.name);
+      const problem = checkFile(file instanceof File ? file : null, upload.required);
+      if (problem) found[upload.name] = problem;
     }
     if (Object.keys(found).length > 0) return showErrors(form, found);
 
