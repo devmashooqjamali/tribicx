@@ -6,13 +6,6 @@ import { Buttons, contact, meeting } from "./parts";
 
 /* Process: how a project runs, with the shared board drawn in the middle. The questions are in sitePages.ts. */
 
-const facts = [
-  { value: "6 stages", label: "From first call to growth" },
-  { value: "2 weeks", label: "Between working demos" },
-  { value: "1 contact", label: "A project manager who knows it all" },
-  { value: "100%", label: "Of the code and designs are yours" },
-];
-
 const problems = [
   { title: "The price keeps growing", text: "We write down every feature, screen and limit before work begins. New ideas get their own estimate, and you decide." },
   { title: "Nobody knows how far the work is", text: "You follow a shared board and open a working demo every two weeks." },
@@ -104,7 +97,6 @@ export default function Process() {
         photo="company/process-board"
         alt="Two colleagues planning a project with sticky notes on a wall"
         position="max-lg:h-[440px]! object-[60%_50%]"
-        facts={facts}
       >
         <Buttons className="rise rise-3 mt-9" actions={[{ label: "Start Your Project", href: contact }, meeting]} />
       </PageHero>

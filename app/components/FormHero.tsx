@@ -15,12 +15,6 @@ type Props = {
 
 /** Top of a page whose job is a form: the title and reasons on the left, the form on the right. */
 export default function FormHero({ tone, title, intro, children, formId, form }: Props) {
-    const key = process.env.RESEND_API_KEY?.trim();
-console.log("Resend API Key:", key ? "Available" : "Not Available");
-const isKeyAvailable = !!key;
-console.log("Is Resend API Key available?", isKeyAvailable);
-console.log("Resend API Key value:", key);
-console.log("Resend API Key length:", form);
   return (
     <section className="relative overflow-hidden text-white" style={{ background: backgrounds[tone] }}>
       <Navbar theme="transparent" />

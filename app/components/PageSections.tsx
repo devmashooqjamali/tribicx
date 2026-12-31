@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, type LucideIcon } from "lucide-react";
-import { projects } from "../lib/projects";
 import Navbar from "./Navbar";
 import { darkBg, ease, h2 } from "./service/styles";
 import { Backdrop, backdropPad, h1, h3, Photo, wrap } from "./industries/parts";
@@ -9,13 +8,6 @@ import { Backdrop, backdropPad, h1, h3, Photo, wrap } from "./industries/parts";
 /* The sections that the industry pages and the company pages share. They only hold the look; each page brings its own text. */
 
 export type Item = { title: string; text: string };
-
-const pageFacts = [
-  { value: "50+", label: "Growing brands trust us" },
-  { value: String(projects.length), label: "Projects in our portfolio" },
-  { value: "2 weeks", label: "Between working demos" },
-  { value: "1 team", label: "For design, code and launch" },
-];
 
 type HeroProps = {
   title: string;
@@ -25,13 +17,12 @@ type HeroProps = {
   alt: string;
   /** Extra classes for the photo, such as its position */
   position?: string;
-  facts?: { value: string; label: string }[];
   /** The buttons */
   children: ReactNode;
 };
 
-/** Dark hero with a photo that fades into the text on the left, and four facts below */
-export function PageHero({ title, text, photo, alt, position, facts = pageFacts, children }: HeroProps) {
+/** Dark hero with a photo that fades into the text on the left */
+export function PageHero({ title, text, photo, alt, position, children }: HeroProps) {
   return (
     <section data-no-reveal className="bg-[#041111] text-white">
       <div className="relative isolate flex min-h-[640px] flex-col overflow-hidden lg:min-h-[760px]">
@@ -45,14 +36,6 @@ export function PageHero({ title, text, photo, alt, position, facts = pageFacts,
           {children}
         </div>
       </div>
-      <dl className="container-x grid grid-cols-2 gap-y-8 py-10 text-white lg:grid-cols-4 lg:py-14">
-        {facts.map((f) => (
-          <div key={f.label} className="flex flex-col-reverse justify-end gap-1.5 pr-4">
-            <dt className="text-base text-white/75">{f.label}</dt>
-            <dd className="text-[32px] font-semibold leading-none tracking-[-0.03em] lg:text-[48px]">{f.value}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

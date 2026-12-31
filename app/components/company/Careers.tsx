@@ -1,4 +1,3 @@
-import { projects } from "../../lib/projects";
 import CareerForm from "../CareerForm";
 import Faq from "../Faq";
 import { Journey, Offers, PageHero, SideList } from "../PageSections";
@@ -7,13 +6,6 @@ import { h3, wrap } from "../industries/parts";
 import { Buttons, Photo } from "./parts";
 
 /* Careers: what it is like here, the teams, how to join, and the form. */
-
-const facts = [
-  { value: "4 teams", label: "Engineering, design, marketing, projects" },
-  { value: String(projects.length), label: "Projects in our portfolio" },
-  { value: "Remote", label: "Friendly way of working" },
-  { value: "Karachi", label: "Where the team is based" },
-];
 
 const strip = [
   { name: "about-office", alt: "Developers at their desks in a bright office", position: "" },
@@ -63,7 +55,6 @@ export default function Careers() {
         photo="company/careers-developer"
         alt="Developer working on code at two monitors"
         position="object-[80%_50%]"
-        facts={facts}
       >
         <Buttons className="rise rise-3 mt-9" actions={[{ label: "Send Your CV", href: "#apply" }]} />
       </PageHero>

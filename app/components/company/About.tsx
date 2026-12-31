@@ -1,9 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Handshake, KeyRound, Lightbulb, ShieldCheck, Sprout, Target } from "lucide-react";
-import { industriesMenu } from "../../lib/navMenus";
-import { projects } from "../../lib/projects";
-import { servicePages } from "../../lib/servicePages";
 import AutoplayVideo from "../AutoplayVideo";
 import { PageHero } from "../PageSections";
 import { h2 } from "../service/styles";
@@ -13,15 +10,7 @@ import { Buttons, contact, meeting, Photo } from "./parts";
 import WorldMap from "./WorldMap";
 import ValuePanels, { type Value } from "./ValuePanels";
 
-/* About: the hero of the other pages, then sections with a design of their own: photo panels, beliefs over a video, large industry names, a map of our clients and the process as a wheel that lights up as you scroll. */
-
-// Figures we can stand behind: the claim on the home page and counts from the site's own data
-const figures = [
-  { value: "50+", label: "Growing brands trust us" },
-  { value: String(projects.length), label: "Projects in our portfolio" },
-  { value: String(servicePages.length), label: "Services under one roof" },
-  { value: "2 weeks", label: "Between working demos" },
-];
+/* About: the hero of the other pages, then sections with a design of their own: photo panels, beliefs over a video, a map of our clients and the process as a wheel that lights up as you scroll. */
 
 const values: Value[] = [
   { name: "Curiosity", title: "Ask before we build", text: "We learn your goals, users and limits before anyone opens a design file. Good questions at the start save weeks later.", photo: "process-board", position: "object-[62%_50%]" },
@@ -50,7 +39,6 @@ export default function About() {
         photo="company/about-office"
         alt="Developers working at their desks in an office"
         position="max-lg:h-[440px]! object-[60%_50%]"
-        facts={figures}
       >
         <Buttons className="rise rise-3 mt-9" actions={[{ label: "Start Your Project", href: contact }, meeting]} />
       </PageHero>
@@ -93,23 +81,6 @@ export default function About() {
                   <h3 className="mt-8 text-[26px] font-semibold leading-tight tracking-[-0.025em] lg:mt-14 lg:text-[30px]">{title}</h3>
                   <p className="mt-3 text-lg leading-relaxed text-white/85">{text}</p>
                 </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Industries, as large names in one running text */}
-      <section className="bg-[#0d7a76] text-white">
-        <div className={wrap}>
-          <h2 className="text-xl font-medium lg:text-2xl">Industries we know well</h2>
-          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 lg:mt-12 lg:gap-x-12 lg:gap-y-5">
-            {industriesMenu.items.map(({ title, href, icon: Icon }) => (
-              <li key={title}>
-                <Link href={href} className="group inline-flex items-center gap-3 rounded-lg text-[30px] font-semibold leading-tight tracking-[-0.035em] transition-colors duration-300 hover:text-[#8ff6f4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-[44px] lg:gap-5 lg:text-[64px]">
-                  <Icon strokeWidth={1.5} aria-hidden="true" className="h-7 w-7 shrink-0 text-[#8ff6f4] transition-transform duration-300 group-hover:-rotate-12 lg:h-12 lg:w-12" />
-                  {title}
-                </Link>
               </li>
             ))}
           </ul>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#0F1115"/>
+  <!-- Top teal pixel square -->
+  <rect x="199" y="85" width="55" height="55" fill="#00A3A3"/>
+  <!-- Left teal pixel square -->
+  <rect x="144" y="140" width="55" height="55" fill="#00A3A3"/>
+  <!-- Right horizontal arm -->
+  <rect x="254" y="140" width="114" height="55" fill="#FFFFFF"/>
+  <!-- Vertical stem and curved bottom foot -->
+  <path d="M 199 195 H 254 V 371 H 368 V 426 H 254 A 55 55 0 0 1 199 371 Z" fill="#FFFFFF"/>
+</svg>

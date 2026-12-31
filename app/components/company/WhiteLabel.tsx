@@ -1,17 +1,9 @@
 import { BadgeCheck, EyeOff, FileLock2, KeyRound, Tag, UserRound } from "lucide-react";
-import { servicePages } from "../../lib/servicePages";
 import Faq from "../Faq";
 import { IconGrid, NumberedSteps, Offers, PageHero, ShowcaseSection, SideList } from "../PageSections";
 import { Buttons, contact, meeting } from "./parts";
 
 /* White label: what an agency gains, and who does what, side by side. */
-
-const facts = [
-  { value: "48 hours", label: "To a partner price and timeline" },
-  { value: String(servicePages.length), label: "Services you can offer" },
-  { value: "1 contact", label: "A partner manager for your team" },
-  { value: "NDA", label: "Signed before you share details" },
-];
 
 const problems = [
   { title: "You say no to projects you could win", text: "A client asks for an app or an AI feature and nobody in your team builds them. With us behind you, the answer can be yes." },
@@ -67,7 +59,6 @@ export default function WhiteLabel() {
         photo="company/white-label-team"
         alt="Four colleagues looking at the same screen in an office"
         position="max-lg:h-[440px]! object-[70%_50%]"
-        facts={facts}
       >
         <Buttons className="rise rise-3 mt-9" actions={[{ label: "Become a Partner", href: contact }, meeting]} />
       </PageHero>

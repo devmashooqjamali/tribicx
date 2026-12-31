@@ -27,8 +27,6 @@ const faqs = [
 ];
 
 export default function ScheduleMeetingPage() {
-    const key = process.env.RESEND_API_KEY?.trim();
-console.log("Resend API Key:", key ? "Available" : "Not Available");
   return (
     <>
       <main>

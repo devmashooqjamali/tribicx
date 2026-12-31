@@ -12,13 +12,6 @@ import { Buttons, contact, meeting, Photo } from "./parts";
 
 /* Accelerator: what a founder gets, from the idea to the first users. */
 
-const facts = [
-  { value: "8-12 weeks", label: "For most first versions" },
-  { value: "2 weeks", label: "Between working demos" },
-  { value: "4 stages", label: "From idea to first users" },
-  { value: "100%", label: "Of the code is yours" },
-];
-
 const problems = [
   { title: "The list of features never ends", text: "We help you cut the idea down to the few features that prove it works, and put the rest in order for later." },
   { title: "Investors want to see something", text: "You get a clickable prototype early, and then a product you can open in the meeting." },
@@ -70,7 +63,6 @@ export default function Accelerator() {
         photo="company/accelerator-code"
         alt="Two developers looking at code on a monitor"
         position="max-lg:h-[440px]! object-[55%_50%]"
-        facts={facts}
       >
         <Buttons className="rise rise-3 mt-9" actions={[{ label: "Start Your Project", href: contact }, meeting]} />
       </PageHero>

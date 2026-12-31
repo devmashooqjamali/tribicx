@@ -27,14 +27,62 @@ const videos: VideoTestimonial[] = [
   { name: "Client 2", video: "/assets/video/client-review-2.mp4?v=3", poster: "/assets/video/client-review-2.jpg?v=3" },
 ];
 
-const reviewText =
-  "Tribicx was brilliant! Their exceptional communication and flexibility made the entire experience seamless .....";
-
+// `avatar` is the flag of the client's country. Heiston (Turkey) is left out until its own review text arrives: the one received was the same as PawPal's.
 const reviews: Review[] = [
-  { name: "Joseph Todd", role: "Founder Nounce.ai", text: reviewText },
-  { name: "Joseph Todd", role: "Founder Nounce.ai", text: reviewText },
-  { name: "Joseph Todd", role: "Founder Nounce.ai", text: reviewText },
-  { name: "Joseph Todd", role: "Founder Nounce.ai", text: reviewText },
+  {
+    name: "Sunraysia Supplements",
+    role: "Australia",
+    avatar: "/assets/img/flags/au.svg",
+    text: "We’re extremely happy with Tribicx’s work on our website. The team delivered a modern, professional site with great attention to detail and excellent support throughout. We highly recommend Tribicx for quality web design and development. Thank you, Team Tribicx!",
+  },
+  {
+    name: "Global Select",
+    role: "Portugal",
+    avatar: "/assets/img/flags/pt.svg",
+    text: "A comprehensive digital solution designed to simplify business operations, enhance user experience and streamline everyday workflows. Built with secure, scalable and intuitive tools for better performance, helping businesses work smarter, faster and more efficiently.",
+  },
+  {
+    name: "Pet AI Coach",
+    role: "Saudi Arabia",
+    avatar: "/assets/img/flags/sa.svg",
+    text: "Working with Tribicx on our AI pet care app was an excellent experience. Their team transformed our vision into a stunning, high-performing mobile application featuring our AI assistant PewGen. With smooth communication, technical expertise and timely delivery, I highly recommend Tribicx for end-to-end software development.",
+  },
+  {
+    name: "PawPal",
+    role: "England",
+    avatar: "/assets/img/flags/gb.svg",
+    text: "The Tribicx team exceeded all our expectations by building a top-tier website tailored to our exact business needs. Their deep technical expertise and seamless communication resulted in a sleek, fast and easy-to-manage platform that our clients love using.",
+  },
+  {
+    name: "Lunar Solar",
+    role: "Paris, France",
+    avatar: "/assets/img/flags/fr.svg",
+    text: "Tribicx did an excellent job designing our Lunar Solar website. The final result looks professional and perfectly matches our vision. We’re extremely happy with the quality of work and overall experience. Highly recommended!",
+  },
+  {
+    name: "I Have The Power",
+    role: "Switzerland",
+    avatar: "/assets/img/flags/ch.svg",
+    text: "Always available to help, with excellent WordPress knowledge and great communication. Patient with our requests and highly professional throughout the project. Excellent service, and we hope to work with Tribicx again soon.",
+  },
+  {
+    name: "GoRun Fitness",
+    role: "Bahrain",
+    avatar: "/assets/img/flags/bh.svg",
+    text: "Working with Tribicx on our AI fitness app was an exceptional experience from start to finish. Their team took full ownership of both design and development, turning our vision into a visually stunning, reliable and high-performing mobile application. Communication was smooth, every feature was built with great technical expertise and all deadlines were met seamlessly. I highly appreciate their dedication and strongly recommend Tribicx for end-to-end software development services.",
+  },
+  {
+    name: "Mapalu",
+    role: "Qatar",
+    avatar: "/assets/img/flags/qa.svg",
+    text: "We’re extremely happy with the Mapalu Inventory platform. Tribicx did a fantastic job creating a clean, user-friendly and efficient system that has made managing our inventory much easier. Everything feels well organized, fast and reliable. Highly recommended!",
+  },
+  {
+    name: "TradEdge",
+    role: "United States",
+    avatar: "/assets/img/flags/us.svg",
+    text: "Working with Tribicx was a great experience from start to finish. Their team understood our vision and delivered a professional, high-quality solution. Communication was smooth and every detail was handled with care. They demonstrated excellent technical expertise and a strong commitment to quality. I truly appreciate their dedication and would highly recommend Tribicx to any business looking for reliable software development services.",
+  },
 ];
 
 const cardShape =
@@ -175,7 +223,20 @@ function StoryCard() {
   );
 }
 
+/** Shows four lines of the review. "See more" appears only when the text is longer than that. */
 function ReviewCard({ review }: { review: Review }) {
+  const [open, setOpen] = useState(false);
+  const [long, setLong] = useState(false);
+  const textRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el || open) return;
+    const observer = new ResizeObserver(() => setLong(el.scrollHeight > el.clientHeight + 1));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [open]);
+
   const initials = review.name
     .split(" ")
     .map((w) => w[0])
@@ -185,7 +246,7 @@ function ReviewCard({ review }: { review: Review }) {
     <li className="w-[340px] shrink-0 rounded-2xl border border-black/10 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] md:w-[435px]">
       <div className="flex items-center gap-3">
         {review.avatar ? (
-          <Image src={review.avatar} alt={review.name} width={56} height={56} className="h-14 w-14 rounded-full object-cover" />
+          <Image src={review.avatar} loading="eager" alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-full border border-black/10 object-cover" />
         ) : (
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#0d7a76] text-lg font-semibold text-white">
             {initials}
@@ -196,7 +257,22 @@ function ReviewCard({ review }: { review: Review }) {
           <p className="text-base text-black/70">{review.role}</p>
         </div>
       </div>
-      <p className="mt-6 text-base leading-relaxed text-black/80">{review.text}</p>
+      <p ref={textRef} className={`mt-4 min-h-[4lh] text-base leading-relaxed text-black/80 ${open ? "" : "line-clamp-4"}`}>
+        {review.text}
+      </p>
+      <div className="mt-2 h-6">
+        {long && (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-label={`${open ? "See less" : "See more"} of the ${review.name} review`}
+            onClick={() => setOpen(!open)}
+            className="cursor-pointer text-base font-semibold leading-6 text-[#0d7a76] hover:underline"
+          >
+            {open ? "See less" : "See more"}
+          </button>
+        )}
+      </div>
     </li>
   );
 }
@@ -230,9 +306,9 @@ export default function Testimonials() {
         </div>
       </div>
 
-      {/* Written reviews: full-width row that scrolls on its own */}
+      {/* Written reviews: full-width row that scrolls on its own and stops while a review is open */}
       <div className="marquee-pause mt-10 pb-12 lg:pb-16">
-        <ul className="marquee-track marquee-left flex w-max gap-7 py-2">
+        <ul className="marquee-track marquee-left flex w-max items-start gap-7 py-2 [animation-duration:90s]! has-[[aria-expanded=true]]:[animation-play-state:paused]!">
           {[...reviews, ...reviews].map((review, i) => (
             <ReviewCard key={i} review={review} />
           ))}

@@ -1,28 +1,13 @@
 import Image from "next/image";
-import CountUp from "../CountUp";
 import type { ServiceView } from "../ServicePageView";
 import { darkBg, h2, pad, section } from "./styles";
 
 type Props = { view: ServiceView; variant: "centered" | "panel" | "split" | "statement" | "band" };
 
-/** Figures, or who the service is for on pages that have no figures */
+/** Who the service is for. Nothing on pages that do not say. */
 function Facts({ view, dark = false, className = "" }: { view: ServiceView; dark?: boolean; className?: string }) {
-  const { stats, audience } = view.overview;
+  const { audience } = view.overview;
   const line = dark ? "border-white/20" : "border-black/12";
-  if (stats) {
-    return (
-      <dl className={`grid grid-cols-2 gap-x-6 gap-y-8 ${className}`}>
-        {stats.map((s) => (
-          <div key={s.label} className={`flex flex-col-reverse justify-end border-t pt-5 ${line}`}>
-            <dt className={`mt-2 text-base ${dark ? "text-white/70" : "text-black/65"}`}>{s.label}</dt>
-            <dd className={`text-[40px] font-semibold leading-none tracking-[-0.03em] tabular-nums lg:text-[52px] ${dark ? "text-accent" : "text-[#0b5f5c]"}`}>
-              <CountUp value={s.value} />
-            </dd>
-          </div>
-        ))}
-      </dl>
-    );
-  }
   if (!audience?.length) return null;
   return (
     <ul className={`grid gap-6 ${className}`}>
@@ -45,7 +30,7 @@ export default function Overview({ view, variant }: Props) {
         <div className={`container-x text-center ${pad}`}>
           <h2 className={`mx-auto max-w-[18ch] ${h2}`}>{heading}</h2>
           <p className="mx-auto mt-7 max-w-[60ch] text-lg leading-relaxed text-black/70 lg:text-[22px]">{text}</p>
-          <Facts view={view} className={`mt-14 lg:mt-20 ${view.overview.stats ? "lg:grid-cols-4" : "sm:grid-cols-3"}`} />
+          <Facts view={view} className="mt-14 sm:grid-cols-3 lg:mt-20" />
         </div>
       </section>
     );
@@ -87,7 +72,7 @@ export default function Overview({ view, variant }: Props) {
   }
 
   if (variant === "panel") {
-    const facts = view.overview.stats || view.overview.audience?.length;
+    const facts = view.overview.audience?.length;
     return (
       <section id="overview" className={`${section} bg-white`}>
         <div className={`container-x ${pad}`}>

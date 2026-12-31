@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: "Tribicx",
   description:
     "Tribicx is a full-service digital agency helping brands grow through high performance web applications, intuitive design, and custom software solutions.",
+  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

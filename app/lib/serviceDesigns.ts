@@ -22,8 +22,6 @@ export type ServiceDesign = {
     frame?: "selection" | "artboard";
   };
   order: SectionId[];
-  /** Show the figures (brands served, projects) in the overview */
-  stats?: boolean;
   overview: "classic" | "centered" | "panel" | "split" | "statement" | "band";
   challenges: "photo" | "cards" | "columns" | "split" | "compare";
   offer: "rows" | "bento" | "quad" | "dark" | "photo";
@@ -38,7 +36,6 @@ export type ServiceDesign = {
 export const classicDesign: ServiceDesign = {
   hero: { tone: "dark", links: "row" },
   order: ["overview", "challenges", "offer", "features", "process", "tech", "standards", "work", "faqs"],
-  stats: true,
   overview: "classic",
   challenges: "photo",
   offer: "rows",
@@ -53,7 +50,6 @@ const designs: Record<string, ServiceDesign> = {
   "web-development": {
     hero: { tone: "light", links: "cards" },
     order: ["overview", "offer", "work", "features", "challenges", "process", "tech", "standards", "faqs"],
-    stats: true,
     overview: "centered", challenges: "split", offer: "quad", features: "dark", process: "row",
     tech: "wall", standards: "list", faqs: "centered",
   },
@@ -78,7 +74,6 @@ const designs: Record<string, ServiceDesign> = {
   "erp-systems": {
     hero: { tone: "grid", links: "cards" },
     order: ["overview", "features", "challenges", "offer", "process", "work", "banner", "standards", "tech", "faqs"],
-    stats: true,
     overview: "split", challenges: "photo", offer: "bento", features: "columns", process: "row",
     tech: "pills", standards: "panel", faqs: "side",
   },
@@ -103,7 +98,6 @@ const designs: Record<string, ServiceDesign> = {
   "devops-consulting": {
     hero: { tone: "dark", links: "row" },
     order: ["overview", "challenges", "features", "offer", "process", "tech", "work", "standards", "faqs"],
-    stats: true,
     overview: "classic", challenges: "photo", offer: "photo", features: "ruled", process: "list",
     tech: "sentence", standards: "cards", faqs: "side",
   },
@@ -116,7 +110,6 @@ const designs: Record<string, ServiceDesign> = {
   "ecommerce-development": {
     hero: { tone: "light", links: "pills" },
     order: ["offer", "challenges", "overview", "features", "process", "tech", "standards", "work", "faqs"],
-    stats: true,
     overview: "split", challenges: "columns", offer: "bento", features: "ruled", process: "row",
     tech: "marquee", standards: "panel", faqs: "open",
   },

@@ -3,10 +3,8 @@ import ServicePageView, { type ServiceView } from "../../components/ServicePageV
 import { serviceLanding } from "../../lib/details/landing";
 import { servicePhotos } from "../../lib/servicePhotos";
 import { serviceCopy } from "../../lib/serviceCopy";
-import { serviceDesign } from "../../lib/serviceDesigns";
 import { serviceDetails } from "../../lib/details/services";
 import { infoRoute } from "../../lib/infoRoute";
-import { projects } from "../../lib/projects";
 import { serviceMenu } from "../../lib/serviceMenu";
 import { findServicePage, servicePages, type ServicePage } from "../../lib/servicePages";
 import { workFor } from "../../lib/serviceWork";
@@ -53,13 +51,6 @@ function toView(page: ServicePage): ServiceView {
     overview: {
       heading: copy?.overview ?? `Your trusted ${page.label.toLowerCase()} partner`,
       text: landing?.trust ?? serviceDetails[page.slug]?.overview ?? page.intro,
-      // Figures we can stand behind: the claim on the home page and counts from the site's own data
-      stats: !serviceDesign(page.slug).stats ? undefined : [
-        { value: "50+", label: "Growing brands served" },
-        { value: String(projects.length), label: "Projects in our portfolio" },
-        { value: String(offers.length), label: "Specialist services" },
-        { value: String(stack.length), label: "Core technologies" },
-      ].filter((s) => s.value !== "0"),
     },
     challenges: {
       heading: copy?.challenges ?? `${page.label} challenges we solve`,

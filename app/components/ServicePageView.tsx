@@ -2,7 +2,6 @@ import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Plus, type LucideIcon } from "lucide-react";
-import CountUp from "./CountUp";
 import CallToAction from "./CallToAction";
 import Footer from "./Footer";
 import ParallaxMedia from "./ParallaxMedia";
@@ -45,7 +44,7 @@ export type ServiceView = {
   /** The service's sub-services, listed in the hero */
   links: { name: string; text: string; href: string; current?: boolean }[];
   stack: string[];
-  overview: { heading: string; text: string; stats?: { value: string; label: string }[]; audience?: Point[] };
+  overview: { heading: string; text: string; audience?: Point[] };
   challenges: { heading: string; intro?: string; items: Point[] };
   offer: {
     heading: string;
@@ -106,21 +105,6 @@ export default function ServicePageView({ view }: { view: ServiceView }) {
               </p>
             </div>
 
-            {view.overview.stats && (
-              <dl className="mt-16 grid grid-cols-2 gap-y-10 border-t border-black/10 pt-10 lg:mt-24 lg:grid-cols-4">
-                {view.overview.stats.map((s) => (
-                  <div key={s.label} className="pr-6">
-                    <dt className="sr-only">{s.label}</dt>
-                    <dd>
-                      <span className="block text-[44px] font-semibold leading-none tracking-[-0.03em] text-[#0b5f5c] tabular-nums sm:text-[56px] lg:text-[64px]">
-                        <CountUp value={s.value} />
-                      </span>
-                      <span className="mt-3 block text-lg text-black/65">{s.label}</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            )}
 
             {view.overview.audience && view.overview.audience.length > 0 && (
               <div className="mt-16 lg:mt-24">
