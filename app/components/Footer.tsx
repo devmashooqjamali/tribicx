@@ -81,7 +81,7 @@ export default function Footer() {
               help businesses grow through smart design, innovative technology,
               and user-friendly experiences.
             </p>
-            <ContactNumbers className="mt-6 text-base text-white/90" />
+            <ContactNumbers callLinks={false} className="mt-6 text-base text-white/90" />
             <ul className="mt-6 flex gap-5">
               {socials.map((s) => (
                 <li key={s.label}>
