@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ContactForm from "../components/ContactForm";
+import ContactNumbers from "../components/ContactNumbers";
 import Faq from "../components/Faq";
 import Footer from "../components/Footer";
 import FormHero from "../components/FormHero";
@@ -42,8 +43,9 @@ export default function ContactPage() {
           <div className="mt-10 border-t border-white/20 pt-8 lg:mt-14">
             <p className="text-xl font-medium">Would you rather talk?</p>
             <p className="mt-2 max-w-[44ch] text-base leading-relaxed text-white/70">
-              Pick a day and time that suits you and go through your idea with our team.
+              Call or message us, or pick a day and time that suits you and go through your idea with our team.
             </p>
+            <ContactNumbers className="mt-4 text-lg" />
             <Link
               href="/schedule-meeting"
               className="mt-5 inline-flex items-center gap-2 font-medium text-accent underline-offset-[6px] hover:underline"

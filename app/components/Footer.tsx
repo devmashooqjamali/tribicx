@@ -4,6 +4,7 @@ import { BadgeCheck } from "lucide-react";
 import { siFacebook, siInstagram, siX } from "simple-icons";
 import { servicePages } from "../lib/servicePages";
 import { pageHref, pagesIn, type Section } from "../lib/sitePages";
+import ContactNumbers from "./ContactNumbers";
 
 // simple-icons no longer ships LinkedIn, so its path is kept here.
 const linkedinPath =
@@ -80,7 +81,8 @@ export default function Footer() {
               help businesses grow through smart design, innovative technology,
               and user-friendly experiences.
             </p>
-            <ul className="mt-8 flex gap-5">
+            <ContactNumbers className="mt-6 text-base text-white/90" />
+            <ul className="mt-6 flex gap-5">
               {socials.map((s) => (
                 <li key={s.label}>
                   <a href={s.href} target={s.href === "#" ? undefined : "_blank"} rel="noopener" aria-label={s.label} className="text-white transition-colors hover:text-accent">
