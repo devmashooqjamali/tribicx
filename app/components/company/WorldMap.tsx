@@ -10,25 +10,25 @@ import { h3, wrap } from "../industries/parts";
   `name` as written in app/lib/worldShapes.json, `at` is the longitude and latitude of its dot,
   `side` is where its label stands on the map, `flag` is a file in public/assets/img/flags.
   `tag` moves the label that far from the dot and draws a line to it, for places where dots are close together.
-  Bahrain is too small to have a shape, and the Gulf dots are set slightly apart so each one can be seen.
+  The Gulf dots are set slightly apart so each one can be seen.
   `open: true` is for a country where we take on projects but have no client yet; remove it once there is one.
   Shapes: Natural Earth (public domain), drawn in the Miller projection. The grey map is public/assets/img/company/world.svg.
 */
 
-type Country = { name: keyof typeof shapes | "Bahrain"; label?: string; mapLabel?: string; at: [number, number]; side: "left" | "right" | "above" | "below"; tag?: [number, number]; flag: string; work: string; href?: string; open?: boolean };
+type Country = { name: keyof typeof shapes; label?: string; mapLabel?: string; at: [number, number]; side: "left" | "right" | "above" | "below"; tag?: [number, number]; flag: string; work: string; href?: string; open?: boolean };
 
 const home: [number, number] = [67, 24.9];
 
 const countries: Country[] = [
   { name: "United States of America", label: "United States", at: [-98, 39], side: "left", flag: "us", work: "Trading signals app", href: "/portfolio/tradedge" },
-  { name: "United Kingdom", at: [-1.5, 52.6], side: "left", tag: [-70, -11], flag: "gb", work: "Website for PawPal" },
-  { name: "France", at: [2.4, 47.2], side: "left", tag: [-44, 1], flag: "fr", work: "Solar website with a savings calculator", href: "/portfolio/lunar-solar" },
-  { name: "Switzerland", at: [8.2, 46.8], side: "right", tag: [60, -2], flag: "ch", work: "Website for a personal growth brand", href: "/portfolio/i-have-the-power" },
-  { name: "Portugal", at: [-8, 39.6], side: "left", flag: "pt", work: "Online marketplace for everyday deals", href: "/portfolio/global-select" },
+  { name: "United Kingdom", at: [-1.5, 52.6], side: "left", tag: [-70, -11], flag: "gb", work: "Lunar Solar, PawPal and KajNow", href: "/portfolio/lunar-solar" },
+  { name: "France", at: [2.4, 47.2], side: "left", tag: [-44, 1], flag: "fr", work: "Online store for a handbag brand", href: "/portfolio/velin" },
+  { name: "Netherlands", at: [5.3, 52.2], side: "above", tag: [10, -36], flag: "nl", work: "Community support and donation platform" },
+  { name: "Switzerland", at: [8.2, 46.8], side: "right", tag: [60, -2], flag: "ch", work: "AI fitness app", href: "/portfolio/gorun-fitness" },
+  { name: "Portugal", at: [-8, 39.6], side: "left", flag: "pt", work: "Website for a personal growth brand", href: "/portfolio/i-have-the-power" },
   { name: "Italy", at: [13.5, 42], side: "below", flag: "it", work: "Online store built for Italian shoppers", href: "/portfolio/global-select" },
   { name: "Turkey", at: [35, 39], side: "right", flag: "tr", work: "Bulk mobile LCD store", href: "/portfolio/heiston" },
   { name: "Saudi Arabia", at: [44, 24], side: "left", flag: "sa", work: "AI pet care app", href: "/portfolio/pet-ai-coach" },
-  { name: "Bahrain", at: [49.3, 27.6], side: "above", tag: [-36, -13], flag: "bh", work: "AI fitness app", href: "/portfolio/gorun-fitness" },
   { name: "Qatar", at: [51.3, 25], side: "below", tag: [-12, 32], flag: "qa", work: "Sales and inventory platform", href: "/portfolio/mapalu" },
   { name: "Australia", at: [134, -25], side: "right", flag: "au", work: "Online store for supplements", href: "/portfolio/sunraysia-supplements" },
   { name: "Pakistan", at: home, side: "right", flag: "pk", work: "Our home base in Karachi" },
@@ -57,7 +57,7 @@ export default function WorldMap() {
         <div data-reveal className="-mx-5 mt-10 lg:mx-0 lg:mt-14">
           <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`World map with ${countries.map((c) => c.label ?? c.name).join(", ")} marked`} className="block w-full">
             <image href="/assets/img/company/world.svg" width={width} height={height} />
-            {countries.map((c) => c.name !== "Bahrain" && <path key={c.name} d={shapes[c.name]} fill={c.open ? "#79c2bb" : "#0d7a76"} stroke="#fff" strokeWidth="0.6" />)}
+            {countries.map((c) => <path key={c.name} d={shapes[c.name]} fill={c.open ? "#79c2bb" : "#0d7a76"} stroke="#fff" strokeWidth="0.6" />)}
             {countries.filter((c) => c.at !== home && !c.open).map((c) => {
               const [x, y] = place(c.at);
               // The curve bends upwards, more over a longer distance
