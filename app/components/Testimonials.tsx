@@ -57,7 +57,7 @@ const reviews: Review[] = [
     name: "PawPal",
     role: "England",
     avatar: "/assets/img/flags/gb.svg",
-    text: "The Tribicx team exceeded all our expectations by building a top-tier website tailored to our exact business needs. Their deep technical expertise and seamless communication resulted in a sleek, fast and easy-to-manage platform that our clients love using.",
+    text: "The Tribicx team exceeded all our expectations by building a top-tier website tailored to our exact business needs.",
   },
   {
     name: "Mapalu",
@@ -93,7 +93,7 @@ const reviews: Review[] = [
     name: "Heiston",
     role: "Turkey",
     avatar: "/assets/img/flags/tr.svg",
-    text: "The Tribicx team exceeded all our expectations by building a top-tier website tailored to our exact business needs. Their deep technical expertise and seamless communication resulted in a sleek, fast and easy-to-manage platform that our clients love using.",
+    text: "Their deep technical expertise and seamless communication resulted in a sleek, fast and easy-to-manage platform that our clients love using.",
   },
   {
     name: "Global Select",
@@ -248,7 +248,7 @@ function StoryCard() {
 const card = "w-[320px] shrink-0 rounded-2xl border border-black/10 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.04)] md:p-6";
 
 /** Longer reviews get a wider card, so the cards in a row need about the same height. */
-const cardWidth = (text: string) => (text.length < LONG ? "md:w-[440px]" : text.length < 400 ? "md:w-[560px]" : "md:w-[700px]");
+const cardWidth = (text: string) => (text.length < 150 ? "md:w-[340px]" : text.length < LONG ? "md:w-[440px]" : text.length < 400 ? "md:w-[560px]" : "md:w-[700px]");
 
 function ClientName({ name, role, avatar }: Omit<Review, "text">) {
   return (
